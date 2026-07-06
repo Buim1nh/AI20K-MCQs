@@ -1,0 +1,182 @@
+[
+  {
+    "id": "day18_q1",
+    "question": "RAG pipeline được chia thành 2 phần chính nào?",
+    "options": [
+      "A. Offline (Ingestion) và Online (Retrieval)",
+      "B. Parsing và Embedding",
+      "C. Chunking và Reranking",
+      "D. Generating và Augmenting"
+    ],
+    "correct_index": 0,
+    "explanation": "Kiến trúc RAG gồm 2 phần chính là Offline (chuẩn bị dữ liệu/ingestion) thực hiện 1 lần và Online (retrieval/generation) chạy mỗi khi có query mới."
+  },
+  {
+    "id": "day18_q2",
+    "question": "Chiến lược chunking nào được đề xuất làm mặc định \"an toàn\" cho tài liệu có cấu trúc (ví dụ: policy, manual)?",
+    "options": [
+      "A. Fixed-size",
+      "B. Semantic",
+      "C. Hierarchical",
+      "D. RAPTOR"
+    ],
+    "correct_index": 2,
+    "explanation": "Hierarchical chunking được khuyên dùng là default tốt cho các document có cấu trúc như policy hay manual."
+  },
+  {
+    "id": "day18_q3",
+    "question": "Phương pháp Hierarchical Chunking hoạt động theo nguyên lý nào?",
+    "options": [
+      "A. Tìm bằng parent lớn, trả lời bằng child nhỏ",
+      "B. Tìm bằng child nhỏ, trả lời bằng parent lớn",
+      "C. Tìm và trả lời đều bằng child nhỏ",
+      "D. Tìm và trả lời đều bằng parent lớn"
+    ],
+    "correct_index": 1,
+    "explanation": "Hierarchical chunking thực hiện index 2 tầng: dùng chunk nhỏ (child) để match/tìm kiếm nhằm đảm bảo độ chính xác, nhưng đưa chunk lớn (parent) vào LLM để đảm bảo đủ ngữ cảnh."
+  },
+  {
+    "id": "day18_q4",
+    "question": "Kỹ thuật Late Chunking giải quyết vấn đề gì của cách chunking thông thường?",
+    "options": [
+      "A. Chunk bị quá dài không vừa ngữ cảnh của LLM",
+      "B. Mỗi chunk vector bị \"mù\" phần ngữ cảnh còn lại của document",
+      "C. Mất thông tin về layout, bảng biểu của PDF",
+      "D. Tốn quá nhiều chi phí API để nhúng (embed)"
+    ],
+    "correct_index": 1,
+    "explanation": "Late chunking chạy token-embedding cho toàn bộ document trước để mỗi chunk vector được 'thấm' ngữ cảnh toàn cục, thay vì cắt rời rồi mới embed khiến chunk bị 'mù' ngữ cảnh."
+  },
+  {
+    "id": "day18_q5",
+    "question": "RAPTOR (Recursive Abstractive Processing for Tree-Organized Retrieval) đặc biệt hữu ích cho loại câu hỏi nào?",
+    "options": [
+      "A. Câu hỏi tìm kiếm từ khóa chính xác (exact match)",
+      "B. Câu hỏi tra cứu một con số cụ thể trong bảng",
+      "C. Câu hỏi tổng hợp / xuyên suốt nhiều đoạn",
+      "D. Câu hỏi về thời gian cụ thể (temporal)"
+    ],
+    "correct_index": 2,
+    "explanation": "RAPTOR gom các chunk lại và tóm tắt thành dạng cây, rất phù hợp cho các câu hỏi tổng hợp xuyên nhiều đoạn mà chunk phẳng thường bị miss thông tin."
+  },
+  {
+    "id": "day18_q6",
+    "question": "Trong kỹ thuật Enrichment, \"Hypothetical Q&A\" nhằm mục đích gì?",
+    "options": [
+      "A. Nén các câu không quan trọng để giảm token",
+      "B. Sinh ra bản tóm tắt của chunk gốc",
+      "C. Rút trích các thực thể (entity) để làm metadata",
+      "D. Nối từ vựng (vocab) của user với tài liệu bằng cách sinh câu hỏi giả định"
+    ],
+    "correct_index": 3,
+    "explanation": "Hypothetical Q&A dùng LLM sinh ra các câu hỏi mà chunk có thể trả lời, giúp thu hẹp khoảng cách từ vựng (vocab gap) giữa câu hỏi của user và văn bản khẳng định trong tài liệu."
+  },
+  {
+    "id": "day18_q7",
+    "question": "Đặc điểm nổi bật của Matryoshka Representation Learning (MRL) trong embedding là gì?",
+    "options": [
+      "A. Sinh ra vector thưa (sparse vector) thay vì vector đặc (dense)",
+      "B. Huấn luyện 1 vector chứa nhiều vector lồng nhau, cho phép cắt ngắn số chiều",
+      "C. Giữ 1 vector cho mỗi token trong văn bản",
+      "D. Nhúng trực tiếp hình ảnh của trang tài liệu"
+    ],
+    "correct_index": 1,
+    "explanation": "MRL train sao cho 1 vector chứa nhiều vector lồng nhau (như búp bê Nga). Có thể cắt ngắn prefix để truy xuất nhanh hơn mà chỉ mất rất ít chất lượng."
+  },
+  {
+    "id": "day18_q8",
+    "question": "Hệ thống Hybrid Retrieval kết hợp giữa BM25 và Dense Retrieval nhằm mục đích gì?",
+    "options": [
+      "A. BM25 bắt từ đồng nghĩa, Dense bắt từ khóa chính xác",
+      "B. BM25 bắt từ khóa chính xác, Dense bắt từ đồng nghĩa (synonym)",
+      "C. Cả hai đều dùng để bắt từ khóa chính xác nhưng ở hai ngôn ngữ khác nhau",
+      "D. BM25 xử lý hình ảnh, Dense xử lý văn bản"
+    ],
+    "correct_index": 1,
+    "explanation": "BM25 có thế mạnh về bắt từ khóa chính xác (exact match), trong khi Dense Retrieval mạnh về hiểu ngữ nghĩa và bắt từ đồng nghĩa (synonym)."
+  },
+  {
+    "id": "day18_q9",
+    "question": "Kiến trúc ColBERT khắc phục \"nút cổ chai 1 vector\" bằng cách nào?",
+    "options": [
+      "A. Dùng vector cực dài (ví dụ 4096 chiều)",
+      "B. Giữ 1 vector cho mỗi token và tính toán MaxSim giữa các token",
+      "C. Biến đổi vector dense thành vector sparse",
+      "D. Dùng LLM để chấm điểm từng chunk"
+    ],
+    "correct_index": 1,
+    "explanation": "ColBERT (Late interaction) giữ lại 1 vector cho mỗi token thay vì ép toàn bộ đoạn văn vào 1 vector duy nhất, sau đó tính MaxSim giữa các token của query và document."
+  },
+  {
+    "id": "day18_q10",
+    "question": "Mô hình ColPali đề xuất cách tiếp cận nào để xử lý các tài liệu phức tạp (nhiều layout, bảng biểu, scan)?",
+    "options": [
+      "A. Dùng OCR tốt hơn kết hợp Regex phức tạp",
+      "B. Dùng LLM để tóm tắt các bảng biểu thành văn bản",
+      "C. Bỏ qua pipeline parse, dùng vision-LLM nhúng thẳng hình ảnh của trang",
+      "D. Chuyển đổi PDF sang HTML rồi mới chunking"
+    ],
+    "correct_index": 2,
+    "explanation": "ColPali bỏ qua bước parse văn bản (bước dễ làm hỏng layout/bảng biểu), thay vào đó dùng vision model để embed trực tiếp hình ảnh trang tài liệu."
+  },
+  {
+    "id": "day18_q11",
+    "question": "Trong quy trình Two-Stage Retrieval, vai trò của Cross-encoder (Reranker) là gì?",
+    "options": [
+      "A. Tìm kiếm trên diện rộng (recall cao) với tốc độ cực nhanh",
+      "B. Đọc cặp query + document cùng lúc để chấm điểm với độ chính xác cao (precision hẹp)",
+      "C. Nhúng query và document thành 2 vector riêng biệt",
+      "D. Đóng vai trò như một vector database"
+    ],
+    "correct_index": 1,
+    "explanation": "Reranker (cross-encoder) đọc cặp query và document cùng lúc để đánh giá mức độ liên quan chính xác hơn, dùng để lọc tinh các kết quả từ bước Retrieve rộng ban đầu."
+  },
+  {
+    "id": "day18_q12",
+    "question": "Mô hình Corrective RAG (CRAG) tự động xử lý tình huống chunk lấy về có chất lượng thấp như thế nào?",
+    "options": [
+      "A. Luôn tự động bỏ qua và trả lời \"Không biết\"",
+      "B. Dùng một evaluator chấm điểm chunk, nếu điểm kém sẽ fallback sang web search hoặc viết lại query",
+      "C. Tự động sinh ra (hallucinate) câu trả lời dựa trên kiến thức có sẵn của LLM",
+      "D. Dùng model lớn hơn (như GPT-4) để thử embed lại toàn bộ"
+    ],
+    "correct_index": 1,
+    "explanation": "CRAG tích hợp một evaluator để chấm điểm chunk retrieve được. Dựa trên điểm số này, hệ thống rẽ nhánh: dùng luôn, viết lại query hoặc fallback sang tìm kiếm web."
+  },
+  {
+    "id": "day18_q13",
+    "question": "Kỹ thuật Compression (ví dụ: dùng LLMLingua) trong tầng Augmentation có tác dụng gì?",
+    "options": [
+      "A. Nén dung lượng vector database để tiết kiệm chi phí lưu trữ",
+      "B. Rút gọn hoặc bỏ các câu ít liên quan trong prompt, chỉ giữ lại ý chính",
+      "C. Nén file PDF ban đầu trước khi đưa vào hệ thống",
+      "D. Giảm số chiều của vector embedding"
+    ],
+    "correct_index": 1,
+    "explanation": "Kỹ thuật Compression giúp nén hoặc loại bỏ các câu dư thừa, ít liên quan trong prompt trước khi đưa cho LLM, giảm nhiễu và tiết kiệm token."
+  },
+  {
+    "id": "day18_q14",
+    "question": "Trong bộ đánh giá RAGAS, chỉ số \"Context Precision\" đo lường điều gì?",
+    "options": [
+      "A. Câu trả lời có dựa hoàn toàn vào context hay không",
+      "B. Hệ thống đã lấy đủ các thông tin cần thiết chưa",
+      "C. Các chunk liên quan có được xếp hạng cao (top-k) hay không",
+      "D. Câu trả lời có đúng trọng tâm của câu hỏi không"
+    ],
+    "correct_index": 2,
+    "explanation": "Context Precision đánh giá khả năng của hệ thống trong việc xếp hạng các chunk có liên quan thực sự lên vị trí cao trong top-k kết quả."
+  },
+  {
+    "id": "day18_q15",
+    "question": "Đâu là một trong 4 \"điểm mù\" (blindness) phổ biến của các mô hình Embedding thông thường?",
+    "options": [
+      "A. Không hiểu được hình ảnh (Visual blindness)",
+      "B. Không phân biệt được các ngôn ngữ khác nhau (Language blindness)",
+      "C. Quá nhạy cảm với lỗi chính tả (Typo sensitivity)",
+      "D. Không nhạy cảm với từ phủ định (Negation insensitivity)"
+    ],
+    "correct_index": 3,
+    "explanation": "Các điểm mù của embedding bao gồm: Negation insensitivity (nhầm lẫn ý nghĩa trái ngược), Temporal blindness, Entity-swap, và Numerical blindness."
+  }
+]

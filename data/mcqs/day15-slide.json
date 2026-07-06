@@ -1,0 +1,182 @@
+[
+  {
+    "id": "day15-slide_q1",
+    "question": "Mục tiêu chính của buổi Retrospective (Nhìn lại) là gì?",
+    "options": [
+      "A. Kể lại chi tiết mọi việc đã xảy ra trong quá khứ.",
+      "B. Đánh giá và xếp hạng hiệu suất của từng cá nhân trong nhóm.",
+      "C. Đúc kết những bài học quan trọng để áp dụng cho tương lai.",
+      "D. Lên kế hoạch chi tiết cho các dự án sắp tới."
+    ],
+    "correct_index": 2,
+    "explanation": "Slide định nghĩa: Retrospective không phải là kể lại mọi chuyện đã xảy ra, mà là đúc kết những điều có thể dùng tiếp cho tương lai."
+  },
+  {
+    "id": "day15-slide_q2",
+    "question": "Theo nội dung buổi Retrospective, 4 câu hỏi chính để nhóm cùng thảo luận là gì?",
+    "options": [
+      "A. Làm được bao nhiêu? Tốn bao nhiêu tiền? Ai chịu trách nhiệm? Khi nào xong?",
+      "B. Điều gì đã chạy tốt? Bài học quan trọng? Lần sau làm khác đi? Còn mơ hồ/vướng ở đâu?",
+      "C. Đã tạo ra artifact nào? Thắng lợi nhỏ là gì? Hiểu nhầm nào đã sửa? Cách làm nào nên giữ?",
+      "D. Mục tiêu là gì? Khó khăn là gì? Giải pháp là gì? Kết quả là gì?"
+    ],
+    "correct_index": 1,
+    "explanation": "Slide 'Bốn câu hỏi của Retrospective' đề cập rõ 4 câu hỏi: Điều gì đã chạy tốt? Bài học quan trọng? Lần sau làm khác đi? Còn mơ hồ / vướng ở đâu?"
+  },
+  {
+    "id": "day15-slide_q3",
+    "question": "Trong hành trình 14 ngày, Cột mốc 1 (Ngày 1-4) tập trung vào nội dung gì?",
+    "options": [
+      "A. Đưa Agent thành sản phẩm có người dùng (Product hóa).",
+      "B. Tri thức và kiến trúc, biến một agent thành hệ nhiều phần.",
+      "C. Vận hành, an toàn, deploy và đánh giá agent.",
+      "D. Nền móng điều khiển LLM, đóng khung bài toán và làm cho agent biết hành động."
+    ],
+    "correct_index": 3,
+    "explanation": "Theo slide 'Hành trình 14 ngày, 4 cột mốc', Cột mốc 1 (D1-D4) là 'Nền móng · Điều khiển LLM & đóng khung bài toán' giúp 'Agent biết hành động & debug theo lớp'."
+  },
+  {
+    "id": "day15-slide_q4",
+    "question": "Kỹ thuật RAG (Retrieval-Augmented Generation), Vector store và Multi-agent nằm trong giai đoạn/cột mốc nào của khóa học?",
+    "options": [
+      "A. Cột mốc 1 (Ngày 1 - 4)",
+      "B. Cột mốc 2 (Ngày 5 - 6)",
+      "C. Cột mốc 3 (Ngày 7 - 10)",
+      "D. Cột mốc 4 (Ngày 11 - 14)"
+    ],
+    "correct_index": 2,
+    "explanation": "Cột mốc 3 (D7-D10) có nội dung 'Tri thức & kiến trúc · Một agent -> hệ nhiều phần' bao gồm Embedding, chunking, vector store, RAG, Multi-agent, v.v."
+  },
+  {
+    "id": "day15-slide_q5",
+    "question": "Trong các kịch bản tương lai của việc làm với AI, kịch bản nào được xem là lành mạnh nhất ('Co-Pilot Economy')?",
+    "options": [
+      "A. AI tiến bộ nhanh, con người không theo kịp, dẫn đến mất việc làm hàng loạt.",
+      "B. AI tiến bộ dần, con người sẵn sàng, AI đi vào công việc để hỗ trợ và tăng lực cho con người.",
+      "C. Doanh nghiệp chọn tự động hóa ngay lập tức vì nó rẻ và nhanh hơn đào tạo lại người.",
+      "D. AI phát triển chậm chạp, doanh nghiệp sử dụng AI thận trọng và cục bộ."
+    ],
+    "correct_index": 1,
+    "explanation": "Kịch bản 'Co-Pilot Economy' (lành mạnh nhất) là khi AI tiến bộ dần và con người sẵn sàng: AI đi vào rất nhiều công việc, nhưng chủ yếu để hỗ trợ và tăng lực cho con người, chưa thay người hàng loạt."
+  },
+  {
+    "id": "day15-slide_q6",
+    "question": "Nhóm 'Frontier Professionals' (những chuyên gia đi đầu về sử dụng AI) coi output của AI là gì?",
+    "options": [
+      "A. Là đáp án cuối cùng có thể sử dụng ngay lập tức.",
+      "B. Là công cụ thay thế hoàn toàn tư duy của con người.",
+      "C. Là điểm bắt đầu, không phải đáp án cuối cùng.",
+      "D. Là tài liệu tham khảo không có giá trị thực tế."
+    ],
+    "correct_index": 2,
+    "explanation": "Theo slide về Frontier Professionals, kỷ luật của họ là 'Coi output AI là điểm bắt đầu, không phải đáp án cuối (86%)'."
+  },
+  {
+    "id": "day15-slide_q7",
+    "question": "Đặc điểm nào sau đây KHÔNG phải là thói quen hoặc kỷ luật của nhóm 'Frontier Professionals'?",
+    "options": [
+      "A. Giao phó hoàn toàn tư duy cho AI để tăng tốc độ làm việc.",
+      "B. Thiết kế lại workflow xoay quanh AI.",
+      "C. Cố ý giữ tay nghề bằng việc thỉnh thoảng không dùng AI.",
+      "D. Điều phối agent cho quy trình nhiều bước và xây hệ multi-agent."
+    ],
+    "correct_index": 0,
+    "explanation": "Frontier Professionals 'Không giao phó tư duy' cho AI, họ kiểm soát chất lượng output và duy trì tư duy phản biện."
+  },
+  {
+    "id": "day15-slide_q8",
+    "question": "Vai trò của Forward Deployed Engineer (FDE) được định nghĩa như thế nào trong xu hướng việc làm mới?",
+    "options": [
+      "A. Kỹ sư chuyên bảo trì hệ thống máy chủ tại trung tâm dữ liệu.",
+      "B. Cầu nối chiến lược giữa khả năng công nghệ và việc tạo ra giá trị thực tế tại môi trường của khách hàng.",
+      "C. Kỹ sư tập trung nghiên cứu thuật toán AI cốt lõi trong phòng lab.",
+      "D. Người chuyên thiết kế giao diện đồ họa cho ứng dụng AI."
+    ],
+    "correct_index": 1,
+    "explanation": "Slide định nghĩa FDE là kỹ sư thế hệ mới (Next-generation engineers) gắn kết trực tiếp với môi trường khách hàng, là 'Strategic bridge connecting technological possibilities with actual value creation in the field'."
+  },
+  {
+    "id": "day15-slide_q9",
+    "question": "Theo dự báo đến năm 2026 tại Việt Nam, xu hướng công nghệ nào dự kiến sẽ tăng trưởng mạnh nhất với tỷ lệ 65,2%?",
+    "options": [
+      "A. Generative AI & LLM fine-tuning / RAG",
+      "B. Edge AI & 5G-IoT",
+      "C. Web3 / tokenization / blockchain",
+      "D. AI agents & autonomous workflows"
+    ],
+    "correct_index": 3,
+    "explanation": "Slide biểu đồ 'Top 5 Xu Hướng Công Nghệ Dự Kiến Tăng Trưởng Mạnh Tại Việt Nam 2026' cho thấy 'AI agents & autonomous workflows' dẫn đầu với 65,2%."
+  },
+  {
+    "id": "day15-slide_q10",
+    "question": "Theo dự báo thị trường việc làm IT 2026, chiến lược doanh nghiệp hàng đầu liên quan đến ứng dụng công nghệ là gì?",
+    "options": [
+      "A. Phát triển hoàn toàn sản phẩm mới",
+      "B. Tích hợp AI vào các quy trình kinh doanh cốt lõi",
+      "C. Giảm mạnh chi phí vận hành bằng cách tự động hóa 100%",
+      "D. Cải thiện sự gắn kết của nhân viên bằng AI"
+    ],
+    "correct_index": 1,
+    "explanation": "Chiến lược được chọn nhiều nhất (47,5%) là 'Tích hợp AI vào các quy trình kinh doanh cốt lõi'."
+  },
+  {
+    "id": "day15-slide_q11",
+    "question": "Vị trí IT nào được các chuyên gia đánh giá là khó tuyển dụng nhất tại thị trường Việt Nam năm 2026?",
+    "options": [
+      "A. Kỹ sư trí tuệ nhân tạo (AI Engineer)",
+      "B. Kiến trúc sư phần mềm (Software Architect)",
+      "C. Kỹ sư bảo mật (Cyber Security Specialist)",
+      "D. Lập trình viên Front-End"
+    ],
+    "correct_index": 0,
+    "explanation": "Biểu đồ 'Các vị trí khó tuyển của ngành IT' xếp 'Kỹ sư trí tuệ nhân tạo (AI Engineer)' ở vị trí đầu tiên (12,2%)."
+  },
+  {
+    "id": "day15-slide_q12",
+    "question": "Kỹ năng chuyên môn (Hard skill) nào có dự kiến nhu cầu tuyển dụng cao nhất trong năm 2026 (chiếm 53,1%)?",
+    "options": [
+      "A. Cloud computing & multi-cloud",
+      "B. Database management",
+      "C. DevOps & CI/CD",
+      "D. UI/UX design"
+    ],
+    "correct_index": 2,
+    "explanation": "Trong bảng Top 5 Kỹ Năng Chuyên Môn, 'DevOps & CI/CD' đứng vị trí số 1 với 53,1%."
+  },
+  {
+    "id": "day15-slide_q13",
+    "question": "Khóa học chia thành 3 Track cho Phase 2. Track 'Infrastructure' (Hạ tầng) tập trung chủ yếu vào những công nghệ nào?",
+    "options": [
+      "A. Vector Store, Data Pipeline, Docker, Cloud Deploy, Monitoring",
+      "B. LLM API, ReAct Agent, Prompt Engineering, RAG Pipeline",
+      "C. Problem Statement, PRD, ROI Analysis, UX Design",
+      "D. Tokenization, Blockchain, Web3, Smart Contracts"
+    ],
+    "correct_index": 0,
+    "explanation": "Slide 'Chọn Track Giai Đoạn 2' liệt kê dưới CP2: Infrastructure bao gồm Vector Store, Data Pipeline, Docker, Cloud Deploy, Monitoring, Structured Logging, Tracing."
+  },
+  {
+    "id": "day15-slide_q14",
+    "question": "Vai trò mới nổi nào chịu trách nhiệm 'thúc đẩy sức khỏe tài khoản, áp dụng AI và xác định các use-case mới' từ phía khách hàng doanh nghiệp?",
+    "options": [
+      "A. AI Success Engineer",
+      "B. Machine Learning Researcher",
+      "C. Data Analyst",
+      "D. DevOps Engineer"
+    ],
+    "correct_index": 0,
+    "explanation": "Slide về JD của OpenAI liệt kê vị trí 'AI Success Engineer' với trách nhiệm 'driving account health and adoption, ensuring technical readiness, identifying new use cases'."
+  },
+  {
+    "id": "day15-slide_q15",
+    "question": "Kỹ năng mềm (Soft skill) nào dự kiến được ưu tiên tuyển dụng cao nhất trong năm 2026?",
+    "options": [
+      "A. Kỹ năng giao tiếp",
+      "B. Khả năng hợp tác / làm việc nhóm",
+      "C. Tiếng Anh lưu loát",
+      "D. Tư duy phản biện"
+    ],
+    "correct_index": 1,
+    "explanation": "Trong bảng Top 5 Kỹ Năng Mềm, 'Khả năng hợp tác/làm việc nhóm' dẫn đầu với tỷ lệ 52,3%."
+  }
+]

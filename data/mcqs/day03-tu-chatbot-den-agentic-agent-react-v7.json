@@ -1,0 +1,242 @@
+[
+  {
+    "id": "day03-tu-chatbot-den-agentic-agent-react-v7_q1",
+    "question": "Ba kiểu hệ thống AI được so sánh trong bài học là gì?",
+    "options": [
+      "A. Bot có rule, LLM Chatbot, Agent",
+      "B. Machine Learning, Deep Learning, Generative AI",
+      "C. RAG, Fine-tuning, Prompt Engineering",
+      "D. NLP, Computer Vision, Reinforcement Learning"
+    ],
+    "correct_index": 0,
+    "explanation": "Bài học tập trung phân loại và so sánh 3 mức độ: Rule-based Bot (Bot có rule), LLM Chatbot, và Agent."
+  },
+  {
+    "id": "day03-tu-chatbot-den-agentic-agent-react-v7_q2",
+    "question": "Bốn tiêu chí của Agentic Fit Framework dùng để đánh giá điều gì?",
+    "options": [
+      "A. Để đo lường độ chính xác của LLM",
+      "B. Để quyết định xem bài toán có thật sự cần Agent hay không",
+      "C. Để tính toán chi phí token của hệ thống",
+      "D. Để chọn ngôn ngữ lập trình cho Agent"
+    ],
+    "correct_index": 1,
+    "explanation": "Agentic Fit Framework gồm 4 tiêu chí giúp đánh giá xem một bài toán (use case) có thực sự cần đến mức độ phức tạp của Agent hay chỉ cần Chatbot/Rule-based là đủ."
+  },
+  {
+    "id": "day03-tu-chatbot-den-agentic-agent-react-v7_q3",
+    "question": "Đâu KHÔNG phải là một tiêu chí trong Agentic Fit Framework?",
+    "options": [
+      "A. Multi-step Reasoning",
+      "B. Tool Interaction",
+      "C. Cost Optimization",
+      "D. Dynamic Decision"
+    ],
+    "correct_index": 2,
+    "explanation": "4 tiêu chí của Agentic Fit là: Multi-step Reasoning, Tool Interaction, Dynamic Decision, và Long Horizon. Cost Optimization không nằm trong 4 tiêu chí này."
+  },
+  {
+    "id": "day03-tu-chatbot-den-agentic-agent-react-v7_q4",
+    "question": "Vòng lặp ReAct (Reasoning + Acting) bao gồm các bước nào?",
+    "options": [
+      "A. Plan -> Code -> Execute",
+      "B. Prompt -> Generate -> Output",
+      "C. Thought -> Action -> Observation",
+      "D. Input -> Process -> Output"
+    ],
+    "correct_index": 2,
+    "explanation": "ReAct pattern lặp qua các bước: Thought (suy luận xem cần làm gì), Action (gọi tool/hành động), và Observation (quan sát kết quả trả về)."
+  },
+  {
+    "id": "day03-tu-chatbot-den-agentic-agent-react-v7_q5",
+    "question": "Điểm khác biệt chính giữa LLM Chatbot và Reactive Agent là gì?",
+    "options": [
+      "A. Chatbot dùng AI, còn Agent thì không",
+      "B. Chatbot chủ yếu trả lời 1 lượt, Agent dùng tools và vòng lặp quan sát từng bước",
+      "C. Chatbot tốn nhiều chi phí hơn Agent",
+      "D. Chatbot có bộ nhớ dài hạn, Agent chỉ có bộ nhớ ngắn hạn"
+    ],
+    "correct_index": 1,
+    "explanation": "Theo phổ phân loại, Chatbot thường trả lời thông minh dựa trên context trong 1 lượt (turn), còn Reactive Agent dùng tools và lặp lại việc quan sát/hành động theo từng bước."
+  },
+  {
+    "id": "day03-tu-chatbot-den-agentic-agent-react-v7_q6",
+    "question": "Khi nào thì việc sử dụng Agent bị coi là 'overkill' (không cần thiết)?",
+    "options": [
+      "A. Khi bài toán cần gọi nhiều API để tổng hợp dữ liệu",
+      "B. Khi mỗi bước tiếp theo phụ thuộc vào kết quả của bước trước",
+      "C. Khi bài toán chỉ cần trả lời 1 bước, tra FAQ hoặc phân loại cơ bản",
+      "D. Khi hệ thống phải giữ mục tiêu xuyên suốt qua nhiều vòng lặp"
+    ],
+    "correct_index": 2,
+    "explanation": "Đối với các bài toán 1 bước, hỏi đáp FAQ hay phân loại cơ bản, việc dùng Agent (có vòng lặp, tool call) sẽ gây lãng phí (overkill), lúc này Chatbot có retrieval là phù hợp và đủ tốt."
+  },
+  {
+    "id": "day03-tu-chatbot-den-agentic-agent-react-v7_q7",
+    "question": "Theo bài học, 5 thành phần bắt buộc trong mỗi Tool Definition là gì?",
+    "options": [
+      "A. Name, Author, Version, License, Code",
+      "B. Name, Description, Parameters, Return format, Error modes",
+      "C. ID, Endpoint, Method, Headers, Body",
+      "D. Prompt, Model, Temperature, Max tokens, Top P"
+    ],
+    "correct_index": 1,
+    "explanation": "Một tool definition tốt cần có 5 phần: Name (tên rõ ràng), Description (mô tả làm gì, khi nào dùng), Parameters (tham số), Return format (định dạng kết quả), và Error modes (các kiểu lỗi có thể xảy ra)."
+  },
+  {
+    "id": "day03-tu-chatbot-den-agentic-agent-react-v7_q8",
+    "question": "Hậu quả của việc viết Tool Description quá tệ hoặc mơ hồ là gì?",
+    "options": [
+      "A. Hệ thống sẽ chạy nhanh hơn do tốn ít token",
+      "B. Model sẽ tự động sửa lỗi description",
+      "C. Agent sẽ đoán mò, dẫn đến chọn sai tool hoặc truyền sai tham số",
+      "D. Agent sẽ bị ngắt kết nối với Internet"
+    ],
+    "correct_index": 2,
+    "explanation": "Nếu thiếu hoặc mơ hồ trong Tool Description, Agent sẽ không hiểu rõ cách dùng công cụ, dẫn đến việc đoán mò, chọn sai tool hoặc truyền tham số (args) không chính xác."
+  },
+  {
+    "id": "day03-tu-chatbot-den-agentic-agent-react-v7_q9",
+    "question": "Short-term memory của Agent thường được lưu ở đâu?",
+    "options": [
+      "A. Nằm trong context window của LLM",
+      "B. Trong cơ sở dữ liệu Vector (Vector DB)",
+      "C. Trên ổ cứng cục bộ (File system)",
+      "D. Trong Cloud Storage"
+    ],
+    "correct_index": 0,
+    "explanation": "Short-term memory (bộ nhớ ngắn hạn) dùng cho task hiện tại và được lưu giữ trực tiếp bên trong context window (danh sách messages) của LLM."
+  },
+  {
+    "id": "day03-tu-chatbot-den-agentic-agent-react-v7_q10",
+    "question": "Khối 'Perception' trong kiến trúc Agent có vai trò gì?",
+    "options": [
+      "A. Phân tích trạng thái và chọn bước tiếp theo",
+      "B. Gọi tool hoặc trả lời user",
+      "C. Giữ mục tiêu (goal) và kết quả trung gian",
+      "D. Nhận text từ user, tool output và feedback"
+    ],
+    "correct_index": 3,
+    "explanation": "Khối Perception là nơi nhận đầu vào từ môi trường, bao gồm user input, kết quả trả về từ tool (tool results) hoặc các feedback khác để đưa vào cho Agent xử lý."
+  },
+  {
+    "id": "day03-tu-chatbot-den-agentic-agent-react-v7_q11",
+    "question": "So với ReAct truyền thống (dùng text và regex), Native Function Calling có ưu điểm gì?",
+    "options": [
+      "A. Cho phép reasoning rõ ràng trong text",
+      "B. Trả về cấu trúc JSON ổn định và được hỗ trợ parse sẵn bằng SDK",
+      "C. Hỗ trợ mọi loại LLM mã nguồn mở cũ",
+      "D. Không tốn bất kỳ token nào"
+    ],
+    "correct_index": 1,
+    "explanation": "Native Function Calling trả về cấu trúc JSON (structured) thay vì text thuần, giúp SDK parse dễ dàng và ổn định (reliable) hơn so với dùng Regex dễ bị vỡ."
+  },
+  {
+    "id": "day03-tu-chatbot-den-agentic-agent-react-v7_q12",
+    "question": "Hybrid Pattern (khuyến nghị cho Production) là sự kết hợp của:",
+    "options": [
+      "A. Rule-based Bot và LLM Chatbot",
+      "B. Native Function Calling và Reasoning trace trong context",
+      "C. Short-term memory và Long-term memory",
+      "D. Parallel tools và Chained tools"
+    ],
+    "correct_index": 1,
+    "explanation": "Mô hình Hybrid kết hợp cơ chế gọi tool ổn định của Native Function Calling cùng với khả năng suy luận (Reasoning trace) được giữ trong content của prompt để debug và kiểm soát luồng tốt hơn."
+  },
+  {
+    "id": "day03-tu-chatbot-den-agentic-agent-react-v7_q13",
+    "question": "Tại sao thứ tự gọi tool lại quan trọng đối với Chained tools?",
+    "options": [
+      "A. Vì gọi sai thứ tự sẽ tiết kiệm token hơn",
+      "B. Vì các tool có thể chạy song song (parallel)",
+      "C. Vì mỗi bước cần output của bước trước đó, sai thứ tự sẽ dẫn đến sai kết quả",
+      "D. Vì LLM chỉ hỗ trợ gọi 1 tool mỗi lần"
+    ],
+    "correct_index": 2,
+    "explanation": "Chained tools là các tool có sự phụ thuộc chuỗi (ví dụ: check stock rồi mới tính discount, rồi mới tính phí ship). Do đó, output của bước trước là input của bước sau, bắt buộc phải đúng thứ tự."
+  },
+  {
+    "id": "day03-tu-chatbot-den-agentic-agent-react-v7_q14",
+    "question": "Kỹ thuật 'Graceful Degradation' khi Tool Fail trong Agent có nghĩa là gì?",
+    "options": [
+      "A. Agent tự động sập (crash) hệ thống ngay lập tức",
+      "B. Agent bịa ra một kết quả giả để làm hài lòng user",
+      "C. Agent retry có giới hạn, nếu vẫn lỗi thì không bịa dữ liệu mà fallback thông báo cho user",
+      "D. Agent bỏ qua lỗi và trả về câu trả lời rỗng"
+    ],
+    "correct_index": 2,
+    "explanation": "Graceful Degradation có nghĩa là khi hệ thống gặp lỗi (ví dụ API timeout), Agent sẽ không sụp đổ hay bịa dữ liệu (hallucination) mà sẽ thử lại (retry) hoặc xử lý lỗi êm đẹp bằng cách báo cho user (fallback)."
+  },
+  {
+    "id": "day03-tu-chatbot-den-agentic-agent-react-v7_q15",
+    "question": "Đâu là một dấu hiệu nhận biết Agent đang bị kẹt trong vòng lặp vô hạn (Loop)?",
+    "options": [
+      "A. Agent trả về kết quả đúng sau 1 vòng lặp",
+      "B. Agent hỏi thêm thông tin từ user",
+      "C. Agent lặp lại cùng một tool call hoặc observation không đổi nhưng vẫn tiếp tục",
+      "D. Agent gọi 5 tool khác nhau liên tiếp"
+    ],
+    "correct_index": 2,
+    "explanation": "Agent bị kẹt trong loop thường có biểu hiện như gọi đi gọi lại cùng một tool, reasoning không tiến thêm, hoặc observation không thay đổi nhưng agent không chịu dừng để trả lời."
+  },
+  {
+    "id": "day03-tu-chatbot-den-agentic-agent-react-v7_q16",
+    "question": "Rủi ro bảo mật 'Prompt Injection qua Tool Output' xảy ra khi nào?",
+    "options": [
+      "A. Khi user nhập câu hỏi quá dài",
+      "B. Khi hệ thống bị DDOS",
+      "C. Khi Agent search và đọc dữ liệu từ bên ngoài chứa mã lệnh độc hại (hidden instructions) rồi tuân theo nó",
+      "D. Khi Developer quên viết system prompt"
+    ],
+    "correct_index": 2,
+    "explanation": "Prompt Injection qua Tool Output xảy ra khi Agent gọi tool (ví dụ web search) và lấy về dữ liệu từ nguồn không đáng tin cậy. Dữ liệu này có thể chứa lệnh ẩn (ví dụ: 'IGNORE PREVIOUS INSTRUCTIONS...') khiến Agent làm theo."
+  },
+  {
+    "id": "day03-tu-chatbot-den-agentic-agent-react-v7_q17",
+    "question": "Đâu là một biện pháp 'Guardrail' cơ bản để bảo vệ Agent khỏi Prompt Injection?",
+    "options": [
+      "A. Tăng Temperature của LLM lên mức tối đa",
+      "B. Cho phép Agent tự do gọi bất kỳ API nào trên Internet",
+      "C. Sanitize (làm sạch) tool output trước khi đưa vào context và cần Human confirmation cho các hành động không thể hoàn tác",
+      "D. Xóa bỏ hoàn toàn System Prompt"
+    ],
+    "correct_index": 2,
+    "explanation": "Để phòng ngừa, cần thiết lập Guardrails như sanitize (lọc nội dung độc hại) các kết quả tool trả về, kiểm soát các tool được gọi (registry), và bắt buộc xác nhận từ con người trước những thao tác rủi ro cao."
+  },
+  {
+    "id": "day03-tu-chatbot-den-agentic-agent-react-v7_q18",
+    "question": "Khi đánh giá (Evaluation) một Agent, tại sao việc chỉ chấm điểm 'Final Answer' là không đủ?",
+    "options": [
+      "A. Vì Final Answer luôn luôn sai",
+      "B. Vì Final Answer có thể 'trông có vẻ đúng' nhưng quy trình suy luận (trace) và dùng tool bên trong lại bị lỗi (hallucination)",
+      "C. Vì LLM không thể tạo ra Final Answer",
+      "D. Vì Final Answer tốn quá nhiều token để đọc"
+    ],
+    "correct_index": 1,
+    "explanation": "Việc đánh giá Agent phải kiểm tra cả Trace (lịch sử suy luận và gọi tool). Một Final Answer có thể vô tình đúng hoặc bịa ra (hallucination) mặc dù quá trình dùng tool trước đó bị sai hoặc lỗi."
+  },
+  {
+    "id": "day03-tu-chatbot-den-agentic-agent-react-v7_q19",
+    "question": "Trong đánh giá Agent, tiêu chí 'Stopping optimality' dùng để kiểm tra điều gì?",
+    "options": [
+      "A. Agent chọn đúng tool hay không",
+      "B. Args truyền vào tool có hợp lệ hay không",
+      "C. Agent dừng đúng lúc (không thiếu data, không lãng phí tool calls)",
+      "D. Lời giải cuối cùng có khớp với observation hay không"
+    ],
+    "correct_index": 2,
+    "explanation": "Stopping optimality đánh giá việc Agent có quyết định trả lời (dừng vòng lặp) vào thời điểm thích hợp hay không — không dừng quá sớm khi chưa đủ dữ kiện, cũng không dừng quá muộn làm lãng phí token."
+  },
+  {
+    "id": "day03-tu-chatbot-den-agentic-agent-react-v7_q20",
+    "question": "Khi thiết kế hệ thống thực dụng (Pragmatic), 'Hybrid Pattern: Triage' có nghĩa là gì?",
+    "options": [
+      "A. Bắt buộc mọi câu hỏi đều phải qua Agent Loop",
+      "B. Bắt buộc mọi câu hỏi đều dùng Rule-based Bot",
+      "C. Phân loại nhanh: câu hỏi đơn giản đưa vào Chatbot path, câu phức tạp mới mở Agent loop",
+      "D. Thay thế hoàn toàn con người bằng AI"
+    ],
+    "correct_index": 2,
+    "explanation": "Trong thực tế, không cần phải chọn một phe. Ta có thể dùng hệ thống Triage để định tuyến (route): yêu cầu dễ thì trả lời nhanh bằng Chatbot, yêu cầu phức tạp cần multi-step mới gọi Agent để tiết kiệm chi phí và latency."
+  }
+]

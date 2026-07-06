@@ -1,0 +1,206 @@
+[
+  {
+    "id": "day23_q1",
+    "question": "LangGraph được giới thiệu là framework gì?",
+    "options": [
+      "A. Framework orchestration theo graph để xây workflow agent có loop, interrupt, persistence và fault tolerance.",
+      "B. Thư viện dùng để thiết kế giao diện đồ họa cho ứng dụng web.",
+      "C. Một loại cơ sở dữ liệu đồ thị chuyên dụng.",
+      "D. Framework chuyên dụng chỉ để quản lý database."
+    ],
+    "correct_index": 0,
+    "explanation": "LangGraph được định nghĩa là một framework orchestration theo graph gồm typed state, node functions, edges, và checkpointing để xây dựng workflow agent hỗ trợ loop, interrupt, persistence và fault tolerance."
+  },
+  {
+    "id": "day23_q2",
+    "question": "Khi nào thì LCEL (chain một chiều) KHÔNG CÒN đủ để xử lý workflow?",
+    "options": [
+      "A. Khi task đơn giản, single-shot.",
+      "B. Khi hệ thống không cần human approval.",
+      "C. Khi workflow cần trạng thái, nhánh, vòng lặp và kiểm soát lỗi (retry, human approval, resume sau crash).",
+      "D. Khi không cần lưu state dài hạn."
+    ],
+    "correct_index": 2,
+    "explanation": "LCEL (chain) thường là một chiều và đủ cho task đơn giản. Khi agent cần loop, retry, human approval và resume sau crash (tức là cần state, nhánh, kiểm soát lỗi), chúng ta cần chuyển sang dùng LangGraph."
+  },
+  {
+    "id": "day23_q3",
+    "question": "Đâu là 4 khái niệm nền tảng (Core API) của StateGraph trong LangGraph?",
+    "options": [
+      "A. Node, Edge, Chain, Prompt.",
+      "B. State, node, edge, reducer.",
+      "C. Thread, Checkpoint, HITL, Retry.",
+      "D. Model, Tool, Agent, Executor."
+    ],
+    "correct_index": 1,
+    "explanation": "Bài giảng nêu rõ 'State, node, edge, reducer là bốn khái niệm nền tảng của StateGraph'."
+  },
+  {
+    "id": "day23_q4",
+    "question": "Trong LangGraph, quy tắc thiết kế state nào sau đây là KHÔNG chính xác?",
+    "options": [
+      "A. Flat, ít nested dict.",
+      "B. Reducer rõ ràng cho list.",
+      "C. Nên lưu blob (file) lớn trực tiếp trong state để dễ truy xuất.",
+      "D. Versioned khi schema thay đổi."
+    ],
+    "correct_index": 2,
+    "explanation": "Một trong 5 quy tắc thiết kế state là 'Lean: không lưu blob lớn'. Việc lưu dữ liệu lớn làm chậm quá trình checkpointing."
+  },
+  {
+    "id": "day23_q5",
+    "question": "Default reducer trong LangGraph hoạt động theo cơ chế nào?",
+    "options": [
+      "A. Ném lỗi (exception) khi có hai node cùng ghi một field.",
+      "B. Overwrite (Ghi đè).",
+      "C. Append (Nối thêm vào list).",
+      "D. Tự động merge các dictionary."
+    ],
+    "correct_index": 1,
+    "explanation": "Default reducer của LangGraph là overwrite (ghi đè). Nếu 2 node cùng ghi một field list mà không khai báo reducer, dữ liệu cũ sẽ bị mất."
+  },
+  {
+    "id": "day23_q6",
+    "question": "Trong reducer, luật merge state 'Append' thường phù hợp nhất cho field nào sau đây?",
+    "options": [
+      "A. status hiện tại.",
+      "B. route hiện tại.",
+      "C. final answer.",
+      "D. messages (danh sách tin nhắn)."
+    ],
+    "correct_index": 3,
+    "explanation": "Cơ chế Append (nối thêm) rất phù hợp cho các list như messages, tool results, errors, audit events, metric records. Overwrite phù hợp cho status, route, final answer."
+  },
+  {
+    "id": "day23_q7",
+    "question": "Nguyên tắc nào KHÔNG nằm trong checklist khi thiết kế Node function dùng trong production?",
+    "options": [
+      "A. Pure-ish: không side effect nếu tránh được.",
+      "B. Luôn mutate (sửa đổi trực tiếp) toàn bộ state để tối ưu bộ nhớ.",
+      "C. Idempotent cho retry.",
+      "D. Log đủ cho audit."
+    ],
+    "correct_index": 1,
+    "explanation": "Nguyên tắc thiết kế Node function tốt là nên return 'partial update' (chỉ cập nhật những field cần thiết), không được mutate trực tiếp toàn bộ state."
+  },
+  {
+    "id": "day23_q8",
+    "question": "Vai trò của Conditional edges (Dynamic routing) trong LangGraph là gì?",
+    "options": [
+      "A. Tự động sửa lỗi syntax của node function.",
+      "B. Nhận state và trả về tên nhánh tiếp theo để định tuyến động, giúp tối ưu cost, latency và risk.",
+      "C. Lưu trữ vĩnh viễn toàn bộ lịch sử hội thoại của agent.",
+      "D. Ghi đè các cấu hình của state mặc định một cách tự động."
+    ],
+    "correct_index": 1,
+    "explanation": "Conditional edges có nhiệm vụ nhận state và trả về tên nhánh tiếp theo, giúp định tuyến động (ví dụ: easy query vào cheap path, risky action thì chuyển sang nhánh human approval)."
+  },
+  {
+    "id": "day23_q9",
+    "question": "Thứ tự (Build order) để xây dựng một runnable graph trong LangGraph là gì?",
+    "options": [
+      "A. Compile -> Add edges -> Define state -> Implement nodes.",
+      "B. Implement nodes -> Define state -> Compile -> Add edges.",
+      "C. Define state schema -> Implement nodes -> Implement route functions -> Add edges -> Compile.",
+      "D. Add edges -> Compile -> Implement nodes -> Define state."
+    ],
+    "correct_index": 2,
+    "explanation": "Build order chuẩn của một runnable graph là: 1. Define state schema -> 2. Implement nodes -> 3. Implement route functions -> 4. Add edges -> 5. Compile with checkpointer -> 6. Invoke with thread id."
+  },
+  {
+    "id": "day23_q10",
+    "question": "Khái niệm 'Thread' trong phần Persistence & Time Travel của LangGraph mang ý nghĩa gì?",
+    "options": [
+      "A. Một phiên workflow, ví dụ một user request hoặc một support ticket.",
+      "B. Một tiến trình (process) chạy nền trên hệ điều hành.",
+      "C. Tính năng tự động scale ứng dụng trên cloud.",
+      "D. Khả năng chạy song song nhiều mô hình AI cùng lúc."
+    ],
+    "correct_index": 0,
+    "explanation": "Trong Persistence của LangGraph, Thread đại diện cho một phiên workflow (ví dụ: một user request hoặc một ticket), giúp phân tách và theo dõi các luồng chạy độc lập."
+  },
+  {
+    "id": "day23_q11",
+    "question": "Lợi ích chính của việc sử dụng Checkpointing trong LangGraph là gì?",
+    "options": [
+      "A. Tiết kiệm băng thông mạng khi gọi API LLM.",
+      "B. Biến graph thành workflow có khả năng pause, resume, replay và debug.",
+      "C. Tăng tốc độ phản hồi của LLM lên gấp đôi.",
+      "D. Tự động sinh ra các prompt mới tốt hơn."
+    ],
+    "correct_index": 1,
+    "explanation": "Checkpointing lưu lại snapshot của state sau mỗi bước, qua đó biến graph thành một workflow có khả năng pause, resume, replay và debug."
+  },
+  {
+    "id": "day23_q12",
+    "question": "Mục đích của tính năng Replay (Time Travel) trong LangGraph là gì?",
+    "options": [
+      "A. Tự động tạo dữ liệu training từ log cũ.",
+      "B. Chạy lại (replay) từ một checkpoint cụ thể trong quá khứ để debug hoặc A/B test một route khác.",
+      "C. Xóa các checkpoint bị lỗi để giải phóng bộ nhớ tự động.",
+      "D. Khôi phục mật khẩu người dùng bị mất."
+    ],
+    "correct_index": 1,
+    "explanation": "Tính năng Replay cho phép chạy lại luồng từ một checkpoint nhất định trong quá khứ, rất hữu ích cho việc debug hoặc chạy A/B test các hướng rẽ (route) khác nhau."
+  },
+  {
+    "id": "day23_q13",
+    "question": "Cơ chế 'Human-in-the-loop' (HITL) thường được sử dụng trong tình huống nào?",
+    "options": [
+      "A. Khi cần người dùng phê duyệt (approval) trước một destructive action hoặc cần làm rõ thông tin.",
+      "B. Khi muốn agent tự động chạy vô hạn mà không cần can thiệp.",
+      "C. Khi muốn tăng tốc độ thực thi của agent lên mức tối đa.",
+      "D. Khi agent chỉ thực hiện các truy vấn đơn giản, ít rủi ro."
+    ],
+    "correct_index": 0,
+    "explanation": "Approval từ người dùng (human) rất cần thiết trước khi hệ thống thực hiện các destructive action (hành động nguy hiểm/ảnh hưởng dữ liệu), hoặc khi cần làm rõ khi thiếu thông tin."
+  },
+  {
+    "id": "day23_q14",
+    "question": "Quá trình Error recovery thường được thiết kế với 3 tầng (layer) nào?",
+    "options": [
+      "A. Retry, Restart, Rebuild.",
+      "B. Retry (với backoff/max attempts), Fallback (model/tool), và Dead-letter (manual review).",
+      "C. Log error, Alert admin, Ignore failure.",
+      "D. Delete state, Update state, Insert state."
+    ],
+    "correct_index": 1,
+    "explanation": "Chiến lược Error recovery gồm 3 tầng: 1) Retry có giới hạn và backoff, 2) Fallback sang model hoặc tool khác, 3) Chuyển vào Dead-letter queue để con người review."
+  },
+  {
+    "id": "day23_q15",
+    "question": "Tại sao khi thiết kế Node cho việc retry (ví dụ: gửi email, charge payment), Node đó cần phải có tính chất 'idempotent'?",
+    "options": [
+      "A. Để tránh việc thực hiện một hành động nhiều lần gây lỗi nghiệp vụ (như trừ tiền nhiều lần cho 1 hóa đơn).",
+      "B. Để giảm dung lượng lưu trữ của State trong Checkpoint.",
+      "C. Để tự động vượt qua bước Human approval.",
+      "D. Để có thể tăng số lần retry lên vô hạn một cách an toàn."
+    ],
+    "correct_index": 0,
+    "explanation": "Tính chất Idempotent đảm bảo hành động dù có được gọi lại nhiều lần (khi retry) thì kết quả cuối cùng vẫn như gọi 1 lần. Điều này ngăn chặn việc thanh toán trùng lặp hoặc gửi trùng email."
+  },
+  {
+    "id": "day23_q16",
+    "question": "Khi có 'Large state' (document lớn, blob), bài giảng khuyên nên lưu trữ như thế nào trong Checkpoint để tránh làm chậm hệ thống?",
+    "options": [
+      "A. Lưu trữ trực tiếp toàn bộ dữ liệu vào state dưới dạng chuỗi Base64.",
+      "B. Lưu trữ reference (đường dẫn, ID) thay vì lưu full document/blob.",
+      "C. Chỉ lưu bằng SQLite saver, không dùng Postgres.",
+      "D. Nén toàn bộ dữ liệu thành file zip trước khi lưu vào state."
+    ],
+    "correct_index": 1,
+    "explanation": "Việc lưu các blob lớn sẽ làm quá trình checkpoint bị chậm lại đáng kể. Thay vào đó, nên lưu lại các reference (như URL, file ID) trong state."
+  },
+  {
+    "id": "day23_q17",
+    "question": "Trong thực tế, field 'audit_log' nên sử dụng reducer loại nào?",
+    "options": [
+      "A. Overwrite.",
+      "B. Append.",
+      "C. Merge dict.",
+      "D. Delete."
+    ],
+    "correct_index": 1,
+    "explanation": "Field audit_log dùng để ghi nhận chuỗi sự kiện lịch sử theo thời gian. Sử dụng reducer kiểu Append giúp nối thêm log mới vào danh sách mà không làm mất các log cũ."
+  }
+]

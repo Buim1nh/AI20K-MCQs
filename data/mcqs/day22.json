@@ -1,0 +1,194 @@
+[
+  {
+    "id": "day22_q1",
+    "question": "Tại sao SFT (Supervised Fine-Tuning) được xem là chưa đủ trong quá trình huấn luyện LLM?",
+    "options": [
+      "A. SFT dạy model phân biệt câu trả lời tốt và xấu.",
+      "B. SFT dạy model 'nói gì', nhưng không dạy 'nói như thế nào' (hành vi, tính an toàn).",
+      "C. SFT tốn kém hơn nhiều so với RLHF.",
+      "D. SFT yêu cầu Reward Model để hoạt động."
+    ],
+    "correct_index": 1,
+    "explanation": "SFT chỉ dạy model format câu trả lời ('nói gì'). Alignment (như RLHF/DPO) mới dạy model 'nói như thế nào' (hành vi, phân biệt tốt/xấu, an toàn, helpful)."
+  },
+  {
+    "id": "day22_q2",
+    "question": "Nhược điểm chính của quá trình RLHF (Reinforcement Learning from Human Feedback) truyền thống là gì?",
+    "options": [
+      "A. Cần ít nhất 3 model chạy đồng thời, chi phí cao và dễ gặp PPO instability.",
+      "B. Không sử dụng preference data.",
+      "C. Chỉ áp dụng được cho các mô hình có kích thước dưới 10 tỷ tham số.",
+      "D. Không thể tối ưu hóa policy mà chỉ tạo ra Reward Model."
+    ],
+    "correct_index": 0,
+    "explanation": "RLHF pipeline rất phức tạp, cần 3 models (SFT, Reward Model, PPO), dễ gặp PPO instability, reward hacking và tốn kém chi phí cơ sở hạ tầng lẫn annotators."
+  },
+  {
+    "id": "day22_q3",
+    "question": "Ý tưởng cốt lõi của DPO (Direct Preference Optimization) là gì?",
+    "options": [
+      "A. Sử dụng Reward Model độc lập để chấm điểm từng câu trả lời.",
+      "B. Train Reward Model trước, sau đó dùng thuật toán PPO.",
+      "C. Bỏ Reward Model, train trực tiếp trên preference data (cặp câu trả lời tốt/xấu) nhờ closed-form solution.",
+      "D. Thay thế hoàn toàn SFT bằng Reinforcement Learning."
+    ],
+    "correct_index": 2,
+    "explanation": "DPO chứng minh optimal RLHF policy có closed-form solution, cho phép train trực tiếp trên cặp preference data bằng cross-entropy mà không cần Reward Model trung gian."
+  },
+  {
+    "id": "day22_q4",
+    "question": "Trong công thức DPO, tham số beta (KL penalty) có vai trò gì?",
+    "options": [
+      "A. Kiểm soát kích thước (length) của văn bản đầu ra.",
+      "B. Điều chỉnh số lượng token tối đa trong quá trình sinh văn bản.",
+      "C. Kiểm soát mức độ alignment, beta cao giúp model giữ gần với reference model hơn.",
+      "D. Tăng tốc quá trình huấn luyện bằng cách bỏ qua reference model."
+    ],
+    "correct_index": 2,
+    "explanation": "Beta trong DPO đóng vai trò là KL penalty. Beta cao khiến model bị giữ gần với reference model hơn (ít thay đổi kiến thức cũ), beta thấp cho model tự do 'rời xa' ref model để optimize preference."
+  },
+  {
+    "id": "day22_q5",
+    "question": "Length hacking trong quá trình DPO là hiện tượng gì?",
+    "options": [
+      "A. Model học cách từ chối trả lời (refusal) những câu hỏi dài.",
+      "B. Model sinh ra các câu trả lời ngắn gọn hơn mức cần thiết.",
+      "C. Model ưu tiên tạo ra các response dài vì thường nhận được nhiều log-prob mass hơn, thay vì viết tốt.",
+      "D. Model cắt bớt ngữ cảnh của prompt để tiết kiệm bộ nhớ."
+    ],
+    "correct_index": 2,
+    "explanation": "Length hacking là một failure mode của DPO, khi model nhận thấy response dài thường được prefer hơn, nó sẽ học cách 'viết dài' thay vì 'viết tốt'."
+  },
+  {
+    "id": "day22_q6",
+    "question": "Phương pháp ORPO (Odds Ratio Preference Optimization) khác biệt như thế nào so với DPO?",
+    "options": [
+      "A. ORPO yêu cầu 3 model (Actor, Critic, Reward).",
+      "B. ORPO là single-stage alignment, kết hợp cả SFT loss và preference loss, không cần reference model.",
+      "C. ORPO dùng thuật toán PPO thay vì cross-entropy.",
+      "D. ORPO bắt buộc phải có một reference model mạnh hơn để hướng dẫn."
+    ],
+    "correct_index": 1,
+    "explanation": "ORPO kết hợp SFT loss và preference loss, cho phép huấn luyện trực tiếp từ base model thành aligned model trong 1 bước (single-stage), giảm 50% VRAM do không cần reference model."
+  },
+  {
+    "id": "day22_q7",
+    "question": "Thuật toán GRPO (Group Relative Policy Optimization) có đặc điểm nổi bật nào giúp tiết kiệm bộ nhớ?",
+    "options": [
+      "A. Không sử dụng optimizer trạng thái (optimizer state).",
+      "B. Giảm precision của mô hình xuống 4-bit mặc định.",
+      "C. Lấy trung bình reward của nhóm G samples làm baseline, qua đó bỏ được value model.",
+      "D. Sử dụng Rejection Sampling thay thế hoàn toàn cho backpropagation."
+    ],
+    "correct_index": 2,
+    "explanation": "GRPO (được dùng trong DeepSeek-R1) lấy trung bình reward của nhóm G samples cho cùng prompt làm baseline, giúp loại bỏ value/critic model, tiết kiệm khoảng 50% memory so với PPO thông thường."
+  },
+  {
+    "id": "day22_q8",
+    "question": "Phương pháp RLVR (Reinforcement Learning from Verifiable Rewards) phù hợp nhất với loại task nào?",
+    "options": [
+      "A. Tóm tắt văn bản (Summarization).",
+      "B. Sáng tác thơ và viết truyện (Creative writing).",
+      "C. Trả lời câu hỏi mở không có đáp án duy nhất (Open-ended dialogue).",
+      "D. Toán học (Math) và lập trình (Code), nơi có ground truth hoặc có thể kiểm tra programmatic."
+    ],
+    "correct_index": 3,
+    "explanation": "RLVR sử dụng reward bằng cách kiểm tra programmatic (như chạy unit test, kiểm tra định dạng regex, so khớp toán học), rất hiệu quả cho Math, Code thay vì các tác vụ subjective."
+  },
+  {
+    "id": "day22_q9",
+    "question": "Constitutional AI (CAI) sử dụng phương pháp nào để tạo preference data?",
+    "options": [
+      "A. Thuê hàng ngàn annotators để gán nhãn thủ công (Human annotation).",
+      "B. Model tự đánh giá (critique) output dựa trên một bộ quy tắc (constitution) và tự sửa (self-revise) để tạo cặp dữ liệu.",
+      "C. Thu thập dữ liệu từ các diễn đàn công cộng như Reddit và Twitter.",
+      "D. Dùng một model mã nguồn mở nhỏ hơn để chấm điểm model thương mại lớn."
+    ],
+    "correct_index": 1,
+    "explanation": "Trong CAI, model sẽ generate, critique dựa trên các nguyên tắc (constitution) đã định sẵn, sau đó tự revise. Các cặp (original, revised) được dùng làm preference data mà không cần human annotators."
+  },
+  {
+    "id": "day22_q10",
+    "question": "'Likelihood displacement' trong huấn luyện DPO xảy ra khi nào?",
+    "options": [
+      "A. Xác suất của câu trả lời được chọn (chosen) giảm trong quá trình train, mass bị dồn sang các token ngược nghĩa.",
+      "B. Model sinh ra các câu trả lời ngày càng dài vượt quá độ dài ngữ cảnh.",
+      "C. Model bắt đầu sử dụng ngôn ngữ lập trình thay vì ngôn ngữ tự nhiên.",
+      "D. Loss function bị gradient nổ (exploding gradient)."
+    ],
+    "correct_index": 0,
+    "explanation": "Likelihood displacement là triệu chứng khi prob của chosen giảm, margin âm do conflict, khiến cho mass xác suất bị dồn sang token ngược nghĩa, dẫn tới unalignment."
+  },
+  {
+    "id": "day22_q11",
+    "question": "Phương pháp SimPO cải thiện DPO ở điểm nào?",
+    "options": [
+      "A. SimPO yêu cầu thêm 1 Reward Model để tính reward chính xác hơn.",
+      "B. SimPO là reference-free (không cần reference model) và sử dụng average log-prob làm implicit reward.",
+      "C. SimPO chỉ hoạt động trên các model dưới 1 tỷ tham số để tăng tốc độ.",
+      "D. SimPO thay thế DPO bằng việc dùng KTO với nhãn thumbs-up/down."
+    ],
+    "correct_index": 1,
+    "explanation": "SimPO không cần reference model (pi_ref), sử dụng implicit reward là average log-prob đã chuẩn hóa theo chiều dài (length-normalized) cùng với target margin, giúp tiết kiệm VRAM và giải quyết length bias."
+  },
+  {
+    "id": "day22_q12",
+    "question": "Việc đánh giá alignment thông qua các 'Static benchmarks' (như MMLU, GSM8K, HumanEval) chủ yếu nhằm mục đích gì?",
+    "options": [
+      "A. Đo lường tốc độ sinh văn bản của model.",
+      "B. Đo lường response quality dựa trên đánh giá của người dùng thật.",
+      "C. Đo lường capability (năng lực kiến thức nền, toán, code) để xem model có bị quên kiến thức sau alignment không.",
+      "D. Đánh giá xem model có viết câu trả lời quá dài (length hacking) hay không."
+    ],
+    "correct_index": 2,
+    "explanation": "Static benchmarks dùng để đo năng lực cứng (capability) như kiến thức nền, giải toán, viết code, đảm bảo model không bị 'alignment tax' (quên kiến thức đã học ở pre-training) sau quá trình alignment."
+  },
+  {
+    "id": "day22_q13",
+    "question": "Phương pháp KTO (Kahneman-Tversky Optimization) sử dụng loại dữ liệu nào?",
+    "options": [
+      "A. Ranked pairs (câu A tốt hơn câu B).",
+      "B. Single-signal: chỉ cần nhãn good/bad (thumbs up/down) cho từng example độc lập.",
+      "C. Dữ liệu chưa gán nhãn (Unlabeled corpus).",
+      "D. Dữ liệu từ các bài test trắc nghiệm khách quan."
+    ],
+    "correct_index": 1,
+    "explanation": "KTO không yêu cầu preference pairs (cặp so sánh). Nó chỉ cần tín hiệu single-signal (như thumbs up/down), dựa trên lý thuyết prospect theory, rất dễ thu thập từ production logs."
+  },
+  {
+    "id": "day22_q14",
+    "question": "Trong xu hướng phát triển Synthetic Data (như thế hệ của Phi-3, Phi-4), người ta tập trung vào điều gì so với thế hệ đầu (Alpaca)?",
+    "options": [
+      "A. Copy output của teacher model một cách trực tiếp với số lượng khổng lồ.",
+      "B. Tạo dữ liệu 'textbook-like', có cấu trúc bài bản, và step-by-step reasoning thay vì chỉ copy.",
+      "C. Chỉ sử dụng dữ liệu từ con người mà không dùng AI gán nhãn.",
+      "D. Giảm số lượng token huấn luyện xuống mức tối thiểu."
+    ],
+    "correct_index": 1,
+    "explanation": "Các model thế hệ sau như Phi-3/Phi-4 đặt cược vào synthetic data dạng 'textbook-like', được tạo curriculum-driven, reasoning rõ ràng (CoT), giúp student model thậm chí có thể vượt qua teacher trên các tác vụ STEM."
+  },
+  {
+    "id": "day22_q15",
+    "question": "Hiện tượng 'Catastrophic forgetting' (quên thảm khốc) là rủi ro lớn nhất trong giai đoạn nào và thường được giải quyết bằng cách nào?",
+    "options": [
+      "A. Rủi ro trong PPO clipping, giải quyết bằng cách dùng DPO.",
+      "B. Rủi ro trong Domain adaptation (DAPT/TAPT), giải quyết bằng cách replay data (trộn dữ liệu domain với dữ liệu tổng hợp chung).",
+      "C. Rủi ro trong SFT, giải quyết bằng RLHF.",
+      "D. Rủi ro trong Quantization, giải quyết bằng BF16 mixed precision."
+    ],
+    "correct_index": 1,
+    "explanation": "Trong quá trình Domain Adaptation (huấn luyện thêm trên dữ liệu y tế, luật, code...), model rất dễ quên kiến thức cũ. Cách phổ biến để khắc phục là Replay (trộn 50% dữ liệu domain mới với 50% dữ liệu chung như Pile/RedPajama)."
+  },
+  {
+    "id": "day22_q16",
+    "question": "Để đánh giá 'response quality' (như tính hữu ích, văn phong phù hợp với con người), các benchmark nào thường được sử dụng?",
+    "options": [
+      "A. Static suites (như MMLU, GSM8K).",
+      "B. Judge-based benchmarks (như MT-Bench, AlpacaEval 2 LC, Chatbot Arena).",
+      "C. BLEU và ROUGE score.",
+      "D. Reward Model suites."
+    ],
+    "correct_index": 1,
+    "explanation": "Judge-based benchmarks (MT-bench, AlpacaEval, Arena) dùng LLM (như GPT-4) hoặc người thật (Chatbot Arena) làm giám khảo để đo lường mức độ ưa thích của câu trả lời, phản ánh đúng nhất 'response quality'."
+  }
+]

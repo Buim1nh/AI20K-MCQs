@@ -1,0 +1,182 @@
+[
+  {
+    "id": "day12-deployment-dua-agent-len-cloud_q1",
+    "question": "Sự khác biệt căn bản nhất giữa một ứng dụng CRUD truyền thống và một AI Agent khiến cho việc deploy Agent gặp nhiều thách thức là gì?",
+    "options": [
+      "A. Agent yêu cầu cơ sở dữ liệu lớn hơn nhiều so với ứng dụng CRUD.",
+      "B. Agent chạy reasoning loop mất nhiều thời gian (vài chục giây đến vài phút) và cần giữ trạng thái hội thoại (stateful).",
+      "C. Agent không thể chạy được trên các môi trường cloud thông thường mà bắt buộc phải dùng server vật lý.",
+      "D. Agent yêu cầu phải có GPU ở mọi môi trường deploy, kể cả localhost."
+    ],
+    "correct_index": 1,
+    "explanation": "Một CRUD app thường trả lời trong <1s, trong khi Agent chạy reasoning loop 10-60s+ (có khi vài phút) làm phá vỡ timeout của gateway, và có conversation memory mâu thuẫn với quy tắc stateless."
+  },
+  {
+    "id": "day12-deployment-dua-agent-len-cloud_q2",
+    "question": "Nguyên tắc 'Stateless processes' trong 12-Factor App được áp dụng cho AI Agent như thế nào?",
+    "options": [
+      "A. Agent phải hoàn toàn không có bộ nhớ (memory) để đảm bảo tuân thủ nguyên tắc.",
+      "B. Lưu trữ trạng thái (state) của Agent ngay trên RAM của instance đang chạy.",
+      "C. Sử dụng 'sticky session' làm giải pháp vĩnh viễn để giữ state trên một instance cụ thể.",
+      "D. Đưa trạng thái (externalize state) ra bên ngoài như Redis hoặc Postgres, không giữ trên instance."
+    ],
+    "correct_index": 3,
+    "explanation": "Mặc dù 12-factor nói agent phải stateless để scale, nhưng agent cần có memory. Giải pháp là externalize state (đưa ra ngoài) như lưu vào Redis hoặc Postgres, không giữ trên instance."
+  },
+  {
+    "id": "day12-deployment-dua-agent-len-cloud_q3",
+    "question": "Khi đóng gói AI Agent bằng Docker, base image nào sau đây được khuyến nghị là 'Default tốt' cho Machine Learning bằng Python?",
+    "options": [
+      "A. python:3.12",
+      "B. python:3.12-slim",
+      "C. python:3.12-alpine",
+      "D. distroless"
+    ],
+    "correct_index": 1,
+    "explanation": "python:3.12-slim được khuyên dùng làm default tốt cho ML Python vì nó tương thích với manylinux wheels (glibc). Alpine nên tránh cho ML vì dùng musl libc dẫn đến việc phải compile pip từ source rất chậm."
+  },
+  {
+    "id": "day12-deployment-dua-agent-len-cloud_q4",
+    "question": "Tại sao nên TRÁNH sử dụng base image Alpine khi đóng gói các thư viện Machine Learning (như pandas, matplotlib) bằng Docker?",
+    "options": [
+      "A. Vì Alpine quá lớn và tốn nhiều không gian đĩa.",
+      "B. Vì Alpine sử dụng musl libc, không tương thích với manylinux wheels, khiến pip phải compile từ source rất chậm.",
+      "C. Vì Alpine không hỗ trợ cài đặt Python.",
+      "D. Vì Alpine chứa quá nhiều lỗ hổng bảo mật (CVE) so với các base image khác."
+    ],
+    "correct_index": 1,
+    "explanation": "Alpine dùng musl libc, không tương thích manylinux wheels (glibc), làm cho pip phải compile từ source mọi package, làm cho quá trình build cực kỳ chậm và dung lượng cuối có thể lớn hơn."
+  },
+  {
+    "id": "day12-deployment-dua-agent-len-cloud_q5",
+    "question": "Để giải quyết vấn đề Gateway Timeout khi Agent chạy suy luận (reasoning) quá lâu, kỹ thuật nào được coi là chuẩn 'De-Facto' cho các LLM?",
+    "options": [
+      "A. Tăng timeout của Gateway lên vô hạn.",
+      "B. Streaming bằng Server-Sent Events (SSE) để trả về từng token và giữ connection luôn mở.",
+      "C. Chuyển tất cả các request sang dạng gRPC.",
+      "D. Buộc người dùng phải F5 (refresh) liên tục trang web."
+    ],
+    "correct_index": 1,
+    "explanation": "Streaming bằng SSE (Server-Sent Events) là chuẩn de-facto, giúp stream từng token về client, qua đó gửi data liên tục để lách timeout của gateway và cải thiện UX."
+  },
+  {
+    "id": "day12-deployment-dua-agent-len-cloud_q6",
+    "question": "Trong kiến trúc hệ thống của Agent, nếu sử dụng Nginx làm reverse proxy khi dùng Streaming (SSE), cái bẫy nào sau đây thường làm hỏng trải nghiệm streaming?",
+    "options": [
+      "A. Nginx không hỗ trợ giao thức HTTP/1.1.",
+      "B. Nginx mặc định bật 'proxy_buffering', gom các token lại thay vì gửi ngay cho client.",
+      "C. Nginx chặn tất cả các request có thời gian xử lý trên 10 giây.",
+      "D. Nginx tự động chuyển đổi SSE thành WebSocket."
+    ],
+    "correct_index": 1,
+    "explanation": "Nginx mặc định bật proxy_buffering, nó sẽ gom các token lại thành một cục lớn rồi mới trả về, làm mất đi tính chất streaming. Cần tắt bằng `proxy_buffering off` hoặc header `X-Accel-Buffering: no`."
+  },
+  {
+    "id": "day12-deployment-dua-agent-len-cloud_q7",
+    "question": "Mô hình Serverless Functions (như Vercel/Lambda) thường KHÔNG phù hợp để deploy Agent vì lý do chính nào sau đây?",
+    "options": [
+      "A. Không hỗ trợ ngôn ngữ Python.",
+      "B. Bị giới hạn (hard cap) về thời gian chạy (ví dụ 5 phút) và mất context giữa các lần gọi (invoke).",
+      "C. Giá thành đắt hơn hàng chục lần so với chạy máy chủ vật lý.",
+      "D. Bắt buộc phải dùng cơ sở dữ liệu NoSQL."
+    ],
+    "correct_index": 1,
+    "explanation": "Serverless functions có 'hard cap' thời gian (ví dụ Vercel Hobby chỉ 5 phút) và hoàn toàn stateless, khiến cho các tác vụ suy luận dài của agent dễ bị timeout và mất context."
+  },
+  {
+    "id": "day12-deployment-dua-agent-len-cloud_q8",
+    "question": "Một Agent có các endpoint /health (healthz). Đâu là hành vi đúng của các loại Health Check?",
+    "options": [
+      "A. Liveness probe thất bại sẽ gỡ container khỏi Load Balancer, Readiness probe thất bại sẽ restart container.",
+      "B. Cả Liveness và Readiness probe thất bại đều restart container.",
+      "C. Liveness probe thất bại sẽ restart container, Readiness probe thất bại sẽ ngưng gửi traffic (gỡ khỏi Load Balancer) nhưng không restart.",
+      "D. Cả Liveness và Readiness probe đều không có tác dụng can thiệp vào vòng đời container."
+    ],
+    "correct_index": 2,
+    "explanation": "Liveness ('Còn sống?') nếu fail sẽ restart container. Readiness ('Sẵn sàng nhận request?') nếu fail sẽ gỡ khỏi LB (ngưng traffic) nhưng KHÔNG restart."
+  },
+  {
+    "id": "day12-deployment-dua-agent-len-cloud_q9",
+    "question": "Khi cấu hình Auto-scaling (Horizontal Scaling) cho Agent, số liệu (metric) nào là phù hợp nhất để quyết định scale-out (thêm instance)?",
+    "options": [
+      "A. Phần trăm sử dụng CPU (CPU Utilization) cao.",
+      "B. Phần trăm sử dụng RAM (RAM Utilization) cao.",
+      "C. Độ dài của ổ cứng đĩa (Disk Usage).",
+      "D. Mức độ đồng thời (Concurrency) hoặc độ sâu của hàng đợi (Queue depth)."
+    ],
+    "correct_index": 3,
+    "explanation": "Agent thường là I/O-bound (chờ LLM API), do đó một instance có thể đầy request mà CPU vẫn thấp. Autoscale phải dựa trên concurrency hoặc queue depth."
+  },
+  {
+    "id": "day12-deployment-dua-agent-len-cloud_q10",
+    "question": "Trong bối cảnh Cost Protection, làm thế nào để ngăn chặn hiệu quả nhất việc một Agent 'đốt sạch tiền' do retry vô hạn hoặc bug?",
+    "options": [
+      "A. Chỉ dựa vào cấu hình 'monthly budget' (ngân sách hàng tháng) trên OpenAI dashboard vì nó sẽ tự chặn mọi request.",
+      "B. Ẩn API Key thật kỹ trong frontend code.",
+      "C. Triển khai Pre-call admission control: kiểm tra budget còn lại của hệ thống trước khi thực hiện gọi LLM, nếu vượt sẽ từ chối.",
+      "D. Thường xuyên đổi (rotate) API Key mỗi 5 phút một lần."
+    ],
+    "correct_index": 2,
+    "explanation": "Bẫy lớn là 'monthly budget' của OpenAI thường chỉ thông báo chứ KHÔNG chặn chi tiêu. Cách tốt nhất là tự xây dựng 'Pre-call admission control' để đếm token và ép budget trước khi thực sự gọi LLM."
+  },
+  {
+    "id": "day12-deployment-dua-agent-len-cloud_q11",
+    "question": "Remote MCP Server (theo chuẩn 2025) yêu cầu phương thức xác thực nào khi kết nối với client qua HTTP/SSE?",
+    "options": [
+      "A. Không cần xác thực nếu chạy trên Cloud.",
+      "B. OAuth 2.1 với luồng PKCE.",
+      "C. Basic Auth với username và password.",
+      "D. Xác thực qua địa chỉ MAC của thiết bị."
+    ],
+    "correct_index": 1,
+    "explanation": "Remote MCP server (spec 2025-06-18) bắt buộc dùng OAuth 2.1 (PKCE), trong khi kết nối cục bộ qua stdio thì không cần."
+  },
+  {
+    "id": "day12-deployment-dua-agent-len-cloud_q12",
+    "question": "Kỹ thuật 'Continuous (in-flight) batching' trong việc phục vụ mô hình LLM ở quy mô lớn (Frontier-scale) mang lại lợi ích chính là gì?",
+    "options": [
+      "A. Giảm dung lượng mô hình xuống để chạy trên điện thoại di động.",
+      "B. Cắt giảm 100% chi phí API bằng cách không dùng token.",
+      "C. Lên lịch lại batch ở mỗi bước decode, giúp GPU không bao giờ ngồi rảnh khi có request ngắn hoàn thành sớm.",
+      "D. Thay thế hoàn toàn cơ chế Attention của Transformer."
+    ],
+    "correct_index": 2,
+    "explanation": "Continuous batching lên lịch lại batch sau mỗi bước decode, thay ngay request mới vào khi có request xong, giúp giữ GPU luôn bận rộn thay vì phải chờ request dài nhất."
+  },
+  {
+    "id": "day12-deployment-dua-agent-len-cloud_q13",
+    "question": "Khi triển khai Agent có các hành động gây ra side-effect thực tế (như gửi email, trừ tiền), việc áp dụng cơ chế 'Retry tự động' (Just Retry) một cách mù quáng sẽ dẫn đến rủi ro gì?",
+    "options": [
+      "A. Không có rủi ro, Agent sẽ chạy nhanh hơn gấp đôi.",
+      "B. Request bị timeout nhưng thực tế bên thứ ba đã xử lý, dẫn đến hành động bị thực hiện hai lần (ví dụ: trừ tiền hai lần).",
+      "C. Xoá nhầm cơ sở dữ liệu của Agent.",
+      "D. Tự động đổi API key của hệ thống."
+    ],
+    "correct_index": 1,
+    "explanation": "Timeout không phân biệt được 'thất bại' hay 'thành công nhưng reply chậm'. Retry mù quáng sẽ dẫn đến làm việc hai lần (trừ tiền 2 lần). Do đó cần idempotency key."
+  },
+  {
+    "id": "day12-deployment-dua-agent-len-cloud_q14",
+    "question": "Khái niệm PagedAttention trong vLLM quản lý KV cache giống với kỹ thuật nào của hệ điều hành?",
+    "options": [
+      "A. Quản lý hệ thống file (File system).",
+      "B. Quản lý phân trang bộ nhớ ảo (Virtual memory paging), chia KV cache thành các block cố định không liền mạch.",
+      "C. Quản lý luồng xử lý đa nhân (Multithreading).",
+      "D. Quản lý phân vùng ổ cứng (Disk partitioning)."
+    ],
+    "correct_index": 1,
+    "explanation": "PagedAttention chia KV cache thành block cố định, không liền mạch - y như virtual memory paging của OS, giúp giảm lãng phí KV về gần zero."
+  },
+  {
+    "id": "day12-deployment-dua-agent-len-cloud_q15",
+    "question": "Tại sao giải pháp triển khai Agent ở 'Client-Side' (trình duyệt) thường không thực sự 'Keyless' nếu dùng mô hình LLM từ các provider như OpenAI/Anthropic?",
+    "options": [
+      "A. Vì trình duyệt không thể tạo ra file .env.",
+      "B. Việc nhúng API key trực tiếp vào JS bundle để gọi lên provider sẽ khiến key lộ cho người dùng và dễ bị lấy cắp.",
+      "C. Trình duyệt không hỗ trợ kết nối HTTPS.",
+      "D. API của OpenAI không cho phép gọi từ frontend."
+    ],
+    "correct_index": 1,
+    "explanation": "Nếu build tool nhúng API key thẳng vào JS bundle, key đó sẽ được ship xuống trình duyệt và dễ bị lấy cắp. Do đó, ngay cả agent 'client-side' gọi API của frontier model vẫn cần qua một backend proxy (BFF)."
+  }
+]

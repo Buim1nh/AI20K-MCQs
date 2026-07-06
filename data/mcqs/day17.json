@@ -1,0 +1,182 @@
+[
+  {
+    "id": "day17_q1",
+    "question": "Đâu là lý do chính khiến các AI agent mặc định thường 'quên' thông tin giữa các cuộc hội thoại?",
+    "options": [
+      "A. Do agent không được huấn luyện trên đủ lượng dữ liệu hội thoại",
+      "B. Do giới hạn của context window và hầu hết agent không được cấu hình bộ nhớ ngoài",
+      "C. Do các ngôn ngữ lập trình hiện đại không hỗ trợ lưu trữ trạng thái",
+      "D. Do API của LLM tự động xóa toàn bộ dữ liệu người dùng sau 24 giờ"
+    ],
+    "correct_index": 1,
+    "explanation": "Agent hiện tại có tính chất Stateless by default, context window có giới hạn và hầu hết agent không có bộ nhớ ngoài (external store)."
+  },
+  {
+    "id": "day17_q2",
+    "question": "Trong 'Context Engineering Framework' với 7 layers of context, khi context window gần đạt giới hạn, chiến lược cắt giảm (trim) nên được thực hiện như thế nào?",
+    "options": [
+      "A. Trim ngẫu nhiên các layer để đảm bảo tính đa dạng của thông tin",
+      "B. Trim từ trên xuống dưới, loại bỏ Policy Context đầu tiên",
+      "C. Trim từ dưới lên trên, giữ lại Policy Context cuối cùng vì không bao giờ được bỏ safety rules",
+      "D. Trim duy nhất System Context vì nó chiếm nhiều token nhất"
+    ],
+    "correct_index": 2,
+    "explanation": "Khi gần token limit, chiến lược là trim từ dưới lên. Policy context trim cuối cùng (safety không bao giờ bỏ)."
+  },
+  {
+    "id": "day17_q3",
+    "question": "Khi xảy ra xung đột (conflict) giữa 'User preference' và 'Policy constraint', nguyên tắc giải quyết nào là đúng theo Context Engineering Framework?",
+    "options": [
+      "A. User preference luôn thắng để ưu tiên cá nhân hóa trải nghiệm người dùng",
+      "B. Cả hai đều bị loại bỏ khỏi context để LLM tự quyết định",
+      "C. LLM tự động tổng hợp cả hai thành một prompt mới",
+      "D. Policy constraint luôn thắng để đảm bảo an toàn"
+    ],
+    "correct_index": 3,
+    "explanation": "Conflict resolution: user preference mâu thuẫn policy constraint -> policy luôn thắng. Cần explicit rules trong system design."
+  },
+  {
+    "id": "day17_q4",
+    "question": "Theo mô hình Cognitive Memory Model, 4 loại memory chính dành cho AI Agents là gì?",
+    "options": [
+      "A. Buffer, Summary, Sliding window, Vector",
+      "B. Redis, Chroma, PostgreSQL, Pinecone",
+      "C. Short-term, Long-term, Episodic, Semantic",
+      "D. Working, Cache, Hard drive, Cloud"
+    ],
+    "correct_index": 2,
+    "explanation": "4 loại Memory theo Cognitive Model cho AI Agents là Short-term (Working), Long-term (Declarative), Episodic và Semantic."
+  },
+  {
+    "id": "day17_q5",
+    "question": "Short-term memory (Working memory) của AI agent tương đương với thành phần nào trong máy tính?",
+    "options": [
+      "A. Ổ cứng (Hard drive) lưu trữ vĩnh viễn",
+      "B. RAM, cung cấp quyền truy cập nhanh, tạm thời và giới hạn dung lượng",
+      "C. CPU, xử lý tính toán chính",
+      "D. Băng thông mạng internet"
+    ],
+    "correct_index": 1,
+    "explanation": "Context Window = RAM — Nhanh, tạm thời, giới hạn dung lượng (∼128K tokens). Tương đương với Short-term/Working memory."
+  },
+  {
+    "id": "day17_q6",
+    "question": "Chiến lược quản lý Short-term Memory nào được đánh giá là 'best tradeoff' (cân bằng tốt nhất) cho môi trường production?",
+    "options": [
+      "A. Buffer: giữ tất cả các tin nhắn",
+      "B. Summary: LLM liên tục tóm tắt toàn bộ lịch sử cũ",
+      "C. Sliding window: kết hợp system prompt, summary và K lượt hội thoại (turns) gần nhất",
+      "D. LRU: tự động xóa token ít sử dụng nhất"
+    ],
+    "correct_index": 2,
+    "explanation": "Sliding window (system + summary + last K turns) được coi là best tradeoff cho production vì không mất nội dung cốt lõi và giữ được context mới nhất mà không vượt limit."
+  },
+  {
+    "id": "day17_q7",
+    "question": "Semantic Memory trong AI agent thường được triển khai (implement) bằng công nghệ lưu trữ nào?",
+    "options": [
+      "A. Relational Database truyền thống (như PostgreSQL)",
+      "B. Key-Value Store (như Redis)",
+      "C. Embeddings + Vector DB (như Chroma, Pinecone)",
+      "D. In-memory Cache"
+    ],
+    "correct_index": 2,
+    "explanation": "Semantic memory thường dùng Embeddings + Vector DB (ví dụ Chroma, Pinecone) để phục vụ Domain knowledge retrieval qua tính toán cosine similarity."
+  },
+  {
+    "id": "day17_q8",
+    "question": "Trong luồng Memory Management Flow, việc ghi (persist) dữ liệu vào bộ nhớ dài hạn nên được thực hiện khi nào là tốt nhất?",
+    "options": [
+      "A. Bất cứ khi nào người dùng vừa gửi tin nhắn mới",
+      "B. Chỉ persist sau khi hoàn thành task (task completion) để tránh trạng thái không nhất quán",
+      "C. Tại ngay thời điểm bắt đầu một phiên hội thoại (session) mới",
+      "D. Sau mỗi lượt suy nghĩ (thought) của agent"
+    ],
+    "correct_index": 1,
+    "explanation": "Chỉ persist sau task completion — không write giữa chừng để tránh inconsistent state."
+  },
+  {
+    "id": "day17_q9",
+    "question": "Đối với Episodic Memory, chiến lược 'Importance decay' có ý nghĩa là gì?",
+    "options": [
+      "A. Gộp các episode có nội dung tương tự nhau lại thành một",
+      "B. Trích xuất chiến lược có thể tái sử dụng thành thư viện kỹ năng (skill library)",
+      "C. Điểm số (score) đánh giá độ quan trọng của các episode sẽ giảm dần theo thời gian",
+      "D. Tự động xóa các episode có độ dài dưới 100 token"
+    ],
+    "correct_index": 2,
+    "explanation": "Importance decay là một kỹ thuật quản lý Episodic Memory, trong đó điểm score của một tập ký ức (episode) bị giảm theo thời gian."
+  },
+  {
+    "id": "day17_q10",
+    "question": "Nguyên tắc 'Privacy-by-Design' trong việc thiết kế Agent Memory yêu cầu điều gì liên quan đến Thông tin nhận dạng cá nhân (PII)?",
+    "options": [
+      "A. Mặc định tự động lưu trữ mọi PII để tối ưu hóa việc cá nhân hóa",
+      "B. Mặc định không lưu PII, người dùng phải explicit opt-in trước khi agent ghi nhớ thông tin cá nhân",
+      "C. Chỉ cho phép lưu PII vào Redis và phải mã hóa chúng",
+      "D. Được phép lưu PII nhưng hệ thống phải tự động xóa sau 30 ngày"
+    ],
+    "correct_index": 1,
+    "explanation": "Privacy-by-Design quy định mặc định không lưu PII. User phải explicit opt-in trước khi agent ghi nhớ thông tin cá nhân."
+  },
+  {
+    "id": "day17_q11",
+    "question": "Theo xu hướng Agent Memory 2025-2026, các file nhận dạng (Identity files) như AGENTS.md, SOUL.md đóng vai trò gì?",
+    "options": [
+      "A. Là cơ sở dữ liệu Vector lưu trữ tài liệu của dự án",
+      "B. Là lớp Control Plane giúp định hình quy tắc, persona, workflow và hành vi nhất quán",
+      "C. Là nơi lưu trữ toàn bộ chuỗi hội thoại (full transcript) để backup",
+      "D. Là các file code chạy ngầm (backend) để tự động xóa bộ nhớ thừa"
+    ],
+    "correct_index": 1,
+    "explanation": "Identity files (như AGENTS.md, SOUL.md, MEMORY.md) trở thành lớp control plane giúp phiên mới bootstrap nhanh, giữ hành vi nhất quán."
+  },
+  {
+    "id": "day17_q12",
+    "question": "Đâu là rủi ro bảo mật chính khi triển khai 'Heartbeat loops' kết hợp với persistent memory cho AI agent?",
+    "options": [
+      "A. Prompt injection có thể trở thành memory poisoning hoặc backlog poisoning kéo dài qua nhiều phiên",
+      "B. Agent tự động chia sẻ thông tin cá nhân của người dùng lên mạng xã hội",
+      "C. Gây sập hệ thống do vòng lặp vô hạn làm cạn kiệt CPU",
+      "D. Tự động xóa sạch mọi preferences của người dùng trong Redis"
+    ],
+    "correct_index": 0,
+    "explanation": "Heartbeat + persistent memory khiến prompt injection không chỉ phá một lượt chat mà còn có thể trở thành memory poisoning hoặc backlog poisoning kéo dài qua nhiều phiên."
+  },
+  {
+    "id": "day17_q13",
+    "question": "Khái niệm 'Compiled Knowledge Base' (hay LLM Wiki) có ưu điểm gì so với Plain RAG (Retrieval-Augmented Generation)?",
+    "options": [
+      "A. Tiêu tốn ít dung lượng lưu trữ hơn vì nó chỉ lưu các file văn bản thô",
+      "B. LLM liên tục tích lũy và tổng hợp kiến thức thành wiki liên kết, có audit trail và timeline, tốt hơn khi câu hỏi lặp lại trên corpus thay đổi liên tục",
+      "C. Tốc độ tìm kiếm (retrieval) nhanh hơn nhờ dùng thuật toán keyword search thay cho vector search",
+      "D. Cho phép người dùng trực tiếp sửa đổi trọng số (weights) của LLM"
+    ],
+    "correct_index": 1,
+    "explanation": "Compiled KB (LLM Wiki) tích lũy knowledge thành wiki liên kết, đại diện cho entity/concept, hợp để theo dõi timeline/contradiction và audit trail thay vì chỉ dùng top-k chunks thô như RAG."
+  },
+  {
+    "id": "day17_q14",
+    "question": "Tại sao kỹ thuật 'Compaction' (tóm tắt thành notes) lại hiệu quả hơn so với việc đưa toàn bộ lịch sử trò chuyện (full transcript) vào context window?",
+    "options": [
+      "A. Vì nó hoàn toàn miễn phí và không sử dụng bất kỳ API token nào",
+      "B. Vì context window không bị lấp đầy bởi các vấn đề 'đã xử lý xong', giảm latency và đảm bảo agent chỉ mang theo những gì phục vụ suy luận tiếp theo",
+      "C. Vì các LLM hiện tại không thể đọc được transcript có độ dài vượt quá 10 lượt hội thoại",
+      "D. Vì nó tự động dịch nội dung sang tiếng Anh để LLM hiểu nhanh hơn"
+    ],
+    "correct_index": 1,
+    "explanation": "Compaction tốt hơn vì full transcript kéo theo phần đã 'xử xong', tăng latency, tăng chi phí và giảm độ chính xác. Agent chỉ nên mang theo những gì còn phục vụ lượt suy luận tiếp theo."
+  },
+  {
+    "id": "day17_q15",
+    "question": "Trong kiến trúc LangGraph Memory State (Code-level), pattern tích hợp (integration pattern) chuẩn gồm các bước thực thi nào theo thứ tự?",
+    "options": [
+      "A. Trích xuất dữ liệu -> Tóm tắt nội dung -> Xóa dữ liệu cũ",
+      "B. Chạy Node save_memory -> Xử lý truy vấn -> Chạy Node load_memory",
+      "C. Node load_memory đọc memory lúc bắt đầu -> Inject vào system prompt theo priority -> Node save_memory ghi dữ liệu khi kết thúc",
+      "D. Lưu trữ cục bộ toàn bộ hội thoại -> Trích xuất Entity -> Tạo Vector Embeddings"
+    ],
+    "correct_index": 2,
+    "explanation": "Integration pattern ở code-level: 1. Node load_memory đọc memory khi bắt đầu, 2. Inject vào system prompt theo priority, 3. Node save_memory ghi khi kết thúc."
+  }
+]

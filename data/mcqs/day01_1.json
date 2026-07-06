@@ -1,0 +1,182 @@
+[
+  {
+    "id": "day01_1_q1",
+    "question": "Theo tài liệu, LLM là viết tắt của từ gì?",
+    "options": [
+      "A. Large Logic Model",
+      "B. Large Language Model",
+      "C. Local Language Model",
+      "D. Linear Learning Model"
+    ],
+    "correct_index": 1,
+    "explanation": "LLM là viết tắt của Large Language Model (Mô hình ngôn ngữ lớn), được định nghĩa trong slide 'Định nghĩa Large Language Model (LLM)'."
+  },
+  {
+    "id": "day01_1_q2",
+    "question": "Ba nhóm AI chính được phân loại trong bài học là gì?",
+    "options": [
+      "A. Machine Learning, Deep Learning, Supervised Learning",
+      "B. Discriminative AI, Generative AI, Agentic AI",
+      "C. Computer Vision, NLP, Robotics",
+      "D. Prompt Engineering, Fine-tuning, RAG"
+    ],
+    "correct_index": 1,
+    "explanation": "Bài giảng phân chia AI thành 3 nhóm chính: Discriminative AI (Phân loại, dự đoán), Generative AI (Sinh nội dung mới) và Agentic AI (Tự lập kế hoạch & hành động)."
+  },
+  {
+    "id": "day01_1_q3",
+    "question": "Đặc điểm cốt lõi của Agentic AI khác biệt với Generative AI thông thường là gì?",
+    "options": [
+      "A. Khả năng phân loại hình ảnh",
+      "B. Trả lời câu hỏi dựa trên prompt tĩnh",
+      "C. Khả năng tự lập kế hoạch và hành động (Goal → Plan → Action)",
+      "D. Tạo ra video từ văn bản"
+    ],
+    "correct_index": 2,
+    "explanation": "Agentic AI có khả năng nhận mục tiêu (Goal), tự lập kế hoạch (Plan) và thực thi hành động (Action) nhiều bước, thay vì chỉ tạo ra nội dung từ một prompt tĩnh."
+  },
+  {
+    "id": "day01_1_q4",
+    "question": "Kiến trúc nào đang chiếm ưu thế và được sử dụng trong các LLM hiện đại như GPT, Claude, Gemini?",
+    "options": [
+      "A. Encoder-only",
+      "B. Encoder-Decoder",
+      "C. Decoder-only",
+      "D. RNN"
+    ],
+    "correct_index": 2,
+    "explanation": "Các mô hình như GPT, Claude, Gemini sử dụng kiến trúc Decoder-only, đọc từ trái sang phải để dự đoán token tiếp theo. Kiến trúc này đang thắng thế nhờ khả năng scale tốt hơn."
+  },
+  {
+    "id": "day01_1_q5",
+    "question": "Trong kiến trúc Transformer, cơ chế nào cho phép mỗi token 'nhìn' thấy tất cả các token khác trong ngữ cảnh?",
+    "options": [
+      "A. Positional Encoding",
+      "B. Feed-Forward Network",
+      "C. Self-Attention",
+      "D. Input Embedding"
+    ],
+    "correct_index": 2,
+    "explanation": "Self-Attention là cơ chế cốt lõi cho phép mô hình 'chú ý' đến các phần quan trọng khác của input khi xử lý mỗi token, giúp giải quyết sự mập mờ của ngôn ngữ."
+  },
+  {
+    "id": "day01_1_q6",
+    "question": "Mục đích chính của Positional Encoding trong Transformer là gì?",
+    "options": [
+      "A. Tách văn bản thành các token nhỏ hơn",
+      "B. Giúp mô hình hiểu được thứ tự của các từ trong câu do bản thân Transformer xử lý dữ liệu song song",
+      "C. Biến đổi từ thành vector đại diện ngữ nghĩa",
+      "D. Tính toán xác suất của token tiếp theo"
+    ],
+    "correct_index": 1,
+    "explanation": "Vì Transformer xử lý toàn bộ câu cùng một lúc (song song) nên nó không tự biết thứ tự từ. Positional Encoding được cộng vào Input Embedding để cung cấp thông tin về vị trí/thứ tự của token."
+  },
+  {
+    "id": "day01_1_q7",
+    "question": "Trong công thức Scaled Dot-Product Attention, việc chia cho căn bậc hai của d_k có tác dụng gì?",
+    "options": [
+      "A. Tăng tốc độ huấn luyện mô hình",
+      "B. Làm dịu các điểm số quá lớn, tránh hiện tượng vanishing gradient do hàm Softmax",
+      "C. Giảm dung lượng bộ nhớ của mô hình",
+      "D. Loại bỏ các token không quan trọng"
+    ],
+    "correct_index": 1,
+    "explanation": "Việc chia cho căn bậc hai của d_k (Scaling) giúp làm dịu các điểm số quá lớn. Nếu không chia, hàm Softmax sẽ rất 'nhọn' và dẫn đến gradient biến mất (vanishing gradient), làm mô hình mất ổn định."
+  },
+  {
+    "id": "day01_1_q8",
+    "question": "Tại sao phải sử dụng Masked Self-Attention trong kiến trúc Decoder-only?",
+    "options": [
+      "A. Để che đi các từ nhạy cảm trong câu",
+      "B. Để ngăn mô hình nhìn thấy các token ở tương lai chưa được sinh ra, chống gian lận khi học",
+      "C. Để giảm chi phí tính toán attention",
+      "D. Để tập trung sự chú ý vào một khía cạnh ngữ cảnh cụ thể"
+    ],
+    "correct_index": 1,
+    "explanation": "Khi huấn luyện tự động sinh văn bản, phải che (mask) các từ tương lai để mô hình không thể 'gian lận' nhìn trước đáp án, biến nó thành một cỗ máy dự đoán tương lai tuyến tính."
+  },
+  {
+    "id": "day01_1_q9",
+    "question": "Tokenization là quá trình gì trong xử lý ngôn ngữ tự nhiên?",
+    "options": [
+      "A. Tách văn bản thành các đơn vị nhỏ (subword units) gọi là token để LLM xử lý",
+      "B. Dịch ngôn ngữ này sang ngôn ngữ khác",
+      "C. Chuyển đổi âm thanh thành văn bản",
+      "D. Tóm tắt một đoạn văn bản dài"
+    ],
+    "correct_index": 0,
+    "explanation": "Tokenization là việc tách văn bản (text) thành các token (subword units). LLM đọc các subword tokens chứ không đọc nguyên từ (word)."
+  },
+  {
+    "id": "day01_1_q10",
+    "question": "So với tiếng Anh, việc token hóa tiếng Việt thường tiêu tốn số lượng token như thế nào trên cùng một nội dung?",
+    "options": [
+      "A. Ít token hơn tiếng Anh do câu từ ngắn gọn",
+      "B. Số lượng token ngang bằng tiếng Anh",
+      "C. Tốn nhiều token hơn do chứa dấu, ký tự Unicode và từ thường bị tách nhỏ hơn",
+      "D. Không sử dụng token mà dùng trực tiếp byte"
+    ],
+    "correct_index": 2,
+    "explanation": "Tiếng Việt tốn nhiều token hơn tiếng Anh do các ký tự đặc biệt, dấu và Unicode làm cho mỗi từ có thể bị tách thành 1-2 tokens. Điều này dẫn đến chi phí API cao hơn."
+  },
+  {
+    "id": "day01_1_q11",
+    "question": "Các LLM như GPT hay Claude sinh ra văn bản dựa trên nguyên lý cốt lõi nào?",
+    "options": [
+      "A. Dịch thuật toàn bộ đoạn văn bản cùng một lúc",
+      "B. Dự đoán token tiếp theo (Next-Token Prediction) dựa trên xác suất tuần tự",
+      "C. Tìm kiếm trong cơ sở dữ liệu các câu trả lời đã được lưu sẵn",
+      "D. Phân tích cú pháp của câu để viết lại"
+    ],
+    "correct_index": 1,
+    "explanation": "LLM thực chất không 'hiểu' ngôn ngữ theo cách của con người mà nó dự đoán token tiếp theo có xác suất cao nhất một cách tuần tự (autoregressive)."
+  },
+  {
+    "id": "day01_1_q12",
+    "question": "Khái niệm 'Hallucination' trong LLM ám chỉ hiện tượng gì?",
+    "options": [
+      "A. Mô hình chạy quá tải và sinh ra lỗi hệ thống",
+      "B. Mô hình từ chối trả lời do vi phạm chính sách an toàn",
+      "C. Mô hình tự tin đưa ra thông tin sai lệch do chỉ đang tối ưu xác suất token",
+      "D. Mô hình không thể dự đoán được token tiếp theo"
+    ],
+    "correct_index": 2,
+    "explanation": "Hallucination là khi LLM bịa đặt thông tin. Lý do là LLM chỉ đang tối ưu xác suất sinh token cao nhất dựa trên dữ liệu đã học chứ không kiểm chứng sự thật."
+  },
+  {
+    "id": "day01_1_q13",
+    "question": "Tham số 'temperature' trong khi gọi API của LLM có tác dụng gì?",
+    "options": [
+      "A. Giới hạn số lượng token tối đa trong câu trả lời (max_tokens)",
+      "B. Điều chỉnh độ 'sáng tạo' của câu trả lời, giá trị cao thì đa dạng hơn, giá trị thấp (0) thì ổn định hơn",
+      "C. Lựa chọn mô hình ngôn ngữ sẽ sử dụng",
+      "D. Kiểm soát độ trễ (latency) của API"
+    ],
+    "correct_index": 1,
+    "explanation": "Temperature điều chỉnh độ sáng tạo: temperature = 0 làm cho kết quả mang tính deterministic (cố định), phù hợp cho phân tích, code; temperature cao hơn dùng cho sáng tạo văn bản."
+  },
+  {
+    "id": "day01_1_q14",
+    "question": "Vibe Coding được định nghĩa trong bài học là phương pháp lập trình như thế nào?",
+    "options": [
+      "A. Lập trình bằng cách kéo thả giao diện đồ họa",
+      "B. Viết mã thủ công từng dòng một mà không sử dụng AI",
+      "C. Mô tả ý tưởng/yêu cầu bằng ngôn ngữ tự nhiên để AI sinh ra code, sau đó người dùng review và chỉnh sửa",
+      "D. Sử dụng mã giả (pseudocode) để biên dịch trực tiếp thành phần mềm"
+    ],
+    "correct_index": 2,
+    "explanation": "Vibe Coding là sự chuyển đổi tư duy: không viết code từ đầu mà mô tả mục tiêu để AI generate code, còn lập trình viên đóng vai trò thiết kế, review và điều phối."
+  },
+  {
+    "id": "day01_1_q15",
+    "question": "Nếu ưu tiên chi phí thấp (cost) và độ trễ thấp (latency) cho các tác vụ trích xuất dữ liệu đơn giản hoặc số lượng lớn, bạn nên chọn mô hình nào?",
+    "options": [
+      "A. Claude Opus hoặc GPT-4o",
+      "B. Claude Haiku, Gemini Flash hoặc mô hình nhỏ mã nguồn mở",
+      "C. Các mô hình Agentic AI phức tạp",
+      "D. Claude Sonnet"
+    ],
+    "correct_index": 1,
+    "explanation": "Theo Framework chọn model nhanh, với ưu tiên cost/latency cho FAQ, trích xuất đơn giản hoặc batch jobs lớn, nên sử dụng các mô hình nhỏ, nhanh và rẻ như Haiku, Gemini Flash."
+  }
+]

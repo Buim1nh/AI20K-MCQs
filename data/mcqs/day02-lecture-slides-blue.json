@@ -1,0 +1,182 @@
+[
+  {
+    "id": "day02-lecture-slides-blue_q1",
+    "question": "Theo nội dung bài học, ba trụ cột nền tảng của AI Product là gì?",
+    "options": [
+      "A. AI Engineering, Data Science, Product Management",
+      "B. AI Engineering, Product Thinking, Design Thinking",
+      "C. System Engineering, Product Design, Machine Learning",
+      "D. Design Thinking, Software Engineering, Business Strategy"
+    ],
+    "correct_index": 1,
+    "explanation": "Ba trụ cột nền tảng của AI Product bao gồm: AI Engineering (Kỹ thuật hệ thống AI), Product Thinking (Tư duy sản phẩm) và Design Thinking (Tư duy thiết kế)."
+  },
+  {
+    "id": "day02-lecture-slides-blue_q2",
+    "question": "Theo mô hình Double Diamond, 'Diamond 1' tập trung vào mục tiêu gì?",
+    "options": [
+      "A. Tìm đúng giải pháp",
+      "B. Xây dựng và kiểm thử sản phẩm",
+      "C. Tìm đúng vấn đề",
+      "D. Mở rộng tệp khách hàng tiềm năng"
+    ],
+    "correct_index": 2,
+    "explanation": "Diamond 1 trong mô hình Double Diamond tập trung vào việc 'Tìm đúng vấn đề' thông qua hai bước: Khám phá (Discover) để mở rộng góc nhìn và Định nghĩa (Define) để chọn lọc dựa vào dữ liệu."
+  },
+  {
+    "id": "day02-lecture-slides-blue_q3",
+    "question": "Quy trình thiết kế lấy con người làm trung tâm (HCD) theo Don Norman bao gồm 4 bước lặp lại nào?",
+    "options": [
+      "A. Quan sát (Observation), Tạo ra ý tưởng (Ideation), Tạo mẫu thử (Prototype), Kiểm tra (Test)",
+      "B. Khám phá (Discover), Định nghĩa (Define), Phát triển (Develop), Triển khai (Deliver)",
+      "C. Phân tích (Analyze), Thiết kế (Design), Lập trình (Build), Đánh giá (Evaluate)",
+      "D. Lên kế hoạch (Plan), Xây dựng (Build), Đo lường (Measure), Học hỏi (Learn)"
+    ],
+    "correct_index": 0,
+    "explanation": "Quy trình HCD gồm 4 bước lặp lại: Quan sát (Observation), Tạo ra ý tưởng (Ideation), Tạo mẫu thử (Prototype), và Kiểm tra (Test) kèm theo sự tinh chỉnh liên tục (Iteration)."
+  },
+  {
+    "id": "day02-lecture-slides-blue_q4",
+    "question": "Đâu là một trong những sai lầm thường gặp (Anti-patterns) khi tích hợp AI?",
+    "options": [
+      "A. Xây dựng Problem Statement rõ ràng trước khi chọn công nghệ.",
+      "B. Lượng hóa tổn thất hiện tại (Baseline) một cách chi tiết.",
+      "C. Ưu tiên giải pháp (Solution-first) thay vì làm rõ quy trình vận hành và điểm nghẽn thực tế.",
+      "D. Thiết lập kịch bản kiểm thử và phương án đối chứng trước khi triển khai."
+    ],
+    "correct_index": 2,
+    "explanation": "Ưu tiên giải pháp (Solution-first) là một anti-pattern, tức là xây dựng chatbot/agent trước khi làm rõ quy trình vận hành và điểm nghẽn thực tế của bài toán."
+  },
+  {
+    "id": "day02-lecture-slides-blue_q5",
+    "question": "Trong khung 'Quick Problem Card', yếu tố nào mô tả khâu gây chậm trễ, sai sót hoặc lặp lại trong quy trình?",
+    "options": [
+      "A. Workflow (Quy trình hiện tại)",
+      "B. Success metric (Chỉ số đo thành công)",
+      "C. Actor (Đối tượng ảnh hưởng)",
+      "D. Bottleneck & Impact (Nút thắt & Tác động)"
+    ],
+    "correct_index": 3,
+    "explanation": "Bottleneck & Impact (Nút thắt & Tác động) chỉ ra khâu gây chậm trễ, sai sót hoặc lặp lại; cùng với hệ quả hay tổn thất cụ thể gây ra."
+  },
+  {
+    "id": "day02-lecture-slides-blue_q6",
+    "question": "Khi định lượng hóa bài toán, 'Baseline' (Hiện trạng) được hiểu như thế nào?",
+    "options": [
+      "A. Chỉ số chứng minh tính hiệu quả của giải pháp AI.",
+      "B. Mức hao phí hiện tại là bao nhiêu, thể hiện bằng con số cụ thể.",
+      "C. Kỳ vọng cải thiện của hệ thống sau khi áp dụng AI.",
+      "D. Thời gian dự kiến để hoàn thành việc xây dựng AI."
+    ],
+    "correct_index": 1,
+    "explanation": "Baseline (Hiện trạng) giúp trả lời câu hỏi 'Mức hao phí hiện tại là bao nhiêu?' bằng các con số cụ thể, làm cơ sở để đánh giá giá trị cải tiến."
+  },
+  {
+    "id": "day02-lecture-slides-blue_q7",
+    "question": "Trường hợp nào sau đây KHÔNG phù hợp để ưu tiên sử dụng giải pháp AI?",
+    "options": [
+      "A. Tác vụ mang tính lặp lại nhưng có độ biến thiên vừa phải.",
+      "B. Yêu cầu tổng hợp hoặc tìm kiếm tri thức từ nhiều nguồn.",
+      "C. Quy trình hoàn toàn có tính xác định (deterministic) và có thể giải quyết tốt bằng các quy tắc tĩnh (rule).",
+      "D. Quy trình gồm nhiều bước phức tạp và cần tương tác với nhiều công cụ."
+    ],
+    "correct_index": 2,
+    "explanation": "Nếu quy trình hoàn toàn có tính xác định (deterministic), việc sử dụng các quy tắc tĩnh (Rule-based) sẽ tối ưu, an toàn và dễ kiểm soát hơn là dùng AI phức tạp."
+  },
+  {
+    "id": "day02-lecture-slides-blue_q8",
+    "question": "Một hệ thống AI trong thực tế là sự kết hợp của những thành phần cốt lõi nào?",
+    "options": [
+      "A. Model + Database + Frontend + Backend",
+      "B. Model + Prompt Engineering + RAG + API",
+      "C. Machine Learning + Deep Learning + Data Science + Big Data",
+      "D. Model + Context + Planning + Tools"
+    ],
+    "correct_index": 3,
+    "explanation": "Hệ thống AI thực tế bao gồm: Model (Tư duy & Sáng tạo), Context (Tri thức chuyên biệt), Planning (Điều phối quy trình), và Tools (Liên kết hệ thống)."
+  },
+  {
+    "id": "day02-lecture-slides-blue_q9",
+    "question": "Cấp độ 'Giải pháp dựa trên Luật (Rule-based)' phù hợp nhất với điều kiện nào sau đây?",
+    "options": [
+      "A. Đầu vào đa dạng, không thể viết hết các quy tắc bằng mã code.",
+      "B. Không thể xác định trước toàn bộ các bước thực thi do môi trường nhiều biến số.",
+      "C. Logic phân nhánh rành mạch, kết quả có thể dự đoán và cần kiểm soát rủi ro tuyệt đối.",
+      "D. Cần hệ thống tự ra quyết định và chủ động tương tác với nhiều công cụ."
+    ],
+    "correct_index": 2,
+    "explanation": "Giải pháp Rule-based được dùng khi logic nghiệp vụ rành mạch (If/Else), yêu cầu kết quả luôn đúng 100% và tuân thủ pháp lý/rủi ro nghiêm ngặt."
+  },
+  {
+    "id": "day02-lecture-slides-blue_q10",
+    "question": "Điểm khác biệt lớn nhất của giải pháp 'Agent' (Tác nhân tự chủ) so với 'Workflow' là gì?",
+    "options": [
+      "A. Agent chỉ sử dụng các quy tắc If/Else tĩnh để xử lý dữ liệu.",
+      "B. Agent không có khả năng hiểu ngôn ngữ tự nhiên như Workflow.",
+      "C. Agent có thể tự lập kế hoạch, sử dụng công cụ, và linh hoạt thích ứng theo tình huống mà không cần kịch bản cố định.",
+      "D. Agent luôn cần sự phê duyệt của con người ở mỗi bước nhỏ nhất."
+    ],
+    "correct_index": 2,
+    "explanation": "Agent có khả năng tự chủ lập kế hoạch, phối hợp nhiều công cụ và linh hoạt điều chỉnh các bước thực thi dựa trên phản hồi của môi trường, thay vì chạy theo luồng cố định như Workflow."
+  },
+  {
+    "id": "day02-lecture-slides-blue_q11",
+    "question": "Theo Workflow Patterns của Anthropic, mô hình 'Routing' (Phân luồng) hoạt động như thế nào?",
+    "options": [
+      "A. Phân loại input ban đầu để đưa vào các nhánh xử lý chuyên biệt cho từng loại.",
+      "B. Chạy song song nhiều tiến trình rồi tổng hợp kết quả ở cuối.",
+      "C. Một LLM tạo ra nội dung và một LLM khác đánh giá nội dung đó liên tục.",
+      "D. Chia tác vụ thành một chuỗi các bước nối tiếp nhau một cách tuần tự."
+    ],
+    "correct_index": 0,
+    "explanation": "Routing (Phân luồng) là mô hình phân loại đầu vào (input) để chuyển hướng đến các nhánh hoặc luồng xử lý chuyên biệt, giúp tối ưu hóa kết quả cho từng loại yêu cầu cụ thể."
+  },
+  {
+    "id": "day02-lecture-slides-blue_q12",
+    "question": "Thiết kế UX (Trải nghiệm người dùng) và cơ chế Human-in-the-loop (HITL) đóng vai trò gì trong sản phẩm AI?",
+    "options": [
+      "A. Làm cho giao diện đẹp mắt hơn để tăng doanh số bán hàng.",
+      "B. Là chốt chặn xử lý các tình huống AI thiếu dữ liệu, độ tin cậy thấp hoặc cần phê duyệt thủ công để giảm rủi ro.",
+      "C. Thay thế hoàn toàn LLM để đảm bảo không bao giờ có lỗi xảy ra.",
+      "D. Làm tăng tốc độ xử lý của mô hình AI ở phía backend."
+    ],
+    "correct_index": 1,
+    "explanation": "UX và HITL đóng vai trò như một chốt chặn an toàn, giúp xử lý các trường hợp AI thiếu ngữ cảnh (làm rõ ý định), rủi ro cao (phê duyệt thủ công), hoặc thiết lập ranh giới an toàn cho hệ thống."
+  },
+  {
+    "id": "day02-lecture-slides-blue_q13",
+    "question": "Nguyên tắc cốt lõi nào sau đây được nhấn mạnh khi thẩm định đề xuất ứng dụng AI?",
+    "options": [
+      "A. Pain point (điểm đau) phải được lượng hóa bằng các chỉ số đo lường cụ thể.",
+      "B. Độ phức tạp của AI càng cao thì hiệu quả mang lại cho doanh nghiệp càng lớn.",
+      "C. Nên áp dụng AI ngay lập tức vào bất kỳ quy trình nào để tối ưu hóa thời gian.",
+      "D. Một bản brief mơ hồ có thể thay thế hoàn toàn cho Problem Statement nếu dùng AI tiên tiến."
+    ],
+    "correct_index": 0,
+    "explanation": "Một trong 5 nguyên tắc cốt lõi là 'Pain point phải được lượng hóa'. Mọi điểm đau cần được đo lường bằng baseline và các chỉ số cụ thể trước khi quyết định áp dụng AI."
+  },
+  {
+    "id": "day02-lecture-slides-blue_q14",
+    "question": "Theo chiến lược triển khai AI, khi nào doanh nghiệp nên chọn tự xây dựng giải pháp 'In-house (Build)'?",
+    "options": [
+      "A. Khi chỉ cần một công cụ tối ưu hóa năng suất cơ bản cho nhân viên.",
+      "B. Khi muốn tận dụng giải pháp may sẵn (off-the-shelf) để tiết kiệm thời gian.",
+      "C. Khi công nghệ AI được xác định là lợi thế cạnh tranh cốt lõi và là yếu tố sống còn của doanh nghiệp.",
+      "D. Khi đội ngũ nội bộ không có kinh nghiệm và ngân sách đầu tư eo hẹp."
+    ],
+    "correct_index": 2,
+    "explanation": "Doanh nghiệp nên tự xây dựng (In-house / Build) khi công nghệ AI đóng vai trò là lợi thế cạnh tranh cốt lõi và là yếu tố mang tính sống còn đối với mô hình kinh doanh của họ."
+  },
+  {
+    "id": "day02-lecture-slides-blue_q15",
+    "question": "Để thu hẹp khoảng cách giữa bản Demo và sản phẩm thực tế (Production), hệ thống AI cần trang bị thêm những gì?",
+    "options": [
+      "A. Nhiều tính năng bổ sung và giao diện bắt mắt hơn.",
+      "B. Cơ chế thiết lập đối chứng (Baseline), kiểm thử hệ thống (Evaluation), cơ chế kiểm soát (Controls) và vận hành liên tục (Operations).",
+      "C. Các mô hình ngôn ngữ lớn (LLMs) đắt tiền nhất trên thị trường.",
+      "D. Đội ngũ Marketing mạnh để quảng bá sản phẩm trước khi hoàn thiện."
+    ],
+    "correct_index": 1,
+    "explanation": "Một bản Demo chỉ là bước đầu. Để đưa lên Production, hệ thống cần có Baseline, Evaluation (kiểm thử chặt chẽ), Controls (logging, fallback, rollback) và Operations (giám sát, cập nhật liên tục)."
+  }
+]

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "day09-multi-agent-mcp-a2a-new_q1",
+    "question": "Dấu hiệu nào cho thấy một single-agent bắt đầu gặp tình trạng 'Context bottleneck' (nghẽn cổ chai ngữ cảnh)?",
+    "options": [
+      "A. Agent chạy quá nhanh và tốn ít chi phí.",
+      "B. Agent gặp 'lost-in-the-middle', quên thông tin ở đầu hoặc giữa tài liệu do context window quá đầy.",
+      "C. Agent không thể kết nối với API bên ngoài.",
+      "D. Agent chỉ có thể làm một nhiệm vụ duy nhất."
+    ],
+    "correct_index": 1,
+    "explanation": "Khi agent phải giữ quá nhiều mục tiêu, tool outputs, evidence, và state, nó sẽ gặp giới hạn cứng của context window và bắt đầu 'quên' phần đầu tài liệu (lost-in-the-middle problem)."
+  },
+  {
+    "id": "day09-multi-agent-mcp-a2a-new_q2",
+    "question": "Khi nào KHÔNG NÊN sử dụng kiến trúc Multi-Agent?",
+    "options": [
+      "A. Khi task có nhiều bước với các vai trò khác nhau rõ rệt.",
+      "B. Khi cần debug rõ ràng xem agent nào làm sai (route, retrieve hay synthesis).",
+      "C. Khi một workflow đơn giản với một agent đã đủ để giải quyết bài toán một cách ổn định và rẻ hơn.",
+      "D. Khi cần mở rộng dần hệ thống bằng cách thêm worker mới mà không muốn viết lại toàn bộ prompt gốc."
+    ],
+    "correct_index": 2,
+    "explanation": "Tài liệu nhấn mạnh 'Đừng dùng multi-agent chỉ vì thấy ngầu. Nếu 1 workflow đơn giản đã đủ, giữ đơn giản sẽ rẻ và ổn định hơn.'"
+  },
+  {
+    "id": "day09-multi-agent-mcp-a2a-new_q3",
+    "question": "Pattern Multi-Agent nào phù hợp nhất khi một bài toán cần phân chia một agent làm người điều phối và các agent khác chuyên làm các nhiệm vụ hẹp, cụ thể?",
+    "options": [
+      "A. Pipeline",
+      "B. Supervisor-Worker",
+      "C. Debate",
+      "D. Hierarchical"
+    ],
+    "correct_index": 1,
+    "explanation": "Pattern Supervisor-Worker gồm 1 supervisor điều phối nhiều worker chuyên biệt, rất phù hợp khi task cần định tuyến (route) tới đúng vai trò, dễ kiểm soát và dễ trace."
+  },
+  {
+    "id": "day09-multi-agent-mcp-a2a-new_q4",
+    "question": "Trong kiến trúc Supervisor-Worker, vai trò chính của Supervisor là gì?",
+    "options": [
+      "A. Xử lý một năng lực hẹp như tìm kiếm tài liệu hoặc gọi API.",
+      "B. Chạy các tác vụ tốn nhiều thời gian một cách độc lập mà không cần quan tâm đến kết quả.",
+      "C. Phân tích yêu cầu ban đầu, quyết định worker nào tham gia, theo dõi trạng thái và tổng hợp đầu ra cuối cùng.",
+      "D. Tranh luận với các worker khác để tìm ra câu trả lời tốt nhất."
+    ],
+    "correct_index": 2,
+    "explanation": "Supervisor giữ decision flow: phân tích yêu cầu, quyết định worker, theo dõi trạng thái, tổng hợp đầu ra và biết khi nào cần human review."
+  },
+  {
+    "id": "day09-multi-agent-mcp-a2a-new_q5",
+    "question": "Một thiết kế Worker tốt nên có đặc điểm nào sau đây?",
+    "options": [
+      "A. Ôm đồm nhiều chức năng cùng lúc (plan, retrieve, synthesize).",
+      "B. Tập trung vào một vai trò, stateless (nếu có thể) và có thể test độc lập.",
+      "C. Liên tục gọi ngược lại supervisor để hỏi thêm thông tin (Chatty Workers).",
+      "D. Truyền trạng thái (state) qua các biến toàn cục không rõ ràng."
+    ],
+    "correct_index": 1,
+    "explanation": "Thiết kế Worker tốt có 3 đặc điểm: Tập trung một vai, Stateless nếu có thể, và Testable độc lập (có input/output rõ ràng)."
+  },
+  {
+    "id": "day09-multi-agent-mcp-a2a-new_q6",
+    "question": "Lỗi thiết kế 'God Supervisor' trong hệ thống Multi-Agent là gì?",
+    "options": [
+      "A. Supervisor không làm gì cả và giao mọi quyền quyết định cho worker.",
+      "B. Supervisor làm quá nhiều việc (plan, retrieve, synthesize, monitor), biến thành một single-agent khổng lồ đổi tên.",
+      "C. Supervisor chia nhỏ công việc quá mức khiến worker không có dữ liệu để chạy.",
+      "D. Supervisor chỉ đóng vai trò phân luồng (routing) và không tham gia vào tổng hợp kết quả."
+    ],
+    "correct_index": 1,
+    "explanation": "God Supervisor là anti-pattern khi Supervisor làm quá nhiều (plan, retrieve, synthesize, monitor), thực chất chỉ là single-agent được đổi tên."
+  },
+  {
+    "id": "day09-multi-agent-mcp-a2a-new_q7",
+    "question": "MCP (Model Context Protocol) giải quyết vấn đề cốt lõi nào trong hệ thống AI?",
+    "options": [
+      "A. Cung cấp một chuẩn giao tiếp duy nhất giữa agent và các tool/resource bên ngoài, giúp agent dễ dàng 'khám phá' các capability.",
+      "B. Định tuyến (routing) các task giữa các agent khác nhau trong một hệ thống lớn.",
+      "C. Tạo ra giao diện người dùng (UI) cho các agent tương tác với con người.",
+      "D. Quản lý trạng thái (state) của các agent trong một luồng làm việc tuyến tính."
+    ],
+    "correct_index": 0,
+    "explanation": "MCP cung cấp một chuẩn giao tiếp duy nhất, thay vì mỗi tool cần một adapter riêng. Nó cho phép agent 'khám phá' các capability mà không cần hard-code từng tích hợp."
+  },
+  {
+    "id": "day09-multi-agent-mcp-a2a-new_q8",
+    "question": "Sự khác biệt chính giữa MCP và A2A (Agent to Agent Communication) là gì?",
+    "options": [
+      "A. MCP dùng để agent nói chuyện với agent khác, còn A2A dùng để agent nói chuyện với tool.",
+      "B. MCP tập trung vào kết nối năng lực bên ngoài (tool/capability) qua một surface chuẩn, trong khi A2A dùng để phân chia công việc và đồng bộ giữa các agent có khả năng quyết định.",
+      "C. MCP yêu cầu agent có agency (quyền tự quyết) cao, còn A2A chỉ là thực thi lệnh đơn giản.",
+      "D. Không có sự khác biệt, cả hai đều là giao thức để kết nối các tool."
+    ],
+    "correct_index": 1,
+    "explanation": "MCP giúp agent nói chuyện với tool/capability (tool không có agency). A2A giúp agent nói chuyện với agent khác (agent phía kia có thể ra quyết định, chia việc)."
+  },
+  {
+    "id": "day09-multi-agent-mcp-a2a-new_q9",
+    "question": "Trong LangGraph, để biểu diễn luồng chạy của hệ thống Multi-Agent, ba khái niệm cơ bản nào được sử dụng?",
+    "options": [
+      "A. Model, Prompt, Tool.",
+      "B. Supervisor, Worker, Memory.",
+      "C. Node (ai làm), Edge (đi đâu tiếp), State (hệ đang biết gì).",
+      "D. Planner, Executor, Reviewer."
+    ],
+    "correct_index": 2,
+    "explanation": "LangGraph biến hệ multi-agent thành graph dựa trên 3 khái niệm: node (ai làm), edge (đi đâu tiếp), và state (hệ đang biết gì)."
+  },
+  {
+    "id": "day09-multi-agent-mcp-a2a-new_q10",
+    "question": "Tại sao 'Trace' (nhật ký truy vết) lại là một trường bắt buộc trong Shared State của hệ thống Multi-Agent?",
+    "options": [
+      "A. Để làm cho giao diện người dùng đẹp hơn.",
+      "B. Để tự động sửa lỗi khi worker bị hỏng mà không cần lập trình thêm.",
+      "C. Để biết được agent nào đã chạy, theo thứ tự nào, input/output ra sao, giúp việc debug hệ thống trở nên khả thi.",
+      "D. Để tăng tốc độ thực thi của các agent lên gấp đôi."
+    ],
+    "correct_index": 2,
+    "explanation": "Nếu không có trace trong state, sau khi hệ chạy xong không ai biết agent đã đi theo con đường nào để ra kết quả đó, khiến việc debug gần như là mò mẫm."
+  },
+  {
+    "id": "day09-multi-agent-mcp-a2a-new_q11",
+    "question": "Theo bài học, khi so sánh Single-Agent và Multi-Agent, đặc điểm nào sau đây KHÔNG ĐÚNG về Multi-Agent?",
+    "options": [
+      "A. Chi phí LLM thường cao hơn (do có nhiều call).",
+      "B. Debuggability khó hơn do logic bị ẩn hoàn toàn bên trong một prompt khổng lồ.",
+      "C. Khả năng mở rộng (Scalability) dễ hơn vì có thể thêm worker mới.",
+      "D. Chuyên môn hóa (Specialization) tốt hơn nhờ mỗi worker thực hiện một nhiệm vụ chuyên biệt."
+    ],
+    "correct_index": 1,
+    "explanation": "Đối với Multi-Agent, Debuggability thực sự TỐT HƠN (có trace rõ ràng), trong khi Single-Agent mới là khó debug hơn do logic bị ẩn trong prompt."
+  },
+  {
+    "id": "day09-multi-agent-mcp-a2a-new_q12",
+    "question": "Pattern 'Debate' trong Multi-Agent thường được dùng hiệu quả nhất trong trường hợp nào?",
+    "options": [
+      "A. Khi luồng công việc đã cố định và có tính tuyến tính (bước này xong tới bước kia).",
+      "B. Khi hệ thống cần mở rộng ở quy mô doanh nghiệp lớn với nhiều tầng quản lý (nhiều nhóm task).",
+      "C. Khi bài toán cần nhiều góc nhìn, rủi ro sai cao, hoặc cần kiểm tra chéo (phản biện) trước khi ra quyết định quan trọng.",
+      "D. Khi tác vụ chỉ cần định tuyến (route) đơn giản đến đúng một vai trò duy nhất."
+    ],
+    "correct_index": 2,
+    "explanation": "Debate pattern giúp giảm blind spot và tăng phản biện, rất hữu ích khi bài toán có nhiều góc nhìn hợp lệ, rủi ro sai cao, hoặc cần kiểm tra chéo."
+  },
+  {
+    "id": "day09-multi-agent-mcp-a2a-new_q13",
+    "question": "Việc đặt Human-in-the-Loop trong hệ thống Multi-Agent nên được cân nhắc khi nào?",
+    "options": [
+      "A. Tại mọi bước thực thi của worker để đảm bảo agent không làm sai dù là tác vụ nhỏ nhất.",
+      "B. Khi task có rủi ro cao (tài chính, y tế), confidence score thấp, hoặc tool action gây ra side effect không thể đảo ngược.",
+      "C. Khi hệ thống đang chạy quá nhanh và cần làm chậm lại.",
+      "D. Khi agent không thể kết nối được với MCP server."
+    ],
+    "correct_index": 1,
+    "explanation": "Human-in-the-loop nên được chèn khi task có rủi ro cao, confidence score dưới ngưỡng, tool action có side effect không đảo ngược, hoặc output gửi trực tiếp cho user/stakeholder."
+  },
+  {
+    "id": "day09-multi-agent-mcp-a2a-new_q14",
+    "question": "Trong A2A (Agent to Agent), một 'Message Contract' (hợp đồng giao tiếp) tối thiểu cần những thành phần nào?",
+    "options": [
+      "A. Task (cần làm gì), Context (thông tin để làm đúng), Expected Output (định dạng đầu ra mong muốn).",
+      "B. Agent ID, API Key, System Prompt.",
+      "C. State, Node, Edge.",
+      "D. Prompt, Temperature, Max Tokens."
+    ],
+    "correct_index": 0,
+    "explanation": "Một message contract tối thiểu cho A2A bao gồm: Task (agent kia cần làm gì), Context (những gì worker cần biết để làm đúng), và Expected Output (định dạng trả về)."
+  },
+  {
+    "id": "day09-multi-agent-mcp-a2a-new_q15",
+    "question": "Nguyên tắc 'Graceful degradation' khi thiết kế độ tin cậy (reliability) cho hệ thống Multi-Agent nghĩa là gì?",
+    "options": [
+      "A. Hệ thống sẽ tự động khởi động lại từ đầu nếu có bất kỳ một lỗi nhỏ nào xảy ra.",
+      "B. Thất bại cục bộ của một worker không nên làm crash toàn bộ hệ thống; hệ thống cần thất bại một cách kiểm soát được và trả về kết quả một phần (partial failure).",
+      "C. Supervisor phải có khả năng lập trình lại worker ngay trong lúc chạy để vá lỗi.",
+      "D. Bỏ qua hoàn toàn các lỗi của worker và luôn trả về kết quả giả định."
+    ],
+    "correct_index": 1,
+    "explanation": "Graceful degradation có nghĩa là hệ thống không cần làm tốt mọi trường hợp, nhưng khi thất bại cục bộ, nó không nên crash toàn bộ mà cần kiểm soát được và tổng hợp kết quả của những worker đã thành công."
+  }
+]

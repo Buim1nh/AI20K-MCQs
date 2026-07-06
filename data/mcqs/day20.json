@@ -1,0 +1,182 @@
+[
+  {
+    "id": "day20_q1",
+    "question": "Tại sao cần sử dụng multi-agent thay vì single-agent cho các bài toán phức tạp?",
+    "options": [
+      "A. Để làm cho hệ thống phức tạp hơn và dễ bị lỗi hơn.",
+      "B. Vì multi-agent luôn luôn nhanh hơn single-agent.",
+      "C. Nhờ vào sự chuyên môn hóa (specialization), thực thi song song (parallelization) và kiểm tra chéo (cross-checking).",
+      "D. Để thay thế hoàn toàn con người trong mọi công việc."
+    ],
+    "correct_index": 2,
+    "explanation": "Theo slide 'Multi-Agent Taxonomy', 3 lý do chính để dùng multi-agent là Specialization (chuyên môn hóa), Parallelization (chạy song song giảm latency), và Cross-checking (kiểm tra chéo giảm hallucination)."
+  },
+  {
+    "id": "day20_q2",
+    "question": "Theo bài giảng, nguyên tắc 'Start simplest' khi thiết kế hệ thống agent có nghĩa là gì?",
+    "options": [
+      "A. Bắt đầu bằng multi-agent framework phức tạp nhất để tránh phải thiết kế lại.",
+      "B. Thử Prompt Chaining trước và chỉ thêm agent khi có bằng chứng đo lường được (measurably needed).",
+      "C. Luôn sử dụng Supervisor pattern cho mọi tác vụ.",
+      "D. Tránh sử dụng LLM mà chỉ dùng code truyền thống."
+    ],
+    "correct_index": 1,
+    "explanation": "Slide '5 Patterns — Escalation Ladder' nhấn mạnh: 'Start simplest. Only add agents when measurably needed.' Thử Prompt Chaining trước, chỉ escalate khi có bằng chứng cần thiết."
+  },
+  {
+    "id": "day20_q3",
+    "question": "Theo báo cáo 'Why Do Multi-Agent LLM Systems Fail?', nhóm nguyên nhân nào KHÔNG phải là nguyên nhân chính gây lỗi trong hệ thống multi-agent?",
+    "options": [
+      "A. Specification / system design",
+      "B. Inter-agent misalignment",
+      "C. Verification / termination",
+      "D. Hardware compatibility issues (Lỗi tương thích phần cứng)"
+    ],
+    "correct_index": 3,
+    "explanation": "Slide số 9 chỉ ra 3 nhóm lỗi chính từ bài báo: specification / system design, inter-agent misalignment, và verification / termination. Lỗi phần cứng không được đề cập."
+  },
+  {
+    "id": "day20_q4",
+    "question": "Trong 5 Agentic Workflow Patterns, pattern nào phân loại input và chuyển đến các handler chuyên biệt (ví dụ: query dễ cho model nhỏ, query khó cho model lớn)?",
+    "options": [
+      "A. Prompt Chaining",
+      "B. Routing Pattern",
+      "C. Evaluator Optimizer",
+      "D. Debate Agents"
+    ],
+    "correct_index": 1,
+    "explanation": "Slide 'Routing Pattern — Cost Optimization' giải thích Routing là việc phân loại input rồi chuyển đến specialized handler, giúp tối ưu chi phí (ví dụ: easy queries dùng small model, hard queries dùng large model)."
+  },
+  {
+    "id": "day20_q5",
+    "question": "Trong kiến trúc Supervisor Pattern (Hub-Spoke Architecture), Supervisor đóng vai trò là gì?",
+    "options": [
+      "A. LLM router: nhận task, decompose, route đến các workers, và aggregate kết quả.",
+      "B. Worker trực tiếp thực hiện tất cả các sub-task.",
+      "C. Storage database lưu trữ toàn bộ hội thoại.",
+      "D. Một Critic agent chuyên chỉ trích kết quả của worker."
+    ],
+    "correct_index": 0,
+    "explanation": "Slide 15 chỉ rõ Supervisor là một LLM router, làm nhiệm vụ nhận task, decompose, route đến workers và tổng hợp (aggregate) results."
+  },
+  {
+    "id": "day20_q6",
+    "question": "Failure mode (lỗi) phổ biến số 1 khi triển khai Supervisor State với LangGraph là gì?",
+    "options": [
+      "A. Hết dung lượng đĩa cứng.",
+      "B. Vòng lặp định tuyến vô hạn (infinite routing loop: A -> B -> A).",
+      "C. Worker không có tool nào.",
+      "D. Không thể parse output thành JSON."
+    ],
+    "correct_index": 1,
+    "explanation": "Slide 'Supervisor State — LangGraph Implementation' nêu lưu ý failure modes: #1 infinite routing loop (A -> B -> A). Do đó cần guard bằng max iterations."
+  },
+  {
+    "id": "day20_q7",
+    "question": "Workflow của Debate Pattern (Adversarial Collaboration) hoạt động như thế nào?",
+    "options": [
+      "A. Một agent vừa làm vừa tự đánh giá kết quả của mình.",
+      "B. Agent A và Agent B cùng trả lời độc lập, sau đó phản biện (critique) nhau, cuối cùng Judge tổng hợp (synthesize) câu trả lời cuối.",
+      "C. Agent A làm 50% task, Agent B làm 50% task rồi nối lại với nhau.",
+      "D. Agent A tìm kiếm, Agent B viết bài."
+    ],
+    "correct_index": 1,
+    "explanation": "Slide 'Debate Pattern' trình bày flow: 1. Agent A & B answer independently, 2. Critique nhau (adversarial), 3. Judge synthesize final answer."
+  },
+  {
+    "id": "day20_q8",
+    "question": "Debate Pattern có tác dụng chính là gì đối với hệ thống LLM?",
+    "options": [
+      "A. Giảm chi phí (cost) sử dụng API xuống 50%.",
+      "B. Tăng tốc độ phản hồi của hệ thống lên nhiều lần.",
+      "C. Giảm hallucination từ 15-25%, hiệu quả cho các quyết định high-stakes.",
+      "D. Đảm bảo 100% không bao giờ sai sót."
+    ],
+    "correct_index": 2,
+    "explanation": "Slide 'Debate Pattern' nhấn mạnh việc Debate giảm hallucination 15-25%, và đạt hiệu quả nhất cho ambiguous queries, high-stakes decisions."
+  },
+  {
+    "id": "day20_q9",
+    "question": "Khái niệm 'Collective delusion' trong Debate Agents có nghĩa là gì?",
+    "options": [
+      "A. Khi Judge quyết định bỏ qua tất cả câu trả lời của workers.",
+      "B. Cả hai agent tranh luận đều đồng ý với một thông tin sai, khiến Judge không nhận ra lỗi (không catch được).",
+      "C. Khi các agent sử dụng quá nhiều token gây lỗi bộ nhớ.",
+      "D. Khi hệ thống sinh ra các từ ngữ không có nghĩa."
+    ],
+    "correct_index": 1,
+    "explanation": "Slide 18 định nghĩa 'Collective delusion': cả hai đồng ý sai -> Judge không catch. Cách khắc phục là sử dụng diverse models."
+  },
+  {
+    "id": "day20_q10",
+    "question": "Mệnh đề nào sau đây ĐÚNG khi nói về Parallel Agent Execution?",
+    "options": [
+      "A. Thực thi song song luôn luôn (always) mang lại tốc độ nhanh hơn.",
+      "B. Parallel execution giúp cắt giảm latency nhưng cần chiến lược gộp state (state merge) cẩn thận, vì các dependencies và merge conflicts có thể làm mất đi hiệu quả tăng tốc.",
+      "C. Parallel execution chỉ dùng được cho một LLM duy nhất, không dùng cho nhiều LLM.",
+      "D. Việc sử dụng Parallel Execution giúp giảm thiểu chi phí API."
+    ],
+    "correct_index": 1,
+    "explanation": "Slide 'Parallel Agent Execution' có lưu ý: 'Parallel != always faster': DAG dependencies, shared state locks, merge conflicts có thể negate speedup."
+  },
+  {
+    "id": "day20_q11",
+    "question": "Trong kiến trúc điều phối thông qua Shared State, vấn đề lớn nhất gây ra thất bại trong điều phối (coordination failure) là gì?",
+    "options": [
+      "A. Chi phí lưu trữ state trên RAM quá cao.",
+      "B. Tốc độ ghi vào database chậm.",
+      "C. Mất ngữ cảnh (Context loss) giữa các lần chuyển giao (hand-offs), khiến mỗi agent chỉ nhận partial context và làm giảm chất lượng.",
+      "D. Trùng lặp dữ liệu do quá nhiều agent cùng ghi."
+    ],
+    "correct_index": 2,
+    "explanation": "Slide 'Shared State — Coordination Architecture' nhấn mạnh: Context loss across hand-offs là biggest coordination failure. Mỗi agent nhận partial context dẫn đến quality giảm."
+  },
+  {
+    "id": "day20_q12",
+    "question": "Theo bảng so sánh các Framework (Framework Comparison), framework LangGraph được đánh giá 'Best for' (phù hợp nhất cho) môi trường nào?",
+    "options": [
+      "A. Prototype nhanh nhờ tính năng GroupChat.",
+      "B. Production, vì cung cấp full control với State machines.",
+      "C. Chỉ chạy các đoạn mã đơn giản (Simple code exec).",
+      "D. Làm các agent nhập vai (Role-based) cơ bản."
+    ],
+    "correct_index": 1,
+    "explanation": "Slide 25 'Framework Comparison' liệt kê LangGraph có setup 'Trung bình', tính linh hoạt 'Cao', Best for 'Production', ghi chú 'State machines, full control'."
+  },
+  {
+    "id": "day20_q13",
+    "question": "Framework nào tốt nhất cho việc prototype nhanh với cách tiếp cận Role-based (dựa trên vai trò) giúp onboard dễ dàng?",
+    "options": [
+      "A. LangGraph",
+      "B. CrewAI",
+      "C. Google ADK",
+      "D. OpenAI SDK"
+    ],
+    "correct_index": 1,
+    "explanation": "Slide 25 liệt kê CrewAI có tính linh hoạt trung bình, setup dễ, Best for 'Prototype', ghi chú 'Role-based, nhanh onboard'."
+  },
+  {
+    "id": "day20_q14",
+    "question": "Khái niệm 'Society of Mind — Heterogeneous Agents' khuyến khích việc sử dụng kết hợp nhiều model LLM khác nhau (ví dụ GPT-4, Claude, Gemini) thay vì chỉ dùng 1 loại model. Lợi ích của việc này là gì?",
+    "options": [
+      "A. Để tránh bị rate limit (giới hạn tốc độ) từ một nhà cung cấp duy nhất.",
+      "B. Do mỗi model có 'blind spots' (điểm mù) khác nhau vì training data khác nhau, sự kết hợp sẽ tăng độ bao phủ (better coverage) hơn là dùng 3 instance của cùng 1 model.",
+      "C. Làm cho giao diện người dùng trở nên đẹp hơn.",
+      "D. Để tự động sinh ra mã nguồn cho hệ thống backend."
+    ],
+    "correct_index": 1,
+    "explanation": "Slide 19 giải thích: Mỗi model có blind spots khác nhau do training data diversity. GPT-4 + Claude + Gemini cho better coverage hơn 3 instances GPT-4."
+  },
+  {
+    "id": "day20_q15",
+    "question": "Khi xây dựng Pool của các Agents để xử lý song song (Production Concurrency), nếu khởi tạo quá nhiều agent (Pool size lớn) thì có thể gặp rủi ro gì?",
+    "options": [
+      "A. Lỗi Rate limit (vượt quá giới hạn gọi API).",
+      "B. LLM sẽ trả lời sai hoàn toàn mọi câu hỏi.",
+      "C. Các agent sẽ tự động xóa code của hệ thống.",
+      "D. Làm giảm độ trễ (latency) xuống mức âm."
+    ],
+    "correct_index": 0,
+    "explanation": "Slide 23 'AsyncIO và Agent Pools' lưu ý: 'Pool size = concurrent API rate limit. Quá nhiều agents -> rate limit errors'."
+  }
+]

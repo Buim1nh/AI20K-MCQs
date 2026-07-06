@@ -1,0 +1,242 @@
+[
+  {
+    "id": "day08-rag-pipeline-v3_q1",
+    "question": "Vấn đề \"Knowledge Cutoff\" của mô hình ngôn ngữ lớn (LLM) dẫn đến hệ quả gì nếu không sử dụng RAG?",
+    "options": [
+      "A. LLM từ chối trả lời mọi câu hỏi của người dùng.",
+      "B. LLM phản hồi chậm hơn khi gặp câu hỏi dài.",
+      "C. LLM chỉ biết những gì trước ngày training và dễ \"bịa\" ra thông tin (hallucination) khi thiếu dữ kiện.",
+      "D. LLM tốn nhiều token hơn để xử lý câu lệnh."
+    ],
+    "correct_index": 2,
+    "explanation": "Theo slide \"Ảo Giác Của LLM\", Knowledge Cutoff khiến LLM chỉ biết những gì đã xảy ra trước ngày training. Thông tin mới là điểm mù, dẫn đến việc LLM có thể tự động \"bịa\" ra thông tin (Hallucination) để làm hài lòng người dùng."
+  },
+  {
+    "id": "day08-rag-pipeline-v3_q2",
+    "question": "Pipeline RAG (Retrieval-Augmented Generation) hoàn chỉnh bao gồm 3 bước chính nào theo thứ tự?",
+    "options": [
+      "A. Retrieval, Alignment, Generation",
+      "B. Reasoning, Augmentation, Generation",
+      "C. Reranking, Augmentation, Generation",
+      "D. Retrieval, Augmentation, Generation"
+    ],
+    "correct_index": 3,
+    "explanation": "Slide \"Từ Retrieval Pipeline Sang RAG\" giải thích RAG gồm: R - Retrieval (truy xuất), A - Augmentation (đóng gói context), và G - Generation (sinh câu trả lời grounded)."
+  },
+  {
+    "id": "day08-rag-pipeline-v3_q3",
+    "question": "Theo bài giảng, trường hợp nào sau đây KHÔNG thực sự cần sử dụng RAG?",
+    "options": [
+      "A. Dữ liệu nội bộ của doanh nghiệp thay đổi liên tục hàng ngày.",
+      "B. Task yêu cầu brainstorm hoặc creative writing (viết sáng tạo) dựa trên kiến thức chung.",
+      "C. Cần hệ thống sinh câu trả lời có nguồn trích dẫn và kiểm chứng được.",
+      "D. Muốn giảm thiểu ảo giác (hallucination) một cách có hệ thống."
+    ],
+    "correct_index": 1,
+    "explanation": "Slide \"Vì Sao Và Khi Nào Cần RAG?\" chỉ ra rằng chưa cần RAG khi câu hỏi thuộc kiến thức chung, task không cần citation (creative writing, brainstorm), hoặc prompt engineering đơn giản đã đủ."
+  },
+  {
+    "id": "day08-rag-pipeline-v3_q4",
+    "question": "Điểm yếu của phương pháp Semantic Search (Dense Vector) là gì?",
+    "options": [
+      "A. Dễ bỏ lỡ các keyword chính xác như mã lỗi, tên riêng, số ticket.",
+      "B. Không hiểu được từ đồng nghĩa hoặc paraphrase.",
+      "C. Không hỗ trợ tìm kiếm đa ngôn ngữ (cross-lingual).",
+      "D. Bắt buộc từ khóa của câu hỏi phải khớp hoàn toàn với văn bản."
+    ],
+    "correct_index": 0,
+    "explanation": "Slide \"Semantic Search\" nêu rõ giới hạn của nó là bỏ lỡ keyword chính xác (mã lỗi, tên riêng), và không phân biệt được từ đồng âm khác nghĩa."
+  },
+  {
+    "id": "day08-rag-pipeline-v3_q5",
+    "question": "Ưu điểm nổi bật nhất của Lexical Search (Sparse Vector / BM25) là gì?",
+    "options": [
+      "A. Có khả năng hiểu được ngữ cảnh phức tạp của câu.",
+      "B. Bắt được chính xác từ khóa, mã lỗi, tên riêng (exact term).",
+      "C. Có thể phân biệt được các từ đồng nghĩa như \"hoàn tiền\" và \"refund\".",
+      "D. Sử dụng vector ngắn và đặc nên tiết kiệm bộ nhớ."
+    ],
+    "correct_index": 1,
+    "explanation": "Slide \"Lexical Search (Sparse Vector — BM25)\" giải thích BM25 match chính xác từng từ, phù hợp để tìm policy, code, mã ticket - nơi exact term (từ khóa chính xác) quan trọng hơn ngữ nghĩa."
+  },
+  {
+    "id": "day08-rag-pipeline-v3_q6",
+    "question": "Trong phương pháp Hybrid Search, kỹ thuật gộp kết quả RRF (Reciprocal Rank Fusion) hoạt động dựa trên yếu tố nào?",
+    "options": [
+      "A. Chỉ dùng thứ hạng (rank) của kết quả, bỏ qua điểm số cụ thể.",
+      "B. Dùng điểm số (score) trực tiếp đã được normalize.",
+      "C. Tính toán độ dài của tài liệu để xếp hạng.",
+      "D. Áp dụng trọng số α cố định cho từng loại search."
+    ],
+    "correct_index": 0,
+    "explanation": "Theo slide \"Hai Cách Gộp Kết Quả\", RRF (Reciprocal Rank Fusion) chỉ dùng thứ hạng, bỏ qua điểm số và là phương pháp đơn giản không cần tuning."
+  },
+  {
+    "id": "day08-rag-pipeline-v3_q7",
+    "question": "Việc sử dụng Cross-Encoder (Reranker) trong giai đoạn Reranking mang lại lợi ích gì?",
+    "options": [
+      "A. Quét hàng triệu tài liệu cực nhanh trong giai đoạn tìm kiếm ban đầu.",
+      "B. Ghép Query và Document để đọc cùng lúc, cho ra đánh giá độ liên quan chính xác hơn.",
+      "C. Rút gọn văn bản tự động để tiết kiệm token.",
+      "D. Tạo ra các vector nhúng (embeddings) đa ngôn ngữ hiệu quả hơn."
+    ],
+    "correct_index": 1,
+    "explanation": "Slide \"Reranking: Vì Sao Top-K Chưa Đủ?\" chỉ ra Cross-Encoder ghép Query + Document thành 1 input để mô hình đọc cùng lúc, giúp chấm điểm chính xác hơn nhưng chậm hơn, nên chỉ dùng cho danh sách nhỏ đã lọc."
+  },
+  {
+    "id": "day08-rag-pipeline-v3_q8",
+    "question": "Kỹ thuật MMR (Maximum Marginal Relevance) được sử dụng để giải quyết vấn đề gì trong Context?",
+    "options": [
+      "A. Document bị thiếu metadata quan trọng.",
+      "B. Lỗi LLM không tuân thủ cấu trúc định dạng.",
+      "C. Redundancy: chống trùng lặp, chọn chunk vừa liên quan vừa khác biệt để cung cấp thêm dữ kiện mới.",
+      "D. Tốc độ tìm kiếm bị chậm do vector quá lớn."
+    ],
+    "correct_index": 2,
+    "explanation": "Theo slide \"MMR: Chống Trùng Lặp Trong Context\", MMR giải quyết vấn đề Redundancy, giúp chọn chunk vừa liên quan vừa khác biệt, tránh việc LLM tốn token vô ích cho các chunk nói cùng một ý."
+  },
+  {
+    "id": "day08-rag-pipeline-v3_q9",
+    "question": "Hiện tượng \"Lost in the Middle\" trong LLM ám chỉ điều gì?",
+    "options": [
+      "A. LLM từ chối trả lời câu hỏi nếu ngữ cảnh cung cấp quá phức tạp.",
+      "B. Hệ thống retrieval bị mất kết nối giữa chừng khi truy xuất cơ sở dữ liệu.",
+      "C. LLM nhớ tốt thông tin ở đầu và cuối prompt, nhưng dễ \"quên\" thông tin nằm ở giữa.",
+      "D. Vector database không thể lưu trữ các tài liệu có độ dài trung bình."
+    ],
+    "correct_index": 2,
+    "explanation": "Slide \"Lost in the Middle & Document Reordering\" giải thích rằng LLM nhớ tốt thông tin ở đầu và cuối prompt, thông tin ở giữa dễ bị \"quên\". Do đó chunk quan trọng nếu nằm ở giữa dễ làm RAG thất bại."
+  },
+  {
+    "id": "day08-rag-pipeline-v3_q10",
+    "question": "Theo quy tắc \"Rule of thumb\" về Token Budget, retrieved context nên chiếm tối đa bao nhiêu phần trăm trong Context Window?",
+    "options": [
+      "A. 20%",
+      "B. 40%",
+      "C. 60%",
+      "D. 80%"
+    ],
+    "correct_index": 2,
+    "explanation": "Slide \"Token Budget\" khuyến cáo rule of thumb là context ≤ 60% token budget, luôn giữ headroom (không gian) cho system prompt (20%) và query & output (20%)."
+  },
+  {
+    "id": "day08-rag-pipeline-v3_q11",
+    "question": "Kỹ thuật \"HyDE\" (Hypothetical Document Embeddings) trong quá trình Query Transformation hoạt động như thế nào?",
+    "options": [
+      "A. Tạo ra các phiên bản dịch ngôn ngữ khác nhau của câu hỏi.",
+      "B. Sử dụng LLM sinh ra câu trả lời giả định cho query, sau đó embed câu trả lời giả đó để search vector.",
+      "C. Chia câu hỏi thành các từ khóa rời rạc để tìm kiếm bằng BM25.",
+      "D. Nhóm các câu hỏi tương tự nhau lại thành một."
+    ],
+    "correct_index": 1,
+    "explanation": "Slide \"Query Transformation\" mô tả HyDE là việc LLM sinh câu trả lời giả định cho query, sau đó embed câu trả lời giả này để search bằng vector."
+  },
+  {
+    "id": "day08-rag-pipeline-v3_q12",
+    "question": "Kỹ thuật \"Step-Back Prompting\" được áp dụng hiệu quả nhất trong trường hợp nào?",
+    "options": [
+      "A. Khi câu hỏi gốc bị sai lỗi chính tả nghiêm trọng.",
+      "B. Khi người dùng muốn tìm kiếm hình ảnh thay vì văn bản.",
+      "C. Khi câu hỏi quá chi tiết, cần LLM sinh câu hỏi \"lùi một bước\" (khái quát hóa) để lấy ngữ cảnh chung.",
+      "D. Khi kết quả tìm kiếm trả về quá nhiều tài liệu trùng lặp."
+    ],
+    "correct_index": 2,
+    "explanation": "Theo slide \"Query Processing\", Step-Back Prompting giúp tránh bị \"lạc\" trong tiểu tiết bằng cách sinh ra câu hỏi abstract (khái quát) hơn khi câu hỏi ban đầu quá chi tiết."
+  },
+  {
+    "id": "day08-rag-pipeline-v3_q13",
+    "question": "\"Graceful Degradation\" (hay Abstention) trong hệ thống RAG có nghĩa là gì?",
+    "options": [
+      "A. Mô hình sẽ phản hồi chậm lại khi hệ thống quá tải.",
+      "B. Mô hình sẽ từ chối trả lời (ví dụ: nói \"Không biết\") khi context không chứa đáp án, thay vì đoán mò.",
+      "C. Tự động cắt bớt đầu ra của LLM nếu nó vượt quá giới hạn token.",
+      "D. Giảm dần chất lượng ảnh khi chèn vào output."
+    ],
+    "correct_index": 1,
+    "explanation": "Slide \"Grounding & Abstention\" định nghĩa Graceful Degradation là khi context không chứa đáp án, model sẽ từ chối thay vì đoán mò, đôi khi có thể gợi ý bước tiếp theo cho user."
+  },
+  {
+    "id": "day08-rag-pipeline-v3_q14",
+    "question": "Trong khung đánh giá RAGAS, chỉ số \"Context Recall\" đo lường điều gì?",
+    "options": [
+      "A. Câu trả lời của LLM có bám sát chứng cứ hay không.",
+      "B. Câu trả lời có đúng ý định người dùng hỏi hay lạc đề.",
+      "C. Retriever có mang về đủ thông tin cần thiết (chứng cứ) để trả lời câu hỏi không.",
+      "D. Tốc độ mà retriever có thể tìm kiếm trong vector database."
+    ],
+    "correct_index": 2,
+    "explanation": "Slide \"Context Recall\" định nghĩa Context Recall đo lường xem Retriever có mang về đủ chứng cứ cần thiết để trả lời câu hỏi không."
+  },
+  {
+    "id": "day08-rag-pipeline-v3_q15",
+    "question": "Nếu hệ thống RAG có chỉ số \"Faithfulness\" thấp, bạn nên tập trung sửa lỗi ở thành phần nào?",
+    "options": [
+      "A. Retriever (nâng cấp embedding model hoặc thuật toán search).",
+      "B. Vector Database (tối ưu hóa HNSW index).",
+      "C. Ingestion Pipeline (cải thiện quá trình chunking).",
+      "D. Generation (chỉnh sửa prompt, thêm strict grounding, giảm temperature, v.v.)."
+    ],
+    "correct_index": 3,
+    "explanation": "Slide \"Faithfulness\" và \"RAG Triad\" chỉ ra Faithfulness thấp nghĩa là LLM tự bịa thêm (hallucination), cách sửa nằm ở phần Generation: thêm strict grounding prompt, dùng self-correction, giảm temperature."
+  },
+  {
+    "id": "day08-rag-pipeline-v3_q16",
+    "question": "Trong Agentic RAG, khái niệm \"Corrective RAG\" (C-RAG) hoạt động như thế nào?",
+    "options": [
+      "A. Tự động kiểm tra và sửa lỗi chính tả trong tài liệu gốc.",
+      "B. Agent tự đánh giá chất lượng tài liệu tìm được, nếu tài liệu rác thì tự động kích hoạt tìm kiếm Web hoặc báo lỗi.",
+      "C. Agent phân tách câu hỏi lớn thành nhiều câu hỏi nhỏ.",
+      "D. Agent thay đổi giao diện người dùng nếu câu trả lời sai."
+    ],
+    "correct_index": 1,
+    "explanation": "Theo slide \"Agentic RAG: Reasoning Loops\", Corrective RAG (C-RAG) là khi Agent tự đánh giá chất lượng tài liệu, nếu tài liệu rác sẽ tự động kích hoạt tìm Web hoặc báo lỗi."
+  },
+  {
+    "id": "day08-rag-pipeline-v3_q17",
+    "question": "Khác biệt cốt lõi giữa RAG cơ bản và Agentic RAG là gì?",
+    "options": [
+      "A. Agentic RAG không dùng Vector Database.",
+      "B. RAG cơ bản chỉ xử lý ảnh, Agentic RAG xử lý văn bản.",
+      "C. Agentic RAG có vòng lặp suy luận (reasoning loop), cho phép agent lặp lại tìm kiếm, tự sửa, và tự chọn công cụ.",
+      "D. Agentic RAG yêu cầu người dùng phải tự viết mã code."
+    ],
+    "correct_index": 2,
+    "explanation": "Theo slide \"Agentic RAG\", Agentic RAG = RAG + reasoning loop. Agent không chỉ search 1 lần mà lặp lại, tự sửa, tự quyết định chiến thuật và có thể gọi API bên ngoài (Tool Use)."
+  },
+  {
+    "id": "day08-rag-pipeline-v3_q18",
+    "question": "Thiết kế UX cho RAG thường bổ sung các yếu tố nào để tăng độ tin cậy của AI như một \"hộp đen\"?",
+    "options": [
+      "A. Hiển thị thuật toán MMR và HNSW cho người dùng.",
+      "B. Cung cấp Citations (trích dẫn), Confidence (độ tin cậy), và Streaming (thấy tiến trình).",
+      "C. Cung cấp biểu đồ Vector embeddings 3D.",
+      "D. Tự động ẩn đi các tài liệu nguồn."
+    ],
+    "correct_index": 1,
+    "explanation": "Slide \"UX Cho RAG\" nhấn mạnh người dùng không quan tâm MMR hay HNSW. Citations, confidence, streaming biến AI từ \"hộp đen\" thành công cụ đáng tin cậy."
+  },
+  {
+    "id": "day08-rag-pipeline-v3_q19",
+    "question": "Theo bảng RAG Triad, nếu hệ thống có \"Recall Cao + Faithfulness Thấp\", chẩn đoán lỗi nằm ở đâu?",
+    "options": [
+      "A. Lỗi Retriever (tìm sai tài liệu).",
+      "B. Lỗi Indexing (dữ liệu gốc có vấn đề).",
+      "C. Lỗi Generation (mô hình bị ảo giác hoặc prompt viết dở).",
+      "D. Lỗi Augmentation (đóng gói context sai)."
+    ],
+    "correct_index": 2,
+    "explanation": "Slide \"RAG Triad: Đọc Vị Lỗi Qua Bảng Điểm\" ghi rõ Recall Cao + Faithfulness Thấp là do \"Tìm đúng tài liệu, nhưng model bị ảo giác hoặc prompt viết dở. -> Sửa Generation\"."
+  },
+  {
+    "id": "day08-rag-pipeline-v3_q20",
+    "question": "Mục đích chính của kỹ thuật \"Chain-of-Thought (CoT)\" dùng thẻ `<thought_process>` trong Generation là gì?",
+    "options": [
+      "A. Để che giấu tài liệu mật khỏi người dùng.",
+      "B. Yêu cầu model \"suy nghĩ nháp\", phân tích và tổng hợp logic từ nhiều nguồn trước khi đưa ra câu trả lời cuối.",
+      "C. Rút gọn ngữ cảnh truyền vào cho LLM.",
+      "D. Cải thiện tốc độ phản hồi của hệ thống RAG lên gấp đôi."
+    ],
+    "correct_index": 1,
+    "explanation": "Slide \"Chain-of-Thought (CoT) Trong Generation\" giải thích việc dùng thẻ `<thought_process>` là để model \"suy nghĩ ra nháp\", lọc và phân tích câu liên quan trước khi tổng hợp thành câu trả lời cuối cùng."
+  }
+]

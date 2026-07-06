@@ -1,0 +1,182 @@
+[
+  {
+    "id": "day07-Slides C401_q1",
+    "question": "Agent AI thường cần sử dụng những loại dữ liệu nào để phản hồi tốt trong môi trường thực tế?",
+    "options": [
+      "A. Chỉ Knowledge Data (tài liệu, policy)",
+      "B. Chỉ Operational Data (database, giao dịch)",
+      "C. Knowledge Data, Operational Data và Contextual Data",
+      "D. Chỉ Contextual Data (session history)"
+    ],
+    "correct_index": 2,
+    "explanation": "Theo bài giảng, Agent cần 3 loại dữ liệu: Knowledge Data (hỗ trợ retrieval), Operational Data (query có kiểm soát) và Contextual Data (inject ngắn đúng lúc)."
+  },
+  {
+    "id": "day07-Slides C401_q2",
+    "question": "Định dạng dữ liệu nào được coi là tối ưu nhất cho LLM vì tiết kiệm token nhưng vẫn giữ được cấu trúc?",
+    "options": [
+      "A. HTML",
+      "B. Markdown",
+      "C. Plain Text",
+      "D. JSON"
+    ],
+    "correct_index": 1,
+    "explanation": "Markdown tiết kiệm khoảng 30-50% token so với HTML (do không có tag đóng/mở phức tạp) nhưng vẫn giữ được cấu trúc heading, list, table. LLM cũng được huấn luyện trên lượng lớn dữ liệu Markdown."
+  },
+  {
+    "id": "day07-Slides C401_q3",
+    "question": "Trong xử lý dữ liệu văn bản (như PDF), việc bỏ qua bước Clean & Structure mà đưa thẳng raw text vào chunking sẽ dẫn đến hậu quả gì?",
+    "options": [
+      "A. Chunk bị chứa header/footer rác, lỗi OCR, ảnh hưởng trực tiếp làm giảm chất lượng retrieval",
+      "B. Khởi tạo Vector Store nhanh hơn và ít tốn dung lượng",
+      "C. Agent tự động sửa mọi lỗi của tài liệu",
+      "D. Metadata được gán tự động chuẩn xác hơn"
+    ],
+    "correct_index": 0,
+    "explanation": "Nếu bỏ qua bước Clean & Structure, các đoạn chunk sẽ chứa lẫn lộn văn bản chính và rác (header, footer, lỗi OCR), làm nhiễu kết quả khi vector hóa và retrieval."
+  },
+  {
+    "id": "day07-Slides C401_q4",
+    "question": "Short-term Memory của Agent nằm ở đâu và có đặc điểm gì?",
+    "options": [
+      "A. Nằm trong Vector DB, lưu trữ vĩnh viễn",
+      "B. Nằm trong Graph DB, truy xuất bằng Graph query",
+      "C. Nằm trong context window của model, giữ lịch sử gần đây nhưng dễ bị đầy token",
+      "D. Nằm trong database quan hệ, lưu thông tin khách hàng"
+    ],
+    "correct_index": 2,
+    "explanation": "Short-term memory nằm trong context window của mô hình LLM. Nó dễ dùng để lưu session hiện tại nhưng dễ đầy token nếu nội dung quá dài."
+  },
+  {
+    "id": "day07-Slides C401_q5",
+    "question": "Mục đích chính của Embedding Model là gì?",
+    "options": [
+      "A. Dịch ngôn ngữ tự nhiên sang một ngôn ngữ khác",
+      "B. Tự động trả lời câu hỏi trực tiếp cho user",
+      "C. Tóm tắt các tài liệu văn bản dài",
+      "D. Biến ngôn ngữ (dữ liệu thô) thành không gian toán học (vector số) để đo độ giống nhau về nghĩa"
+    ],
+    "correct_index": 3,
+    "explanation": "Embedding biến ngôn ngữ (text, ảnh, audio) thành các vector số để máy có thể so sánh khoảng cách và độ tương đồng về mặt ý nghĩa thay vì chỉ so khớp từ khóa."
+  },
+  {
+    "id": "day07-Slides C401_q6",
+    "question": "Công thức đo lường độ giống nhau nào được dùng phổ biến nhất (mặc định) cho text embedding và semantic search?",
+    "options": [
+      "A. Jaccard Similarity",
+      "B. Euclidean Distance",
+      "C. Cosine Similarity",
+      "D. Manhattan Distance"
+    ],
+    "correct_index": 2,
+    "explanation": "Cosine Similarity là mặc định cho text embedding trong NLP vì nó đo góc giữa hai vector (so nghĩa) và không bị ảnh hưởng bởi độ dài của vector văn bản (norm)."
+  },
+  {
+    "id": "day07-Slides C401_q7",
+    "question": "Trong Cosine Similarity, giá trị bằng 0 thể hiện điều gì giữa hai vector?",
+    "options": [
+      "A. Trùng nhau hoàn toàn (rất giống nhau)",
+      "B. Hai vector vuông góc, không liên quan đến nhau",
+      "C. Hai vector ngược hướng nhau hoàn toàn",
+      "D. Hai vector bị lỗi kích thước (dimension mismatch)"
+    ],
+    "correct_index": 1,
+    "explanation": "Giá trị Cosine = 1 là cùng hướng, 0 là vuông góc (không liên quan) và -1 là ngược hướng."
+  },
+  {
+    "id": "day07-Slides C401_q8",
+    "question": "Một record lưu trong Vector Store thông thường bao gồm những thành phần nào?",
+    "options": [
+      "A. Chỉ có Vector và ID",
+      "B. ID, Original chunk (văn bản gốc), Embedding vector và Metadata",
+      "C. ID, Metadata và Keyword tần suất",
+      "D. Embedding vector và File đính kèm"
+    ],
+    "correct_index": 1,
+    "explanation": "Theo bài giảng, mỗi record trong vector store gồm 4 thành phần: ID, Original chunk, Embedding vector (float array) và Metadata (key-value)."
+  },
+  {
+    "id": "day07-Slides C401_q9",
+    "question": "Metadata filtering có vai trò gì trong quá trình Retrieval?",
+    "options": [
+      "A. Lọc bớt từ đồng nghĩa trước khi search",
+      "B. Giới hạn số lượng token đầu ra của LLM",
+      "C. Giảm số chiều của vector embedding",
+      "D. Lọc các tài liệu theo đúng nguồn, danh mục hoặc quyền truy cập trước khi semantic search để tìm đúng ngữ cảnh"
+    ],
+    "correct_index": 3,
+    "explanation": "Metadata (như Category, Date, Access level) giúp lọc bớt tài liệu không liên quan hoặc không có quyền truy cập trước khi search, cải thiện chất lượng Retrieval."
+  },
+  {
+    "id": "day07-Slides C401_q10",
+    "question": "Hai pha chính tách biệt nhau của Retrieval Pipeline là gì?",
+    "options": [
+      "A. Ingestion (chạy offline) và Retrieval (chạy online)",
+      "B. Tokenization và Generation",
+      "C. Splitting và Embedding",
+      "D. Query parsing và Indexing"
+    ],
+    "correct_index": 0,
+    "explanation": "Hệ thống RAG chia thành 2 pha: Ingestion (nạp tài liệu, chunk, embed, store - làm offline) và Retrieval (embed câu hỏi, search, inject - làm online khi user hỏi)."
+  },
+  {
+    "id": "day07-Slides C401_q11",
+    "question": "Nếu chunk size quá to (ví dụ > 1000 tokens), điều gì thường xảy ra?",
+    "options": [
+      "A. Lãng phí dung lượng ổ cứng nhưng lấy dữ liệu rất chính xác",
+      "B. Dính nhiều chủ đề vào cùng một vector, khi lấy ra đưa vào LLM sẽ kèm theo nhiều thông tin nhiễu",
+      "C. Mất hoàn toàn ngữ cảnh do dữ liệu bị loãng",
+      "D. Vector store không thể lưu trữ được"
+    ],
+    "correct_index": 1,
+    "explanation": "Chunk quá to có rủi ro là nhiều thông tin không liên quan bị gộp chung vào 1 vector. Khi truy xuất có thể lấy đúng, nhưng mang theo quá nhiều nhiễu đưa vào LLM."
+  },
+  {
+    "id": "day07-Slides C401_q12",
+    "question": "Kỹ thuật 'Overlap' (lấy thêm phần cuối của chunk trước đắp vào đầu chunk sau) giúp giải quyết vấn đề gì?",
+    "options": [
+      "A. Giảm chi phí token gọi API",
+      "B. Giữ lại ngữ cảnh tại điểm cắt, tránh mất nghĩa giữa chừng khi chia chunk",
+      "C. Tăng tốc độ index vào Vector Store",
+      "D. Tạo ra đa dạng kết quả semantic search"
+    ],
+    "correct_index": 1,
+    "explanation": "Overlap (thường từ 10-15%) giữa các chunk kề nhau giúp cho ngữ cảnh ở điểm bị cắt đôi vẫn nguyên vẹn, đảm bảo mô hình không bị mất mạch ý."
+  },
+  {
+    "id": "day07-Slides C401_q13",
+    "question": "Trong Data Quality Pyramid, mức 'Structured' khác 'Cleaned' ở điểm nào?",
+    "options": [
+      "A. Structured có chứa tag rác từ HTML, Cleaned thì không",
+      "B. Structured chỉ có văn bản dạng JSON, Cleaned là Plain text",
+      "C. Structured được cắt chunk theo cấu trúc (ví dụ heading) và có gắn metadata nguồn gốc, còn Cleaned mới chỉ loại bỏ rác/header/footer",
+      "D. Structured đã được tạo embedding vector, còn Cleaned thì chưa"
+    ],
+    "correct_index": 2,
+    "explanation": "Cleaned là bước dọn rác (bỏ header/footer, chuẩn hoá kí tự). Structured tiến xa hơn là chia chunk hợp lý theo heading/section và gắn metadata (nguồn, ID)."
+  },
+  {
+    "id": "day07-Slides C401_q14",
+    "question": "Tham số 'Top-k' trong quá trình search Vector Store dùng để làm gì?",
+    "options": [
+      "A. Xác định số lượng chunk gần nhất (tương đồng nhất) sẽ được lấy ra",
+      "B. Ngưỡng điểm (score) thấp nhất được chấp nhận",
+      "C. Số vòng lặp tối đa của LLM",
+      "D. Kích thước (dimension) của embedding vector"
+    ],
+    "correct_index": 0,
+    "explanation": "Top-k (ví dụ n_results=3) quy định lấy ra k văn bản/chunk có độ tương đồng cao nhất so với câu truy vấn."
+  },
+  {
+    "id": "day07-Slides C401_q15",
+    "question": "Nguyên lý 'Garbage in, garbage out' trong hệ thống RAG/Embedding nhắc nhở chúng ta điều gì?",
+    "options": [
+      "A. Embedding model mạnh sẽ sửa được mọi dữ liệu sai",
+      "B. Nếu văn bản gốc sai, thiếu hoặc chunk cắt xấu thì dù mô hình Embedding có xịn, kết quả retrieve cũng vẫn tệ",
+      "C. Nên đưa thật nhiều rác vào Vector Store để LLM tự học cách lọc",
+      "D. LLM cần context càng dài càng tốt bất chấp chất lượng"
+    ],
+    "correct_index": 1,
+    "explanation": "Embedding model không thể tự tạo ra sự thật hay tự sửa dữ liệu tồi. Retrieval phụ thuộc lớn vào chất lượng của dữ liệu đầu vào và cách phân mảnh (chunking)."
+  }
+]

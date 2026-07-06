@@ -1,0 +1,182 @@
+[
+  {
+    "id": "day19_q1",
+    "question": "Loại câu hỏi nào sau đây là điểm yếu và thường làm Flat RAG (Vector RAG) gặp khó khăn nhất?",
+    "options": [
+      "A. Factoid extraction từ một tài liệu duy nhất (Single-doc factoid).",
+      "B. Tra cứu tài liệu hướng dẫn IT (IT Support lookup).",
+      "C. Câu hỏi yêu cầu suy luận đa bước (Multi-hop relational) qua nhiều tài liệu.",
+      "D. Trích xuất thông tin nhân sự từ một quy định đơn lẻ."
+    ],
+    "correct_index": 2,
+    "explanation": "Flat RAG thường gặp khó khăn với các truy vấn Multi-hop relational vì nó dựa trên tương đồng ngữ nghĩa, không thể tự động duyệt qua các mối liên kết trải dài trên nhiều tài liệu khác nhau."
+  },
+  {
+    "id": "day19_q2",
+    "question": "Đơn vị cốt lõi (nguyên tử cơ bản) để xây dựng một Knowledge Graph là gì?",
+    "options": [
+      "A. Vector embeddings",
+      "B. Triples (Bộ ba: Chủ thể - Mối quan hệ/Vị ngữ - Tân ngữ)",
+      "C. Text chunks (Các đoạn văn bản)",
+      "D. Neural networks"
+    ],
+    "correct_index": 1,
+    "explanation": "Knowledge Graphs được xây dựng từ các Triples (Bộ ba) gồm Chủ thể (Subject), Mối quan hệ/Vị ngữ (Predicate), và Tân ngữ (Object)."
+  },
+  {
+    "id": "day19_q3",
+    "question": "Đồ thị tri thức (Knowledge Graph) sử dụng trong GraphRAG hầu như luôn là loại đồ thị nào?",
+    "options": [
+      "A. Đồ thị vô hướng (Undirected Graphs).",
+      "B. Đồ thị vòng (Cyclic Graphs).",
+      "C. Đồ thị có hướng và có nhãn (Directed Labeled Graphs).",
+      "D. Đồ thị phân đôi (Bipartite Graphs)."
+    ],
+    "correct_index": 2,
+    "explanation": "Lưu ý cho GraphRAG là Knowledge Graph hầu như luôn là Đồ thị có hướng và có nhãn (Directed Labeled Graphs) để biểu diễn mối quan hệ rõ ràng (chiều ngược lại thường không đúng)."
+  },
+  {
+    "id": "day19_q4",
+    "question": "Ngôn ngữ truy vấn đồ thị nào được ví như 'SQL của Graph' và được sử dụng phổ biến với cơ sở dữ liệu Neo4j?",
+    "options": [
+      "A. GraphQL",
+      "B. SQL",
+      "C. SPARQL",
+      "D. Cypher"
+    ],
+    "correct_index": 3,
+    "explanation": "Cypher là ngôn ngữ truy vấn Graph, sử dụng các từ khóa như MATCH, WHERE, RETURN để tìm kiếm mẫu (pattern) trong cơ sở dữ liệu đồ thị."
+  },
+  {
+    "id": "day19_q5",
+    "question": "Bước nào được coi là khó nhất, tốn kém nhất và là 'nút thắt cổ chai' (bottleneck) trong quá trình xây dựng GraphRAG?",
+    "options": [
+      "A. Tìm kiếm seed node (Seed Node Matching).",
+      "B. Trích xuất nodes và edges từ văn bản thô (The Extraction Bottleneck).",
+      "C. Đưa câu trả lời cuối cùng cho người dùng (Generation).",
+      "D. Cài đặt cơ sở dữ liệu Graph DB."
+    ],
+    "correct_index": 1,
+    "explanation": "Đồ thị không tự sinh ra. Trích xuất nodes và edges từ văn bản thô lộn xộn là phần khó nhất và tốn kém nhất (thường yêu cầu chạy LLM để NER và Relation Extraction)."
+  },
+  {
+    "id": "day19_q6",
+    "question": "Mục đích của bước 'Coreference Resolution' (Giải quyết đồng tham chiếu) trong quy trình xây dựng Knowledge Graph là gì?",
+    "options": [
+      "A. Chuyển đổi đồ thị trở lại thành văn bản.",
+      "B. Tìm kiếm các đỉnh đồ thị dựa trên vector similarity.",
+      "C. Xử lý các đại từ (He/She/It/Ông/Bà) để xác định đúng thực thể, tránh tạo ra node bị cô lập.",
+      "D. Gộp các từ đồng nghĩa như 'OpenAI' và 'OAI' thành một."
+    ],
+    "correct_index": 2,
+    "explanation": "Coreference Resolution giúp quy chiếu các đại từ (như 'Ông') về đúng thực thể gốc ('Sam Altman'), tránh việc đồ thị tạo ra một node cô lập tên là 'Ông', làm mất đi các mối quan hệ quan trọng."
+  },
+  {
+    "id": "day19_q7",
+    "question": "Trong pipeline GraphRAG tiêu chuẩn, 'Textualization' (Văn bản hóa đồ thị con) là quá trình gì?",
+    "options": [
+      "A. Biến đổi câu hỏi của người dùng thành truy vấn vector.",
+      "B. Chuyển đổi dữ liệu đồ thị (subgraph) trở lại thành prompt văn bản để LLM có thể đọc được.",
+      "C. Tóm tắt toàn bộ cơ sở dữ liệu đồ thị thành một tài liệu duy nhất.",
+      "D. Tìm các thực thể có trong câu hỏi của người dùng."
+    ],
+    "correct_index": 1,
+    "explanation": "LLM không thể 'đọc' trực tiếp cơ sở dữ liệu đồ thị. Bước Textualization chuyển subgraph thu được thành văn bản mô tả các mối quan hệ để đưa vào prompt cho LLM."
+  },
+  {
+    "id": "day19_q8",
+    "question": "Độ sâu duyệt (Traversal Depth) nào được khuyên dùng làm mức 'Tiêu chuẩn' để lấy ngữ cảnh mà không bị quá nhiễu?",
+    "options": [
+      "A. Depth = 1",
+      "B. Depth = 2",
+      "C. Depth = 3",
+      "D. Depth = 4"
+    ],
+    "correct_index": 1,
+    "explanation": "Depth = 2 là tiêu chuẩn được khuyên dùng, giúp lấy đủ hàng xóm và ngữ cảnh lân cận. Depth = 1 quá nông, dễ mất multi-hop. Depth 3+ kéo theo quá nhiều dữ liệu nhiễu."
+  },
+  {
+    "id": "day19_q9",
+    "question": "Trong kiến trúc Hybrid Search của GraphRAG, quy trình diễn ra như thế nào?",
+    "options": [
+      "A. Dùng Graph Traversal để tìm seed node, sau đó dùng Semantic Search để tìm quan hệ.",
+      "B. Dùng Semantic Search để tìm tất cả các câu trả lời trực tiếp mà không cần đồ thị.",
+      "C. Dùng Semantic Search để tìm seed node, sau đó dùng Graph Traversal để tìm các mối quan hệ xung quanh.",
+      "D. Chỉ sử dụng vector embeddings, bỏ qua hoàn toàn các nodes và edges."
+    ],
+    "correct_index": 2,
+    "explanation": "Hybrid Search dùng Semantic/Vector Search để tìm seed node (đỉnh xuất phát), sau đó dùng Graph Traversal để khám phá khu vực xung quanh, kết hợp cả ngữ cảnh phi cấu trúc và cấu trúc."
+  },
+  {
+    "id": "day19_q10",
+    "question": "Hệ thống Microsoft GraphRAG (2024) sử dụng thuật toán nào để phát hiện các 'Cộng đồng' (Community Detection) trong đồ thị?",
+    "options": [
+      "A. Thuật toán PageRank",
+      "B. Thuật toán BFS (Breadth-First Search)",
+      "C. Thuật toán Dijkstra",
+      "D. Thuật toán Leiden"
+    ],
+    "correct_index": 3,
+    "explanation": "Microsoft GraphRAG sử dụng thuật toán Leiden để phát hiện các 'Cộng đồng' (cụm node liên kết chặt chẽ), giúp gom nhóm thực thể thành các 'khu phố'."
+  },
+  {
+    "id": "day19_q11",
+    "question": "Vấn đề 'Super-nodes' (Node quá tải) trong GraphRAG có thể gây ra lỗi (failure mode) gì?",
+    "options": [
+      "A. Tạo ra các 'hòn đảo' dữ liệu rời rạc.",
+      "B. Làm sập context window của LLM do node có quá nhiều kết nối (ví dụ: node 'USA' có 100,000 kết nối).",
+      "C. Làm cho bước textualization lược bỏ quá nhiều sắc thái tài liệu.",
+      "D. Làm cho quá trình Vector Search không tìm thấy câu trả lời."
+    ],
+    "correct_index": 1,
+    "explanation": "Một super-node (như 'USA') có thể có hàng trăm nghìn kết nối. Nếu duyệt qua nó, lượng dữ liệu kéo về sẽ làm sập (quá tải) context window của LLM."
+  },
+  {
+    "id": "day19_q12",
+    "question": "Một trong những nhược điểm lớn nhất của kiến trúc Microsoft GraphRAG (MS GraphRAG) là gì?",
+    "options": [
+      "A. Không thể giải quyết được các câu hỏi mang tính toàn cục (Global).",
+      "B. Khả năng truy vấn multi-hop rất kém.",
+      "C. Chi phí cực đắt do việc tạo tóm tắt cho mọi cộng đồng ngốn lượng token khổng lồ.",
+      "D. Thời gian triển khai rất nhanh nhưng độ chính xác thấp."
+    ],
+    "correct_index": 2,
+    "explanation": "Nhược điểm của MS GraphRAG là chi phí cực đắt trong quá trình indexing (có thể tốn $10-$50+ cho 1 triệu token) và không phù hợp cho dữ liệu thay đổi liên tục."
+  },
+  {
+    "id": "day19_q13",
+    "question": "Kiến trúc LightRAG giải quyết bài toán hiệu năng và truy xuất bằng cách tiếp cận nào?",
+    "options": [
+      "A. Tạo ra các báo cáo cộng đồng (community reports) đắt đỏ hơn MS GraphRAG.",
+      "B. Bỏ qua hoàn toàn Knowledge Graph và quay lại dùng Flat RAG.",
+      "C. Truy xuất hai cấp độ (Dual-level retrieval) và tạo vector embedding cho cả Nodes và Edges.",
+      "D. Sử dụng thuần túy RDF thay vì Property Graphs."
+    ],
+    "correct_index": 2,
+    "explanation": "LightRAG tối ưu bằng cách dùng Dual-level retrieval và nhúng vector (embedding) cho cả Nodes và Edges, giúp truy xuất cực nhanh mà không cần tạo trước các báo cáo cộng đồng đắt đỏ."
+  },
+  {
+    "id": "day19_q14",
+    "question": "Để giải quyết vấn đề Entity Disambiguation (Sự mơ hồ thực thể), hệ thống GraphRAG cần làm gì?",
+    "options": [
+      "A. Gộp chung mọi thực thể có tên giống nhau thành một node duy nhất.",
+      "B. Đảm bảo hệ thống tạo ra hai node riêng biệt (ví dụ Apple_Inc và Apple_Fruit) dựa trên ngữ cảnh lúc trích xuất.",
+      "C. Xóa bỏ các thực thể bị trùng lặp tên.",
+      "D. Bỏ qua các đại từ như He/She/It."
+    ],
+    "correct_index": 1,
+    "explanation": "Entity Disambiguation là quá trình phân biệt các thực thể trùng tên nhưng khác ý nghĩa (vd: Apple công ty vs Apple quả táo) để tạo ra các node riêng biệt dựa vào ngữ cảnh."
+  },
+  {
+    "id": "day19_q15",
+    "question": "Đồ thị tri thức theo thời gian (Temporal Knowledge Graphs) giải quyết vấn đề gì của Knowledge Graph thông thường?",
+    "options": [
+      "A. Tăng tốc độ thuật toán BFS.",
+      "B. Giảm chi phí indexing bằng cách xóa các node cũ.",
+      "C. Biểu diễn sự thay đổi của thực tế bằng cách gắn mốc thời gian (validity dates) vào thuộc tính của các cạnh.",
+      "D. Chuyển đổi Property Graphs sang RDF."
+    ],
+    "correct_index": 2,
+    "explanation": "Đồ thị thông thường là tĩnh. Temporal Knowledge Graphs gắn thêm các mốc thời gian (start, end) vào các cạnh (edges) để quản lý sự thay đổi của sự thật theo thời gian (ví dụ: CEO của OpenAI qua các năm)."
+  }
+]

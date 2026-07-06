@@ -1,0 +1,242 @@
+[
+  {
+    "id": "day27_q1",
+    "question": "Theo nội dung bài học, tại sao 'Full Autonomy' lại có thể gây nguy hiểm?",
+    "options": [
+      "A. Agent có thể yêu cầu người dùng xác nhận quá nhiều lần.",
+      "B. Agent có thể tự ý thực hiện các hành động không thể đảo ngược như xoá cơ sở dữ liệu mà không ai kiểm tra.",
+      "C. Agent không thể hiểu được các request phức tạp của người dùng.",
+      "D. Agent luôn có confidence score quá thấp để tự thực hiện."
+    ],
+    "correct_index": 1,
+    "explanation": "Khi agent tự quyết định (Full Autonomy) mà không có cổng phê duyệt (approval gate), nó có thể thực hiện những hành động nguy hiểm không thể đảo ngược (như xóa database) chỉ dựa trên sự suy luận sai lệch, dẫn đến mất dữ liệu mà không ai kiểm tra."
+  },
+  {
+    "id": "day27_q2",
+    "question": "Xu hướng mới trong các sản phẩm agent (2025-2026) đối với các hành động 'Read/search/debug' là gì?",
+    "options": [
+      "A. Cần human checkpoint ở mọi bước.",
+      "B. Luôn yêu cầu user approval qua email.",
+      "C. Dần được tự động hoá (auto) vì chúng có thể đảo ngược (reversible) và dễ audit.",
+      "D. Phải chạy trong sandbox với permission rất hẹp."
+    ],
+    "correct_index": 2,
+    "explanation": "Các hành động read/search/debug có tính chất an toàn, dễ dàng kiểm toán (audit) và không để lại hậu quả nghiêm trọng (reversible) nên dần được tự động hóa để tăng tốc độ."
+  },
+  {
+    "id": "day27_q3",
+    "question": "Khái niệm 'Bounded Autonomy' được định nghĩa như thế nào trong bài học?",
+    "options": [
+      "A. Agent tự quyết định mọi thứ và không bao giờ hỏi người dùng.",
+      "B. Agent hỏi người dùng ở mọi bước thực thi để đảm bảo an toàn.",
+      "C. Agent tự động hóa bên trong một ranh giới đã định và chỉ hỏi khi vượt ra ngoài ranh giới đó.",
+      "D. Agent chỉ hoạt động trong môi trường phát triển (development), không hoạt động trên production."
+    ],
+    "correct_index": 2,
+    "explanation": "Bounded Autonomy không phải là 'agent hỏi mọi thứ', mà là agent được phép tự động thực thi trong một ranh giới (boundary) an toàn đã được định trước, và chỉ hỏi người dùng khi chạm đến ranh giới đó."
+  },
+  {
+    "id": "day27_q4",
+    "question": "Trong 6 mẫu tương tác HITL (HITL Taxonomy - Interaction Patterns), 'Clarification' được sử dụng khi nào?",
+    "options": [
+      "A. Khi agent cần thực hiện một side effect hoặc chạm đến policy boundary.",
+      "B. Khi output cần được kiểm tra lại (ví dụ: draft email, code PR).",
+      "C. Khi input từ người dùng còn mơ hồ (ví dụ: 'Report Q1 hay Q2?').",
+      "D. Khi agent thực hiện một hành động vượt thẩm quyền (như pháp lý, tài chính)."
+    ],
+    "correct_index": 2,
+    "explanation": "Pattern 'Clarification' được sử dụng để làm rõ yêu cầu khi input của người dùng cung cấp chưa đủ rõ ràng hoặc có thể hiểu theo nhiều nghĩa."
+  },
+  {
+    "id": "day27_q5",
+    "question": "Mẫu tương tác 'Structured Elicitation' được dùng trong trường hợp nào?",
+    "options": [
+      "A. Khi agent muốn người dùng sửa args trước khi chạy tool.",
+      "B. Khi người dùng muốn xem lại log của agent.",
+      "C. Khi thiếu các field bắt buộc, agent dùng form để yêu cầu người dùng chọn.",
+      "D. Khi agent cần escalate vấn đề lên người có thẩm quyền cao hơn."
+    ],
+    "correct_index": 2,
+    "explanation": "Khi agent cần một số field dữ liệu bắt buộc (ví dụ: môi trường deploy, repo), nó sẽ yêu cầu người dùng nhập qua các form có cấu trúc thay vì bắt người dùng gõ text tự do."
+  },
+  {
+    "id": "day27_q6",
+    "question": "Trong 'Confidence Routing', yếu tố nào mới được ưu tiên sử dụng để quyết định khi nào agent nên dừng lại để hỏi thay vì chỉ dựa vào confidence score?",
+    "options": [
+      "A. Chỉ phụ thuộc vào model có phiên bản mới nhất hay không.",
+      "B. Policy-aware gating: dựa trên reversibility, blast radius, policy sensitivity, và missing information.",
+      "C. Khả năng tính toán của server tại thời điểm đó.",
+      "D. Số lượng token còn lại trong context window của model."
+    ],
+    "correct_index": 1,
+    "explanation": "Chỉ dựa vào confidence score là không đủ an toàn. Trend mới ưu tiên đánh giá dựa trên mức độ nghiêm trọng của hành động (policy-aware gating) như tính có thể đảo ngược, tác động diện rộng và thông tin nhạy cảm."
+  },
+  {
+    "id": "day27_q7",
+    "question": "Theo 2026 Heuristic, khi nào agent nên ưu tiên 'Review' thay vì 'Auto'?",
+    "options": [
+      "A. Khi hành động có thể undo (Reversible).",
+      "B. Khi hành động thiếu một field nào đó (Unknown).",
+      "C. Khi hành động có tác động ra bên ngoài (External side effect) như gửi email hay deploy.",
+      "D. Khi hành động chỉ là đọc dữ liệu từ database."
+    ],
+    "correct_index": 2,
+    "explanation": "Các hành động có 'External side effect' (như gửi email, deploy lên prod, git push) có tác động lớn và khó hoặc không thể đảo ngược, do đó cần ưu tiên quy trình review thay vì auto."
+  },
+  {
+    "id": "day27_q8",
+    "question": "Trong thiết kế Approval Workflows của LangGraph năm 2026, khi agent bị pause tại một tool call, làm sao để giữ state bền vững khi tiếp tục (resume)?",
+    "options": [
+      "A. Bắt đầu một session hoàn toàn mới và yêu cầu agent tự tìm lại context.",
+      "B. Phải dùng same thread/checkpoint để resume.",
+      "C. Lưu state vào một file text và tải lên lại khi resume.",
+      "D. State tự động được lưu trên browser của người dùng, không cần server."
+    ],
+    "correct_index": 1,
+    "explanation": "Để resume một workflow sau khi bị ngắt (interrupt) bởi human review, LangGraph yêu cầu sử dụng cùng một thread/checkpoint để bảo toàn trạng thái của hệ thống."
+  },
+  {
+    "id": "day27_q9",
+    "question": "Ba cập nhật quan trọng của LangGraph HITL ở mức code (Code-Level) bao gồm 'Policy per tool', 'Checkpointer bắt buộc', và điều gì nữa?",
+    "options": [
+      "A. Respond dành cho 'ask human' tool, không dùng để từ chối action nguy hiểm.",
+      "B. Cho phép model tự động bypass mọi checkpoint nếu confidence > 90%.",
+      "C. Xóa bỏ hoàn toàn middleware để tăng tốc độ.",
+      "D. Lưu trữ mọi log bằng file excel để user dễ đọc."
+    ],
+    "correct_index": 0,
+    "explanation": "Cập nhật thứ 3 nhấn mạnh 'Respond' được dùng riêng cho các công cụ dạng 'ask human' (đặt câu hỏi cho người dùng), chứ không phải là phương thức để từ chối các hành động nguy hiểm."
+  },
+  {
+    "id": "day27_q10",
+    "question": "Trải nghiệm phê duyệt (Approval UX) đang dịch chuyển sang hướng nào?",
+    "options": [
+      "A. Chỉ sử dụng modal 'Yes/No' cho mọi câu hỏi của agent.",
+      "B. Sử dụng Review card, Editable fields, Scoped approvals và Form-first elicitation.",
+      "C. Yêu cầu user tự viết lại toàn bộ JSON arguments nếu có lỗi.",
+      "D. Luôn luôn yêu cầu user phê duyệt lại cùng một action trong mỗi lần session chạy."
+    ],
+    "correct_index": 1,
+    "explanation": "Approval UX hiện đại không chỉ có Approve/Reject mà còn cung cấp context rõ ràng (Review card), cho phép chỉnh sửa (Editable fields), phê duyệt theo phạm vi (Scoped approvals) và ưu tiên biểu mẫu (Form-first)."
+  },
+  {
+    "id": "day27_q11",
+    "question": "Anthropic Claude Code sử dụng 'permission modes' làm UX primitive. Điều này mang lại lợi ích gì?",
+    "options": [
+      "A. Giúp giấu đi các cấu hình phức tạp để user không phải quan tâm.",
+      "B. Biến mức độ autonomy thành user-facing mode, giúp dạy user khi nào nên dùng mode nào (plan, edit, auto).",
+      "C. Tự động chuyển mode dựa trên cảm xúc của user.",
+      "D. Cho phép model tự động thay đổi mode của mình mà không cần user biết."
+    ],
+    "correct_index": 1,
+    "explanation": "Claude Code expose rõ các mode (như plan, auto) để user trực tiếp tương tác, từ đó giúp họ hiểu rõ hệ thống đang hoạt động ở mức rủi ro nào và tự quyết định mức độ tự chủ của agent."
+  },
+  {
+    "id": "day27_q12",
+    "question": "Trong Gemini Computer Use, pattern 'ask at the last responsible moment' có nghĩa là gì?",
+    "options": [
+      "A. Hỏi người dùng ở ngay bước đầu tiên trước khi agent bắt tay vào làm gì đó.",
+      "B. Điền hết form trước rồi chỉ hỏi ở bước cuối cùng không thể đảo ngược (final irreversible step) như Send/Submit.",
+      "C. Để agent làm xong tất cả rồi mới gửi báo cáo qua email.",
+      "D. Chỉ hỏi người dùng khi agent đã gặp lỗi và crash."
+    ],
+    "correct_index": 1,
+    "explanation": "Pattern này khuyên agent nên tự động chuẩn bị mọi thứ có thể (ví dụ: điền đầy đủ form) và chỉ dừng lại để xin phép người dùng ngay trước khi thực hiện hành động chốt không thể hoàn tác."
+  },
+  {
+    "id": "day27_q13",
+    "question": "Cursor làm giảm 'approval fatigue' (sự mệt mỏi vì phải phê duyệt quá nhiều) bằng cách nào?",
+    "options": [
+      "A. Tắt hoàn toàn tính năng approval và để agent tự chạy.",
+      "B. Kết hợp Plan Mode (review-before-write) và Auto-review (classifier-before-risky-exec).",
+      "C. Yêu cầu user phê duyệt theo batch vào cuối ngày.",
+      "D. Chỉ cho phép agent chạy vào ban đêm khi user đang ngủ."
+    ],
+    "correct_index": 1,
+    "explanation": "Cursor sử dụng classifier subagent để tự động review các thay đổi và Plan mode để người dùng duyệt ý tưởng trước khi code, qua đó giảm thiểu số lần người dùng phải tự tay bấm duyệt."
+  },
+  {
+    "id": "day27_q14",
+    "question": "Theo tổng hợp các pattern của big-tech (Codex, Claude Code, Gemini, Cursor), các sản phẩm lớn đang hội tụ về pattern nào?",
+    "options": [
+      "A. YOLO production (chạy trực tiếp trên production không cần review).",
+      "B. Full Auto + không cho phép human can thiệp.",
+      "C. Bounded autonomy + resumable checkpoints + structured human input.",
+      "D. Full Manual + mọi thứ phải do human gõ lệnh."
+    ],
+    "correct_index": 2,
+    "explanation": "Các sản phẩm đang hướng tới một mô hình chung nơi agent có tự chủ trong giới hạn (bounded autonomy), có thể tạm dừng và tiếp tục (resumable checkpoints), và lấy ý kiến người dùng qua giao diện có cấu trúc."
+  },
+  {
+    "id": "day27_q15",
+    "question": "Anti-pattern nào sau đây KHÔNG nên dùng khi thiết kế HITL UX?",
+    "options": [
+      "A. Chỉ hiện what/why/risk/diff/rollback thay vì bắt user đọc transcript dài.",
+      "B. Hỏi Yes/No cho mọi thứ và dựa hoàn toàn vào confidence score để quyết định an toàn.",
+      "C. Thiết kế form nhập liệu có dropdown, date picker khi biết trước cấu trúc.",
+      "D. Hỗ trợ approve once hoặc approve this session để giảm fatigue."
+    ],
+    "correct_index": 1,
+    "explanation": "Việc chỉ hỏi Yes/No cho mọi thứ gây mệt mỏi cho người dùng, và chỉ dựa vào confidence score của model là không an toàn vì model có thể rất tự tin nhưng vẫn đưa ra quyết định sai."
+  },
+  {
+    "id": "day27_q16",
+    "question": "Doanh nghiệp (Enterprise buyer) mong muốn điều gì từ HITL ngoài vấn đề an toàn (safety)?",
+    "options": [
+      "A. Giao diện approval có màu sắc sặc sỡ.",
+      "B. Chỉ cần có tốc độ phản hồi nhanh là đủ.",
+      "C. Quản trị permission mode, audit log/replay, và chặn data exfiltration. HITL trở thành governance surface.",
+      "D. Khả năng để agent tự viết báo cáo thành tích."
+    ],
+    "correct_index": 2,
+    "explanation": "Đối với doanh nghiệp, HITL không chỉ là UI mà còn là một bề mặt quản trị (governance surface), cung cấp các công cụ kiểm soát như audit log, phân quyền và ngăn chặn rò rỉ dữ liệu."
+  },
+  {
+    "id": "day27_q17",
+    "question": "Khi xây dựng Audit Trail, thông tin nào sau đây BẮT BUỘC nên được ghi lại?",
+    "options": [
+      "A. Chỉ cần ghi lại username của người duyệt.",
+      "B. Ghi lại nội dung toàn bộ ổ cứng tại thời điểm đó.",
+      "C. Ai (Who), Làm gì (What), Khi nào (When) và Tại sao (Why - reasoning + decision).",
+      "D. Số lượng token model đã sử dụng mà không cần quan tâm đến action."
+    ],
+    "correct_index": 2,
+    "explanation": "Mỗi sự kiện (event) trong Audit Trail cần ghi nhận đầy đủ các thông tin quan trọng nhất: Ai đã thực hiện/duyệt, hành động đó là gì, vào thời gian nào và với lý do gì."
+  },
+  {
+    "id": "day27_q18",
+    "question": "Tại sao việc log lại 'regret rate' (tỷ lệ hối hận/rollback sau khi duyệt) lại quan trọng?",
+    "options": [
+      "A. Để trừ lương reviewer nếu họ duyệt sai quá nhiều.",
+      "B. Để biết khi nào cần tăng autonomy; nếu approval rate cao nhưng regret rate cũng cao nghĩa là reviewer đang duyệt 'cho xong'.",
+      "C. Để khoe với khách hàng là hệ thống có tính năng rollback.",
+      "D. Để làm giảm tốc độ thực thi của agent."
+    ],
+    "correct_index": 1,
+    "explanation": "Regret rate giúp đo lường chất lượng của việc phê duyệt. Nếu người dùng duyệt nhiều nhưng sau đó phải rollback nhiều, có nghĩa là UI hoặc quy trình đang làm họ duyệt tự động hóa mà thiếu suy nghĩ."
+  },
+  {
+    "id": "day27_q19",
+    "question": "Nguyên tắc vàng trong HITL UX: 'Thiếu input thì hỏi ..., Side effect thì hỏi ...'",
+    "options": [
+      "A. Thiếu input thì hỏi muộn, Side effect thì hỏi sớm.",
+      "B. Thiếu input thì hỏi sớm, Side effect thì hỏi muộn (sát lúc thực thi).",
+      "C. Thiếu input thì không hỏi, tự đoán; Side effect thì hỏi mọi lúc.",
+      "D. Thiếu input thì hỏi liên tục, Side effect thì không bao giờ hỏi."
+    ],
+    "correct_index": 1,
+    "explanation": "Để trải nghiệm người dùng tốt, cần hỏi sớm khi thiếu thông tin đầu vào để agent có thể chuẩn bị, và chỉ hỏi phê duyệt ở phút chót ngay trước khi hành động có tác động thật (side effect) diễn ra."
+  },
+  {
+    "id": "day27_q20",
+    "question": "Một Approval UX tốt (ví dụ: một Review Card) nên có khả năng gì thay vì chỉ cho phép Approve/Reject?",
+    "options": [
+      "A. Cho phép user sửa arguments (Submit Edit), scope, hoặc defer.",
+      "B. Ẩn hoàn toàn thông tin chi tiết để giao diện gọn gàng.",
+      "C. Tự động Approve sau 5 giây nếu user không thao tác.",
+      "D. Chỉ cho phép Reject và bắt agent làm lại từ đầu nếu có lỗi nhỏ."
+    ],
+    "correct_index": 0,
+    "explanation": "UX phê duyệt hiện đại cho phép người dùng tùy chỉnh tham số (edit args), giới hạn phạm vi duyệt (scope) thay vì chỉ cung cấp hai lựa chọn cứng nhắc là có hoặc không, giúp giảm ma sát và không phải bắt agent làm lại từ đầu."
+  }
+]

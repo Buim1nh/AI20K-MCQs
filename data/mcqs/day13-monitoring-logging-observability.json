@@ -1,0 +1,182 @@
+[
+  {
+    "id": "day13-monitoring-logging-observability_q1",
+    "question": "Khác biệt cốt lõi giữa Monitoring và Observability theo bài học là gì?",
+    "options": [
+      "A. Monitoring dùng để đo lường các hệ thống AI, còn Observability dành cho các hệ thống web truyền thống.",
+      "B. Monitoring trả lời các câu hỏi đã định sẵn (known-unknowns), trong khi Observability cung cấp đủ data để khám phá các vấn đề mới (unknown-unknowns).",
+      "C. Monitoring tốn nhiều chi phí hơn Observability do yêu cầu lưu trữ lượng lớn logs.",
+      "D. Monitoring theo dõi traces end-to-end, còn Observability chỉ theo dõi các metrics cơ bản."
+    ],
+    "correct_index": 1,
+    "explanation": "Monitoring thường dùng để đo các metrics biết trước (known-unknowns). Observability đảm bảo hệ thống phát ra đủ data để hỏi câu hỏi mới, khám phá vấn đề chưa biết trước (unknown-unknowns)."
+  },
+  {
+    "id": "day13-monitoring-logging-observability_q2",
+    "question": "Trong bối cảnh giám sát hệ thống phần mềm và AI Agent, 3 trụ cột (pillars) cốt lõi của Observability là gì?",
+    "options": [
+      "A. Metrics, Logs, Traces",
+      "B. Metrics, Logs, Profiles",
+      "C. Traces, Profiles, Dashboards",
+      "D. Logs, Alerts, Traces"
+    ],
+    "correct_index": 0,
+    "explanation": "3 Pillars của Observability bao gồm Metrics (Đo lường), Logs (Ghi chép), và Traces (Theo dõi hành trình request). Profiles là pillar thứ 4 nhưng ít dùng cho AI do bottleneck thường ở LLM API."
+  },
+  {
+    "id": "day13-monitoring-logging-observability_q3",
+    "question": "Google SRE định nghĩa 4 'Golden Signals' là Latency, Traffic, Errors, và Saturation. Đối với AI Agent, cần thêm 2 metrics quan trọng nào?",
+    "options": [
+      "A. Context Fill % và Throughput",
+      "B. Time To First Token (TTFT) và Queue Depth",
+      "C. Cost và Quality",
+      "D. Groundedness Score và Hallucination Rate"
+    ],
+    "correct_index": 2,
+    "explanation": "Bên cạnh 4 Golden Signals truyền thống, AI Agent cần thêm 2 signals đặc thù là Cost (Chi phí mỗi request/user) và Quality (Tỷ lệ hallucination, CSAT)."
+  },
+  {
+    "id": "day13-monitoring-logging-observability_q4",
+    "question": "Vì sao metric Percentile 99 (P99) lại quan trọng hơn Average (Trung bình) trong việc đo lường Latency của AI Agent?",
+    "options": [
+      "A. P99 tính toán dễ hơn và ít tốn tài nguyên hơn metric Average.",
+      "B. Average bị ảnh hưởng nhiều bởi các requests cực nhanh, làm kết quả quá tích cực.",
+      "C. Average ẩn giấu 'long tail'. P99 phản ánh trải nghiệm thực tế của nhóm người dùng phải chờ lâu nhất, những người dễ rời bỏ (churn) nhất.",
+      "D. P99 là tiêu chuẩn đo lường duy nhất được các nền tảng LLM hỗ trợ tự động."
+    ],
+    "correct_index": 2,
+    "explanation": "Chỉ số trung bình (average) thường làm mờ đi các request rất chậm (long tail). P99 cho biết 99% request nhanh hơn mức này, phản ánh trải nghiệm của nhóm gặp lag nặng - nhóm user dễ phàn nàn và rời bỏ dịch vụ nhất."
+  },
+  {
+    "id": "day13-monitoring-logging-observability_q5",
+    "question": "Định nghĩa nào sau đây mô tả chính xác nhất về SLO (Service Level Objective)?",
+    "options": [
+      "A. Là một metric cụ thể đo lường sức khỏe của hệ thống theo thời gian thực.",
+      "B. Là cam kết pháp lý với khách hàng, nếu vi phạm sẽ phải đền bù chi phí.",
+      "C. Là dung sai cho phép hệ thống có thể bị lỗi mà không cần xử lý.",
+      "D. Là mục tiêu nội bộ đặt ra cho một SLI (Service Level Indicator) nhất định."
+    ],
+    "correct_index": 3,
+    "explanation": "SLO (Objective) là mục tiêu nội bộ cho SLI (ví dụ: P95 latency <= 3s trong 99.5% thời gian). SLI là metric đo lường, SLA là cam kết có đền bù, và Error budget là dung sai."
+  },
+  {
+    "id": "day13-monitoring-logging-observability_q6",
+    "question": "Trong 'Kim tự tháp 4 tầng' của Quality Metrics, chỉ số nào (Implicit signal) được đánh giá là predictor tốt nhất cho việc user sẽ rời bỏ ứng dụng (churn)?",
+    "options": [
+      "A. Thumbs-down rate (Tỷ lệ bấm nút dislike)",
+      "B. RAGAS faithfulness score",
+      "C. Regenerate rate (Tỷ lệ bấm 'thử lại')",
+      "D. PII leak rate"
+    ],
+    "correct_index": 2,
+    "explanation": "Implicit signals như Regenerate rate thường là dự báo (predictor) tốt nhất cho sự không hài lòng. Người dùng đôi khi không bấm thumbs-down mà bấm regenerate nhiều lần rồi âm thầm rời đi."
+  },
+  {
+    "id": "day13-monitoring-logging-observability_q7",
+    "question": "Phương pháp 'Model Routing' (Cascade) trong Cost Engineering có ý nghĩa là gì?",
+    "options": [
+      "A. Lưu trữ các câu trả lời cho các câu hỏi tương tự nhau để tái sử dụng.",
+      "B. Dùng classifier nhẹ để phân loại, câu hỏi dễ chuyển đến model nhỏ/rẻ, câu khó chuyển đến model lớn/đắt.",
+      "C. Chuyển các tác vụ tổng hợp (summary) sang xử lý theo lô (batch) vào ban đêm.",
+      "D. Lưu sẵn system prompt vào bộ nhớ đệm để tiết kiệm input tokens."
+    ],
+    "correct_index": 1,
+    "explanation": "Model routing giúp tối ưu chi phí bằng cách định tuyến các truy vấn dễ đến model nhỏ (như Haiku) và chỉ dùng model đắt tiền (như Sonnet) cho các truy vấn phức tạp, giúp giảm 40-60% cost."
+  },
+  {
+    "id": "day13-monitoring-logging-observability_q8",
+    "question": "Để tránh vấn đề 'Cardinality' khổng lồ gây sập hệ thống metrics (như Prometheus), quy tắc nào sau đây là chuẩn xác?",
+    "options": [
+      "A. KHÔNG dùng user_id, request_id, hay email làm metric label.",
+      "B. CÓ THỂ dùng user_id miễn là hệ thống có ít hơn 100,000 users.",
+      "C. KHÔNG dùng model_name hay env làm metric label vì chúng làm biểu đồ rối mắt.",
+      "D. CÓ THỂ dùng session_id để phân tích hành vi của user theo thời gian thực."
+    ],
+    "correct_index": 0,
+    "explanation": "Cardinality là số lượng tổ hợp độc nhất của các labels. Dùng các fields có vô số giá trị (unbounded) như user_id, request_id sẽ tạo ra số lượng series khổng lồ, làm sập Prometheus hoặc tốn phí cực lớn."
+  },
+  {
+    "id": "day13-monitoring-logging-observability_q9",
+    "question": "Việc sử dụng Structured Logging (ví dụ: định dạng JSON) mang lại lợi ích cốt lõi nào so với log văn bản thuần túy?",
+    "options": [
+      "A. Tiết kiệm băng thông và dung lượng đĩa cứng hiệu quả hơn.",
+      "B. Tự động mã hóa toàn bộ dữ liệu nhạy cảm (PII) của người dùng.",
+      "C. Biến log thành dạng dữ liệu có thể dễ dàng truy vấn (query) và tổng hợp (aggregate).",
+      "D. Không cần quan tâm đến các Log Levels (INFO, ERROR, DEBUG) nữa."
+    ],
+    "correct_index": 2,
+    "explanation": "Structured logging dạng JSON giúp các log management system dễ dàng parse, filter, query và aggregate dữ liệu theo các trường (fields), thay vì phải dùng regex phức tạp như unstructured log."
+  },
+  {
+    "id": "day13-monitoring-logging-observability_q10",
+    "question": "Khái niệm 'Trace' và 'Span' trong Distributed Tracing được phân biệt như thế nào?",
+    "options": [
+      "A. Trace là 1 tác vụ nhỏ, Span là toàn bộ quá trình xử lý.",
+      "B. Trace thể hiện toàn bộ request end-to-end, còn Span là 1 đơn vị công việc/bước nhỏ bên trong Trace.",
+      "C. Trace dùng để đo thời gian phản hồi (latency), Span dùng để đo chi phí (cost).",
+      "D. Trace chỉ chạy trên frontend, còn Span chỉ ghi nhận trên backend."
+    ],
+    "correct_index": 1,
+    "explanation": "Trace đại diện cho toàn bộ hành trình của một request từ đầu đến cuối (có trace_id duy nhất). Span là một phần việc nhỏ (ví dụ: gọi LLM API, query DB) cấu thành nên Trace đó."
+  },
+  {
+    "id": "day13-monitoring-logging-observability_q11",
+    "question": "Thiết kế Alerting theo hướng 'Symptom-based' (dựa trên triệu chứng) có ưu điểm gì so với 'Cause-based' (dựa trên nguyên nhân)?",
+    "options": [
+      "A. Tập trung cảnh báo về nguyên nhân kỹ thuật (như CPU > 80%) để xử lý sớm.",
+      "B. Cảnh báo trực tiếp về impact đối với user (như P95 Latency cao), tránh các cảnh báo sai (false positive).",
+      "C. Chỉ gửi cảnh báo vào giờ hành chính để tránh làm phiền kỹ sư ban đêm.",
+      "D. Symptom-based sẽ tự động xử lý và khôi phục hệ thống khi có lỗi."
+    ],
+    "correct_index": 1,
+    "explanation": "Symptom-based alert đo lường những ảnh hưởng trực tiếp đến người dùng (như lỗi, độ trễ vượt SLO). Cause-based (CPU, RAM) thường gây ra nhiều false positive vì tài nguyên cao chưa chắc đã ảnh hưởng user."
+  },
+  {
+    "id": "day13-monitoring-logging-observability_q12",
+    "question": "Khi nhận được cảnh báo hệ thống chậm (P99 > 8s), công cụ nào ĐẦU TIÊN giúp bạn 'localize' (khoanh vùng) chính xác bước gây chậm trong Agent Pipeline?",
+    "options": [
+      "A. Kiểm tra các biểu đồ CPU và Memory trong Datadog.",
+      "B. Tìm kiếm các Error Logs trong ElasticSearch.",
+      "C. Mở biểu đồ Waterfall View của một vài Traces có duration cao nhất.",
+      "D. Gửi ticket cho LLM API Provider."
+    ],
+    "correct_index": 2,
+    "explanation": "Waterfall view của Traces cho phép xem trực quan từng Span mất bao nhiêu thời gian. Nó giúp ta nhận diện ngay bottleneck đang nằm ở bước nào (RAG retrieve, LLM call, hay Vector DB)."
+  },
+  {
+    "id": "day13-monitoring-logging-observability_q13",
+    "question": "Để tuân thủ các quy định bảo mật như GDPR, khi xử lý dữ liệu PII trong Log, hành động nào là đúng đắn nhất?",
+    "options": [
+      "A. Ghi lại nguyên bản toàn bộ user input để dễ dàng debug các lỗi phức tạp.",
+      "B. Sanitize (ẩn/xóa bỏ PII) bằng scripts dọn dẹp chạy tự động mỗi cuối ngày.",
+      "C. Hoàn toàn không ghi log các nội dung có liên quan tới user input.",
+      "D. Cần Sanitize PII (ví dụ: dùng Regex hoặc Presidio) TRƯỚC khi ghi thông tin vào log."
+    ],
+    "correct_index": 3,
+    "explanation": "Log PII là vi phạm nghiêm trọng (GDPR phạt tới 4% doanh thu). Dữ liệu nhạy cảm phải được sanitize ngay trong mã nguồn bằng Regex hoặc các SDK như Presidio trước khi emit log ra bên ngoài."
+  },
+  {
+    "id": "day13-monitoring-logging-observability_q14",
+    "question": "OpenTelemetry (OTel) giải quyết vấn đề gì cho hệ thống Observability?",
+    "options": [
+      "A. Là dịch vụ SaaS cung cấp Dashboard đẹp mắt để xem log AI.",
+      "B. Là tiêu chuẩn mở giúp instrument code một lần, hỗ trợ tự do chuyển đổi backend mà không bị vendor lock-in.",
+      "C. Là thư viện tối ưu hóa token cho các truy vấn LLM.",
+      "D. Là nền tảng để lưu trữ và truy vấn Audit Logs chuyên biệt."
+    ],
+    "correct_index": 1,
+    "explanation": "OpenTelemetry (OTel) là chuẩn công nghiệp vendor-neutral. Developer chỉ cần instrument code một lần bằng OTel SDK, và sau đó có thể export data đến bất kỳ hệ thống giám sát nào (Langfuse, Datadog...) hỗ trợ chuẩn OTLP."
+  },
+  {
+    "id": "day13-monitoring-logging-observability_q15",
+    "question": "'Alert Fatigue' (Mệt mỏi vì cảnh báo) sinh ra rủi ro tồi tệ nhất nào cho hệ thống?",
+    "options": [
+      "A. Làm tăng chi phí gửi SMS và Email cảnh báo.",
+      "B. Các kỹ sư tốn nhiều thời gian đọc alert mà không có thời gian code tính năng mới.",
+      "C. Kỹ sư bắt đầu phớt lờ cảnh báo, dẫn đến việc bỏ lỡ các sự cố (incident) nghiêm trọng thực sự.",
+      "D. Hệ thống tự động chặn các IP gửi quá nhiều alerts."
+    ],
+    "correct_index": 2,
+    "explanation": "Alert Fatigue do có quá nhiều 'noise' (cảnh báo không quan trọng) làm mất niềm tin của team vào hệ thống alert. Hậu quả tồi tệ nhất là team bắt đầu ignore mọi thứ, kể cả các sự cố thật (true positive)."
+  }
+]

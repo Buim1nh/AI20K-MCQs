@@ -1,0 +1,182 @@
+[
+  {
+    "id": "day05-lecture-slides-batch02_q1",
+    "question": "Theo tài liệu, sự khác biệt cơ bản giữa phần mềm (Software) truyền thống và AI product là gì?",
+    "options": [
+      "A. Software có thể dự đoán trước được mọi lỗi, trong khi AI product không bao giờ sai.",
+      "B. Software truyền thống sửa bug kỳ vọng biến mất, trong khi AI product quản trị phân phối lỗi có phương sai.",
+      "C. Software truyền thống dễ code hơn AI product.",
+      "D. AI product chỉ tập trung vào happy path."
+    ],
+    "correct_index": 1,
+    "explanation": "Tài liệu trang 8 nêu rõ: Phần mềm truyền thống sửa bug (lỗi đó kỳ vọng biến mất), trong khi AI product quản trị phân phối lỗi (input, output và process đều có phương sai)."
+  },
+  {
+    "id": "day05-lecture-slides-batch02_q2",
+    "question": "Tính bất định (uncertainty) của AI product nằm ở ba lớp nào?",
+    "options": [
+      "A. Frontend, Backend, Database",
+      "B. Data, Model, UI",
+      "C. Input, Output, Process",
+      "D. User, Server, Network"
+    ],
+    "correct_index": 2,
+    "explanation": "Trang 9 chỉ ra ba lớp bất định của AI: Input (User hỏi rất bẩn), Output (Câu trả lời không cố định), và Process (Khó thấy vì sao)."
+  },
+  {
+    "id": "day05-lecture-slides-batch02_q3",
+    "question": "Hiện tượng 'Ngay cả khi không đổi code, product vẫn có thể đổi hành vi' trong AI product có thể do nguyên nhân nào?",
+    "options": [
+      "A. Prompt drift (chắp vá thêm rule làm behavior khó đoán).",
+      "B. User cố tình tấn công bằng mã độc.",
+      "C. Sever bị sập do quá tải.",
+      "D. Chức năng tự động tối ưu của hệ điều hành."
+    ],
+    "correct_index": 0,
+    "explanation": "Trang 10 liệt kê các nguyên nhân làm đổi hành vi product: Model update, Context drift, User drift, và Prompt drift."
+  },
+  {
+    "id": "day05-lecture-slides-batch02_q4",
+    "question": "Trong AI, khi hệ thống quyết định 'có' nhưng thật ra là 'không' (ví dụ: cảnh báo một giao dịch bình thường là gian lận), lỗi này gọi là gì?",
+    "options": [
+      "A. Bỏ sót (False Negative)",
+      "B. Báo nhầm (False Positive)",
+      "C. True Positive",
+      "D. True Negative"
+    ],
+    "correct_index": 1,
+    "explanation": "Trang 24 định nghĩa 'Báo nhầm' (False Positive) là khi AI nói 'có' nhưng thật ra 'không'."
+  },
+  {
+    "id": "day05-lecture-slides-batch02_q5",
+    "question": "Thước đo 'Recall' (Độ bao phủ) tập trung vào việc đánh giá loại sai lầm nào?",
+    "options": [
+      "A. Báo nhầm (False Positive)",
+      "B. Bỏ sót (False Negative)",
+      "C. Tốc độ phản hồi của AI",
+      "D. Số lượng user sử dụng tính năng"
+    ],
+    "correct_index": 1,
+    "explanation": "Trang 25 giải thích 'Recall soi bỏ sót', tức là trong các ca thật sự 'có', bắt được bao nhiêu (đo lường False Negative)."
+  },
+  {
+    "id": "day05-lecture-slides-batch02_q6",
+    "question": "Theo tài liệu, sự khác biệt giữa 'Augmentation' và 'Automation' là gì?",
+    "options": [
+      "A. Augmentation là bản kém hơn của automation.",
+      "B. Augmentation để AI tự hành động bước cuối, còn Automation cần người duyệt.",
+      "C. Augmentation có người quyết định cuối cùng giúp rủi ro thấp hơn.",
+      "D. Cả hai đều yêu cầu AI đạt độ chính xác 100%."
+    ],
+    "correct_index": 2,
+    "explanation": "Trang 14 phân biệt Augmentation (người quyết định cuối, rủi ro thấp) và Automation (AI tự quyết định bước cuối). Insight ghi rõ: augmentation không phải bản kém của automation."
+  },
+  {
+    "id": "day05-lecture-slides-batch02_q7",
+    "question": "Bốn thành phần giao diện mới cho AI (AI UI Patterns) bao gồm: Prompt, Editable Plan, Showing Work, và thành phần nào nữa?",
+    "options": [
+      "A. Auto-correct (Tự động sửa)",
+      "B. Follow-up (Gợi ý bước tiếp chủ động)",
+      "C. Hide Error (Giấu lỗi)",
+      "D. Force Restart (Khởi động lại hệ thống)"
+    ],
+    "correct_index": 1,
+    "explanation": "Trang 31 liệt kê 4 thành phần UI cho AI: Prompt, Editable Plan, Showing Work, và Follow-up."
+  },
+  {
+    "id": "day05-lecture-slides-batch02_q8",
+    "question": "Trong quy trình Error Routing, 4 bước xử lý lỗi của AI product là gì?",
+    "options": [
+      "A. Detect, Route, Recover, Learn",
+      "B. Input, Process, Output, Feedback",
+      "C. Detect, Delete, Report, Restart",
+      "D. Plan, Do, Check, Act"
+    ],
+    "correct_index": 0,
+    "explanation": "Trang 12 chỉ ra quy trình Error Routing: Detect (Biết lúc không chắc), Route (Chọn đường an toàn), Recover (Cho user sửa), và Learn (Lưu signal)."
+  },
+  {
+    "id": "day05-lecture-slides-batch02_q9",
+    "question": "Tại sao tính năng Copilot dù không đạt độ chính xác (accuracy) hoàn hảo nhưng vẫn được sử dụng rộng rãi?",
+    "options": [
+      "A. Vì AI của Copilot không bao giờ sai.",
+      "B. Vì Copilot miễn phí cho mọi người dùng.",
+      "C. Vì sai thì ít thiệt hại, người dùng sửa nhanh và giữ quyền quyết định.",
+      "D. Vì người dùng không quan tâm đến kết quả cuối cùng."
+    ],
+    "correct_index": 2,
+    "explanation": "Trang 29 giải thích Copilot dùng được dù không hoàn hảo vì 'sai thì ít thiệt hại, sửa nhanh, và user giữ quyền quyết định' (cost gần 0)."
+  },
+  {
+    "id": "day05-lecture-slides-batch02_q10",
+    "question": "Trong AI Product Canvas, thành phần 'Trust' dùng để trả lời cho câu hỏi nào?",
+    "options": [
+      "A. Cho ai, đau ở đâu?",
+      "B. Có đáng build không?",
+      "C. Khi AI sai thì sao?",
+      "D. Thu thập dữ liệu từ đâu?"
+    ],
+    "correct_index": 2,
+    "explanation": "Trang 41 của AI Product Canvas quy định cột Trust trả lời câu hỏi: 'Khi AI sai thì sao?' (cách user biết, sửa, undo, handoff)."
+  },
+  {
+    "id": "day05-lecture-slides-batch02_q11",
+    "question": "Một User Story hoàn chỉnh cho AI product trong Day 05 cần bao gồm 4 paths nào?",
+    "options": [
+      "A. Happy, Neutral, Sad, Angry",
+      "B. Happy, Low-confidence, Failure, Correction",
+      "C. Input, Processing, Output, Storage",
+      "D. Requirement, Design, Build, Test"
+    ],
+    "correct_index": 1,
+    "explanation": "Trang 42 chỉ rõ 4 paths của User Stories: Happy, Low-confidence, Failure, và Correction."
+  },
+  {
+    "id": "day05-lecture-slides-batch02_q12",
+    "question": "Câu chốt định hướng phát triển AI product là gì?",
+    "options": [
+      "A. AI product phải cố hứa 'không bao giờ sai'.",
+      "B. AI product hứa 'khi không chắc hoặc sai, hệ thống vẫn dẫn user đi đúng hướng'.",
+      "C. AI product chỉ tập trung vào happy path để tăng trải nghiệm.",
+      "D. AI product cần loại bỏ hoàn toàn human-in-the-loop."
+    ],
+    "correct_index": 1,
+    "explanation": "Trang 8 nhấn mạnh câu chốt: AI product không cố hứa 'không bao giờ sai'; nó hứa 'khi không chắc hoặc sai, hệ thống vẫn dẫn user đi đúng hướng'."
+  },
+  {
+    "id": "day05-lecture-slides-batch02_q13",
+    "question": "Việc lấy 30-50 nhận xét từ App Store/Play và dùng AI gom nhóm than phiền thuộc phương pháp research nào?",
+    "options": [
+      "A. Self-use",
+      "B. Social / Phỏng vấn",
+      "C. Review mining",
+      "D. A/B Testing"
+    ],
+    "correct_index": 2,
+    "explanation": "Trang 37 giới thiệu phương pháp 'Review mining' (Cào review) bằng cách lấy 30-50 review App Store/Play để gom nhóm than phiền."
+  },
+  {
+    "id": "day05-lecture-slides-batch02_q14",
+    "question": "Trong thiết kế UX cho tính bất định, 'Graceful failure' có nghĩa là gì?",
+    "options": [
+      "A. Chỉ hiển thị dòng chữ 'AI có thể sai' để miễn trừ trách nhiệm.",
+      "B. Che giấu lỗi để người dùng không biết là AI đã sai.",
+      "C. Cung cấp cơ chế cụ thể để user thấy sai, sửa được và quay lại tin sản phẩm.",
+      "D. Tự động chuyển hướng user sang ứng dụng khác khi gặp lỗi."
+    ],
+    "correct_index": 2,
+    "explanation": "Trang 30 khẳng định: graceful failure không phải câu 'AI có thể sai'. Nó là cơ chế cụ thể để user thấy sai, sửa được, và quay lại tin sản phẩm."
+  },
+  {
+    "id": "day05-lecture-slides-batch02_q15",
+    "question": "Công thức debrief một bug của AI product là gì?",
+    "options": [
+      "A. Chỉ ghi 'bot lỗi' vào log.",
+      "B. Bug -> Task -> Code -> Deploy.",
+      "C. Finding -> layer -> product decision -> SPEC field -> test/failure path.",
+      "D. User -> Problem -> Solution -> Demo."
+    ],
+    "correct_index": 2,
+    "explanation": "Trang 35 đưa ra công thức debrief: finding -> layer -> product decision -> SPEC field -> test/failure path."
+  }
+]

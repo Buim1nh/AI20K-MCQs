@@ -1,0 +1,242 @@
+[
+  {
+    "id": "day26_q1",
+    "question": "MCP là viết tắt của thuật ngữ nào trong AI và phát triển phần mềm?",
+    "options": [
+      "A. Model Context Protocol",
+      "B. Model Communication Protocol",
+      "C. Machine Context Protocol",
+      "D. Multi-Client Protocol"
+    ],
+    "correct_index": 0,
+    "explanation": "MCP là viết tắt của Model Context Protocol, được thiết kế để chuẩn hóa việc tích hợp công cụ (Tool Integration)."
+  },
+  {
+    "id": "day26_q2",
+    "question": "MCP giúp giải quyết vấn đề N x M (Integration nightmare) như thế nào?",
+    "options": [
+      "A. Giới hạn số lượng server mà một client có thể kết nối",
+      "B. Tạo ra N x M adapters cho mỗi provider",
+      "C. Chuẩn hóa kết nối giúp giảm từ N x M connections xuống còn N + M connections",
+      "D. Chuyển đổi toàn bộ kết nối sang giao thức ngoại tuyến (offline)"
+    ],
+    "correct_index": 2,
+    "explanation": "Trước MCP, cần N x M adapters vì mỗi provider có định dạng riêng. MCP đóng vai trò chuẩn hóa, giảm số lượng kết nối xuống còn N + M (giống chuẩn USB-C)."
+  },
+  {
+    "id": "day26_q3",
+    "question": "Trong kiến trúc MCP, thứ tự các thành phần kết nối từ người dùng đến công cụ được sắp xếp như thế nào?",
+    "options": [
+      "A. Server -> Client -> Host -> Tools",
+      "B. Host -> Client -> Server -> Tools",
+      "C. Client -> Host -> Tools -> Server",
+      "D. Tools -> Server -> Client -> Host"
+    ],
+    "correct_index": 1,
+    "explanation": "Kiến trúc MCP theo thứ tự là: Host (Claude Desktop/Cursor) -> Client -> Server -> Tools."
+  },
+  {
+    "id": "day26_q4",
+    "question": "Trong kiến trúc bảo mật và xác thực của MCP, điều nào sau đây là ĐÚNG?",
+    "options": [
+      "A. Host validates all inputs, Client trusts Server, Server verifies Client",
+      "B. Host verifies Server, Client validates all inputs, Server trusts Host",
+      "C. Host verifies Client, Client trusts Server, Server validates all inputs",
+      "D. Host trusts Client (cùng process), Client verifies Server (auth), Server validates all inputs"
+    ],
+    "correct_index": 3,
+    "explanation": "Host trusts Client (vì chạy cùng process), Client verifies Server (qua authentication), và Server validates tất cả inputs."
+  },
+  {
+    "id": "day26_q5",
+    "question": "Phương thức Transport 'stdio' trong MCP có đặc điểm gì?",
+    "options": [
+      "A. Dùng cho kết nối từ xa trên môi trường production",
+      "B. Hoạt động trên cùng một máy (local-first), độ trễ thấp",
+      "C. Hỗ trợ hàng triệu người dùng kết nối cùng lúc",
+      "D. Yêu cầu bắt buộc phải có OAuth 2.0"
+    ],
+    "correct_index": 1,
+    "explanation": "Transport 'stdio' chạy process local trên cùng một máy, có độ trễ thấp và không cần OAuth. SSE/HTTP mới dùng cho remote/production."
+  },
+  {
+    "id": "day26_q6",
+    "question": "Trong các MCP Primitives, primitive nào dùng để cung cấp dữ liệu chỉ đọc (Read-only data) để đưa context động vào ứng dụng?",
+    "options": [
+      "A. Tools",
+      "B. Prompts",
+      "C. Sampling",
+      "D. Resources"
+    ],
+    "correct_index": 3,
+    "explanation": "Resources cung cấp Read-only data (dựa trên URI) để ứng dụng có thể cung cấp context động thay vì hardcode vào system prompt."
+  },
+  {
+    "id": "day26_q7",
+    "question": "Yếu tố nào QUAN TRỌNG NHẤT quyết định việc LLM có gọi đúng tool trong quá trình 'Tool Discovery' hay không?",
+    "options": [
+      "A. Tốc độ kết nối mạng",
+      "B. Ngôn ngữ lập trình của MCP Server",
+      "C. Tên (Name) và Mô tả (Description) của tool rõ ràng, cụ thể",
+      "D. Việc sử dụng Remote HTTP thay vì stdio"
+    ],
+    "correct_index": 2,
+    "explanation": "LLM chọn tool 100% dựa trên name + description. Mô tả rõ ràng, cụ thể giúp LLM chọn đúng; mô tả mơ hồ sẽ khiến agent gọi sai tool."
+  },
+  {
+    "id": "day26_q8",
+    "question": "Khi sử dụng FastMCP (Python SDK) để build server, decorator nào được dùng để định nghĩa một callable function?",
+    "options": [
+      "A. @mcp.function()",
+      "B. @mcp.resource()",
+      "C. @mcp.tool()",
+      "D. @mcp.prompt()"
+    ],
+    "correct_index": 2,
+    "explanation": "Decorator @mcp.tool() được dùng để khai báo các callable functions. @mcp.resource() dùng cho read-only data, và @mcp.prompt() dùng cho reusable template."
+  },
+  {
+    "id": "day26_q9",
+    "question": "Tại sao MCP khuyến nghị trả về 'structured errors' thay vì sử dụng 'raise exceptions' trong quá trình xử lý lỗi?",
+    "options": [
+      "A. Vì Python không cho phép dùng exception trong lập trình bất đồng bộ (async)",
+      "B. Vì Client cần error message rõ ràng, có cấu trúc để thực hiện retry hoặc fallback",
+      "C. Vì 'raise exceptions' sẽ làm sập toàn bộ hệ thống mạng của người dùng",
+      "D. Vì chuẩn JSON-RPC 2.0 hoàn toàn không hỗ trợ ghi nhận lỗi"
+    ],
+    "correct_index": 1,
+    "explanation": "Client cần nhận các error messages rõ ràng qua dạng cấu trúc dữ liệu để có thể tự động retry hoặc sử dụng phương án dự phòng (fallback)."
+  },
+  {
+    "id": "day26_q10",
+    "question": "Công cụ nào được khuyến nghị sử dụng để test schemas, output format và error handling của MCP Server TRƯỚC KHI tích hợp với LLM?",
+    "options": [
+      "A. Postman",
+      "B. Claude Desktop",
+      "C. MCP Inspector",
+      "D. GitHub Actions"
+    ],
+    "correct_index": 2,
+    "explanation": "MCP Inspector là công cụ kiểm thử Web UI cho phép developer dev/test MCP server locally trước khi tích hợp vào LLM (như Claude Desktop)."
+  },
+  {
+    "id": "day26_q11",
+    "question": "Một trong 4 tầng bảo mật (Defense in Depth) của MCP là 'Validation'. Tầng này hoạt động như thế nào?",
+    "options": [
+      "A. Mã hóa dữ liệu bằng TLS",
+      "B. Validate tất cả inputs ở phía server-side",
+      "C. Sử dụng OAuth 2.0 cho HTTP",
+      "D. Giới hạn quyền theo nguyên tắc least privilege"
+    ],
+    "correct_index": 1,
+    "explanation": "4 tầng bảo mật của MCP gồm: Transport (OAuth, TLS), Validation (validate tất cả inputs phía server-side), Permissions (least privilege), và Audit (log mọi tool call)."
+  },
+  {
+    "id": "day26_q12",
+    "question": "Phiên bản (Versioning) trong Tool Registry của MCP được khuyến nghị tuân theo quy tắc nào?",
+    "options": [
+      "A. Semver (major.minor.patch) trong đó breaking changes tương ứng với việc tăng major bump",
+      "B. Phiên bản dựa trên ngày tháng phát hành (YYYY.MM.DD)",
+      "C. Không sử dụng versioning để đảm bảo tính liên tục",
+      "D. Luôn yêu cầu cập nhật phía client mà không cần thời gian migration"
+    ],
+    "correct_index": 0,
+    "explanation": "Versioning rules cho MCP áp dụng Semver (major.minor.patch), trong đó những thay đổi làm phá vỡ (breaking changes) sẽ tương ứng với major bump."
+  },
+  {
+    "id": "day26_q13",
+    "question": "Để giải quyết pattern 'Prod error -> root cause', tổ hợp MCP Servers nào sau đây là phù hợp nhất?",
+    "options": [
+      "A. Slack MCP + Playwright MCP",
+      "B. Context7 MCP + OpenAI Docs MCP",
+      "C. Sentry MCP + GitHub MCP",
+      "D. GitHub MCP + Notion MCP"
+    ],
+    "correct_index": 2,
+    "explanation": "Pattern 'Prod error -> root cause' thường kết hợp Sentry MCP (lấy stack trace) + GitHub MCP (map sang commit/release, draft fix/issue)."
+  },
+  {
+    "id": "day26_q14",
+    "question": "Một Anti-pattern phổ biến về Security & Governance khi dùng MCP là gì?",
+    "options": [
+      "A. Tách biệt rõ ràng giữa sandbox và production credentials",
+      "B. Trả về summary và ID/URI thay vì dump JSON quá lớn",
+      "C. Expose remote MCP ra internet mà KHÔNG có authentication (auth)",
+      "D. Sử dụng 'stdio' cho các thử nghiệm cục bộ (local)"
+    ],
+    "correct_index": 2,
+    "explanation": "Expose remote MCP không auth là một Anti-pattern nghiêm trọng, chấp nhận cho internet gọi tool nội bộ mà không có kiểm soát."
+  },
+  {
+    "id": "day26_q15",
+    "question": "Khi thiết kế MCP, chiến lược 'Thiết kế read path trước write path' mang lại lợi ích gì?",
+    "options": [
+      "A. Bắt buộc để được đưa vào Agentic AI Foundation",
+      "B. Giúp Agent có thể fetch/đọc sâu đúng context trước khi thực hiện mutation (thay đổi trạng thái)",
+      "C. Làm cho quá trình mã hóa dữ liệu diễn ra nhanh hơn gấp đôi",
+      "D. Giảm dung lượng JSON trả về xuống mức 0"
+    ],
+    "correct_index": 1,
+    "explanation": "Đọc (read) trước giúp LLM/Agent tìm và đọc sâu đúng chỗ (context) để đưa ra quyết định chính xác trước khi thực thi các hành động ghi/thay đổi dữ liệu (write/mutation)."
+  },
+  {
+    "id": "day26_q16",
+    "question": "Khi một Host có chứa hàng trăm tools, vấn đề nào dễ xuất hiện và trở thành 'bottleneck' (nút thắt cổ chai)?",
+    "options": [
+      "A. Context window và latency",
+      "B. Giao diện người dùng bị treo",
+      "C. Lỗi không tương thích với ngôn ngữ lập trình của server",
+      "D. Tiêu thụ điện năng của server quá lớn"
+    ],
+    "correct_index": 0,
+    "explanation": "Scale problem xuất hiện khi host có hàng trăm tools, dẫn đến context window bị đầy và latency tăng cao trở thành bottleneck."
+  },
+  {
+    "id": "day26_q17",
+    "question": "Theo tài liệu, phương thức Transport nào đang dần trở thành 'legacy/deprecated path' ở nhiều client trong môi trường remote production năm 2026?",
+    "options": [
+      "A. Streamable-http",
+      "B. SSE (Server-Sent Events)",
+      "C. stdio",
+      "D. WebSockets"
+    ],
+    "correct_index": 1,
+    "explanation": "SSE dần trở thành legacy/deprecated path ở nhiều client, trong khi remote production đang nghiêng về streamable-http."
+  },
+  {
+    "id": "day26_q18",
+    "question": "Thực hành 'Tool zoo' (cài đặt rất nhiều công cụ không gắn với task cụ thể) gây ra hậu quả gì?",
+    "options": [
+      "A. Làm tăng tốc độ xử lý của Agent do có sẵn mọi công cụ",
+      "B. Giúp Agent linh hoạt trong mọi tình huống",
+      "C. Model tốn token để đọc catalog các công cụ thay vì tập trung giải quyết task",
+      "D. Tăng cường mức độ bảo mật của hệ thống do Agent phải kiểm tra nhiều lớp"
+    ],
+    "correct_index": 2,
+    "explanation": "Việc nhồi quá nhiều tools vào context ('tool zoo') khiến model tốn token chỉ để đọc danh sách (catalog) thay vì giải quyết task, làm giảm hiệu suất."
+  },
+  {
+    "id": "day26_q19",
+    "question": "Để khóa phạm vi (scope) và bảo vệ các 'write actions' nhạy cảm trong MCP, thực hành tốt nhất là gì?",
+    "options": [
+      "A. Cho phép Agent toàn quyền tự quyết (auto-run)",
+      "B. Chỉ sử dụng giao thức ngoại tuyến",
+      "C. Sử dụng approval/allowlist và giữ human confirmation (xác nhận của con người) khi cần",
+      "D. Mã hóa tên công cụ bằng thuật toán băm (hash)"
+    ],
+    "correct_index": 2,
+    "explanation": "Với các action nhạy cảm, cần khóa phạm vi bằng allowlist và giữ human confirmation (sự chấp thuận của người dùng) để đảm bảo an toàn."
+  },
+  {
+    "id": "day26_q20",
+    "question": "Theo báo cáo thực tế (Snapshot 2025-2026), giao thức bổ sung nào hỗ trợ giao tiếp giữa các agent với nhau (agent-to-agent communication)?",
+    "options": [
+      "A. A2A protocol",
+      "B. B2B protocol",
+      "C. M2M protocol",
+      "D. RPC-over-HTTP"
+    ],
+    "correct_index": 0,
+    "explanation": "A2A protocol (Agent-to-Agent protocol) complement (bổ sung) cho MCP để hỗ trợ giao tiếp agent-to-agent."
+  }
+]

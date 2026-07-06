@@ -1,0 +1,218 @@
+[
+  {
+    "id": "day24_q1",
+    "question": "Theo khảo sát Anyscale 2024, tỷ lệ phân bổ thời gian lý tưởng của các team AI tốt nhất dành cho khâu đánh giá (eval) là bao nhiêu?",
+    "options": [
+      "A. 15%",
+      "B. 30%",
+      "C. 50%",
+      "D. 80%"
+    ],
+    "correct_index": 1,
+    "explanation": "Theo slide về nguyên tắc 80/5, tỷ lệ chuẩn của các team AI tốt nhất (Standard 2026) là 50% thời gian cho build, 30% cho eval, và 20% cho guardrail."
+  },
+  {
+    "id": "day24_q2",
+    "question": "Ưu điểm nổi bật nhất của phương pháp Reference-free evaluation so với Reference-based evaluation là gì?",
+    "options": [
+      "A. Cho kết quả luôn chính xác tuyệt đối như con người.",
+      "B. Đòi hỏi phải xây dựng tập ground truth tỉ mỉ.",
+      "C. Có khả năng mở rộng (scale) vô hạn và ứng dụng trực tiếp trên môi trường production.",
+      "D. Không bị lỗi đánh giá sai ngữ cảnh."
+    ],
+    "correct_index": 2,
+    "explanation": "Reference-free evaluation không cần ground truth (đáp án chuẩn), có ưu điểm là scale vô hạn và dùng được ngay trong môi trường production để lấy mẫu đánh giá (sampling)."
+  },
+  {
+    "id": "day24_q3",
+    "question": "Trong tháp các cấp độ đánh giá (Eval Levels L1 đến L4), cấp độ nào bao phủ 100% dữ liệu với chi phí rẻ nhất ($0/query)?",
+    "options": [
+      "A. L1: Heuristic (regex, schema)",
+      "B. L2: Component (RAGAS)",
+      "C. L3: LLM-as-Judge",
+      "D. L4: Human Eval"
+    ],
+    "correct_index": 0,
+    "explanation": "L1 Heuristic sử dụng các kiểm tra về cấu trúc như regex, schema với chi phí bằng 0, cho phép bao phủ 100% lưu lượng một cách nhanh chóng."
+  },
+  {
+    "id": "day24_q4",
+    "question": "Trong RAGAS framework, chỉ số (metric) nào đo lường mức độ câu trả lời (Answer) bám sát ngữ cảnh (Context) được truy xuất để phát hiện lỗi hallucination?",
+    "options": [
+      "A. Answer Relevancy",
+      "B. Faithfulness",
+      "C. Context Precision",
+      "D. Context Recall"
+    ],
+    "correct_index": 1,
+    "explanation": "Faithfulness (Tính trung thực) đo lường xem các khẳng định trong Answer có được suy ra hoàn toàn từ Context hay không, giúp phát hiện trực tiếp lỗi hallucination."
+  },
+  {
+    "id": "day24_q5",
+    "question": "Thuật toán đo lường \"Answer Relevancy\" trong RAGAS hoạt động như thế nào?",
+    "options": [
+      "A. Đo trực tiếp cosine similarity giữa câu hỏi gốc và câu trả lời.",
+      "B. Sinh ra các câu hỏi đảo ngược (reverse questions) từ câu trả lời và đo cosine similarity với câu hỏi gốc.",
+      "C. Đếm số lượng từ khóa trùng khớp giữa câu hỏi và câu trả lời.",
+      "D. Dùng NLI để suy diễn logic giữa câu hỏi và câu trả lời."
+    ],
+    "correct_index": 1,
+    "explanation": "Việc đo trực tiếp cosine similarity thường dẫn đến sai sót. Thay vào đó, RAGAS sử dụng thuật toán sinh ra các reverse questions từ câu trả lời và đo độ tương đồng với câu hỏi gốc để xác định độ bám sát chủ đề."
+  },
+  {
+    "id": "day24_q6",
+    "question": "Chỉ số \"Context Recall\" trong RAGAS khác biệt với 3 chỉ số còn lại (Faithfulness, Answer Relevancy, Context Precision) ở điểm nào?",
+    "options": [
+      "A. Context Recall không cần dữ liệu ngữ cảnh (Context).",
+      "B. Context Recall tính toán dựa trên độ dài của câu trả lời.",
+      "C. Context Recall bắt buộc phải có câu trả lời chuẩn (Ground Truth).",
+      "D. Context Recall chỉ đánh giá thành phần Generation của RAG."
+    ],
+    "correct_index": 2,
+    "explanation": "Khác với 3 chỉ số reference-free còn lại, Context Recall là một reference-based metric yêu cầu phải có ground truth answer để xem retrieved context có bao phủ đủ thông tin cần thiết hay không."
+  },
+  {
+    "id": "day24_q7",
+    "question": "Hiện tượng \"Position Bias\" khi sử dụng LLM-as-Judge được hiểu là gì?",
+    "options": [
+      "A. LLM thường thiên vị các câu trả lời nằm ở vị trí đầu hoặc cuối khi so sánh hai câu trả lời, dù chất lượng như nhau.",
+      "B. LLM luôn chấm điểm cao hơn cho các câu trả lời có định dạng trình bày đẹp.",
+      "C. LLM ưu tiên các câu trả lời do chính dòng mô hình của nó sinh ra.",
+      "D. LLM thiên vị các câu trả lời dài dòng hơn."
+    ],
+    "correct_index": 0,
+    "explanation": "Position bias là việc LLM thường ưu tiên chọn lựa chọn đầu (A) hoặc lựa chọn cuối (B) khi làm bài toán trắc nghiệm so sánh. Phương pháp khắc phục bao gồm swap-and-average hoặc random ordering."
+  },
+  {
+    "id": "day24_q8",
+    "question": "Để khắc phục tình trạng \"Self-Enhancement Bias\" (Thiên kiến tự đề cao) của LLM-as-Judge, giải pháp nào được khuyến nghị áp dụng?",
+    "options": [
+      "A. Dùng rubric có phạt điểm nếu câu trả lời quá dài.",
+      "B. Sử dụng thuật toán hoán đổi vị trí (Swap-and-average).",
+      "C. Triển khai Cross-judge protocol, tức là dùng các LLM thuộc họ khác nhau để chấm chéo.",
+      "D. Chuyển từ Pairwise comparison sang Absolute scoring."
+    ],
+    "correct_index": 2,
+    "explanation": "Self-enhancement bias xảy ra khi một LLM ưu tiên output của chính nó (vd: GPT-4 ưu ái văn phong của GPT-4). Biện pháp Mitigation tiêu chuẩn là dùng Cross-judge protocol (chấm chéo giữa các dòng mô hình như Claude, Llama, OpenAI)."
+  },
+  {
+    "id": "day24_q9",
+    "question": "Chỉ số Cohen's Kappa được sử dụng trong đánh giá LLM-as-Judge nhằm mục đích gì?",
+    "options": [
+      "A. Đo lường tốc độ phản hồi (latency) của mô hình giám khảo.",
+      "B. Đo lường mức độ đồng thuận thực sự giữa LLM và con người bằng cách loại bỏ các trường hợp đồng thuận ngẫu nhiên.",
+      "C. Tính toán tổng chi phí (cost) cho quá trình đánh giá.",
+      "D. Phát hiện các câu trả lời chứa thông tin bịa đặt (hallucination)."
+    ],
+    "correct_index": 1,
+    "explanation": "Cohen's kappa đo agreement giữa judge và human, loại trừ đi yếu tố đồng thuận do ngẫu nhiên (\"chance agreement\"). Chỉ số này dùng để kiểm tra xem LLM-judge có đủ độ tin cậy để tự động hóa hay không."
+  },
+  {
+    "id": "day24_q10",
+    "question": "\"Extrinsic hallucination\" khác với \"Intrinsic hallucination\" như thế nào?",
+    "options": [
+      "A. Bị gây ra bởi các lỗ hổng bảo mật như Prompt Injection.",
+      "B. Là các thông tin mâu thuẫn trực tiếp với thông tin có sẵn trong context.",
+      "C. Là việc mô hình thêm thắt các thông tin hoàn toàn không có trong context.",
+      "D. Chỉ xảy ra đối với các LLM chưa được tinh chỉnh (fine-tune)."
+    ],
+    "correct_index": 2,
+    "explanation": "Intrinsic hallucination là sự mâu thuẫn trực tiếp với context, trong khi Extrinsic hallucination là việc sinh thêm thông tin không tồn tại trong context (việc này đòi hỏi external knowledge base để kiểm chứng)."
+  },
+  {
+    "id": "day24_q11",
+    "question": "Phương pháp SelfCheckGPT phát hiện hallucination dựa trên nguyên lý cơ bản nào?",
+    "options": [
+      "A. LLM thường sinh ra các thông tin bịa đặt một cách thiếu nhất quán khi được lấy mẫu (sample) nhiều lần.",
+      "B. LLM luôn lặp lại cùng một câu trả lời sai nếu không có ground truth.",
+      "C. LLM cần sử dụng một bộ phân loại NLI (Natural Language Inference) chuyên dụng từ bên ngoài.",
+      "D. LLM sử dụng Entropy ngữ nghĩa (Semantic Entropy) để phân cụm câu trả lời."
+    ],
+    "correct_index": 0,
+    "explanation": "SelfCheckGPT hoạt động dựa trên trực giác rằng \"LLM hallucinate inconsistently\". Bằng cách sinh câu trả lời nhiều lần với temp > 0, các đoạn thông tin đúng sẽ đồng thuận cao, còn phần bịa đặt (hallucinated) sẽ mâu thuẫn nhau."
+  },
+  {
+    "id": "day24_q12",
+    "question": "Theo bài giảng, trục Guardrail \"Topical\" (Giới hạn chủ đề) có nhiệm vụ gì?",
+    "options": [
+      "A. Ngăn chặn mô hình sinh ra ngôn từ kích động thù địch hoặc độc hại.",
+      "B. Chống lại các kỹ thuật tấn công prompt injection hay jailbreak.",
+      "C. Đảm bảo mô hình không vi phạm các luật về bảo vệ dữ liệu (GDPR).",
+      "D. Giữ cho chatbot chỉ tư vấn trong phạm vi nghiệp vụ cho phép và không trả lời các chủ đề ngoài lề."
+    ],
+    "correct_index": 3,
+    "explanation": "Topical guardrail có tác dụng giới hạn luồng hội thoại theo chủ đề quy định (ví dụ: bot dịch vụ khách hàng không được phép tư vấn pháp lý, y tế hoặc thảo luận về đối thủ cạnh tranh)."
+  },
+  {
+    "id": "day24_q13",
+    "question": "Trong kiến trúc Defense-in-Depth 4 Layer cho Guardrails, Input Layer (L1) thường đảm nhận các tác vụ nào?",
+    "options": [
+      "A. Lọc PII, phát hiện Prompt Injection và xác thực chủ đề (Topic scope) với ngân sách thời gian siêu thấp (<30ms).",
+      "B. Sử dụng Llama Guard để phân loại độ an toàn của câu trả lời đầu ra.",
+      "C. Quản lý việc ghi log (audit) bất đồng bộ cho mục đích compliance.",
+      "D. Áp dụng các quy tắc an toàn trực tiếp bằng system prompt."
+    ],
+    "correct_index": 0,
+    "explanation": "Layer 1 (Input Layer) xử lý trước khi query đến LLM, bao gồm các thành phần như PII redaction, Injection check, và Topic scope validator với latency budget cực ngắn để không ảnh hưởng UX."
+  },
+  {
+    "id": "day24_q14",
+    "question": "Kỹ thuật tấn công \"Session Poisoning\" có đặc điểm nào khiến các hệ thống phòng thủ ngây thơ (chỉ chặn output) dễ dàng thất bại?",
+    "options": [
+      "A. Nó sử dụng mã hóa Base64 để vượt qua bộ lọc từ khóa.",
+      "B. Nó tiêm mã độc vào tài liệu trước khi được đưa vào vector database.",
+      "C. Nó gửi prompt độc hại bị chặn ở output nhưng vẫn được đưa vào lịch sử hội thoại, khiến agent coi đó là ngữ cảnh đáng tin cậy ở lượt chat tiếp theo.",
+      "D. Nó ép người dùng nhập trực tiếp câu lệnh DAN (Do Anything Now)."
+    ],
+    "correct_index": 2,
+    "explanation": "Session Poisoning tinh vi ở chỗ nếu hệ thống phòng thủ chỉ chặn (block) output ở lượt tấn công, input độc hại vẫn lọt vào history. Ở các lượt chat sau, agent đọc history chứa lệnh độc hại đó và tự động thực thi mà không bị nghi ngờ."
+  },
+  {
+    "id": "day24_q15",
+    "question": "Hậu quả của hiện tượng \"Over-filtering trap\" (Bẫy lọc quá mức) trong Guardrails là gì?",
+    "options": [
+      "A. Trải nghiệm người dùng (UX) trở nên tồi tệ do bot từ chối trả lời quá nhiều, khiến user bực bội và tìm cách lách luật.",
+      "B. Hệ thống bị quá tải do các mô hình Guardrail tiêu tốn quá nhiều compute.",
+      "C. Tăng tỷ lệ hallucination lên hơn 10%.",
+      "D. Lộ lọt thông tin cá nhân (PII) do bộ lọc không đủ khắt khe."
+    ],
+    "correct_index": 0,
+    "explanation": "Over-filtering trap xảy ra khi hệ thống có tỷ lệ từ chối (refuse rate) quá cao (như là một dạng false positive), khiến trải nghiệm người dùng tệ đi, họ sẽ chán nản hoặc cố gắng rephrase để bypass hệ thống bảo vệ."
+  },
+  {
+    "id": "day24_q16",
+    "question": "Tại sao việc đánh giá (Evaluation) bằng phương pháp thủ công (Vibe-check) được cho là \"không thể scale\"?",
+    "options": [
+      "A. Vì con người không thể đánh giá các câu hỏi dạng suy luận (reasoning).",
+      "B. Vì vibe-check tốn quá nhiều chi phí bản quyền phần mềm.",
+      "C. Vì việc thủ công đánh giá hàng ngàn hội thoại tốn quá nhiều thời gian, dẫn đến việc kiểm tra được tỷ lệ quá nhỏ (ví dụ 0.5%) dữ liệu thực tế.",
+      "D. Vì vibe-check chỉ có thể áp dụng cho các mô hình mã nguồn mở."
+    ],
+    "correct_index": 2,
+    "explanation": "Đánh giá thủ công không thể mở rộng vì mất quá nhiều thời gian. Ví dụ trong slide, kiểm tra thủ công 10,000 cuộc hội thoại tốn đến 833 giờ, khiến 99.5% dữ liệu không được kiểm tra, không thể bắt được các query lỗi một cách có hệ thống."
+  },
+  {
+    "id": "day24_q17",
+    "question": "Chiến lược \"Tier Hóa Judge\" (3-tier judge architecture) giải quyết vấn đề gì trong Evaluation?",
+    "options": [
+      "A. Tối ưu hóa chi phí đánh giá bằng cách dùng Heuristic cho 100% dữ liệu, LLM nhỏ cho 10% và LLM lớn chỉ cho 1% dữ liệu phức tạp.",
+      "B. Cải thiện tốc độ phản hồi (latency) của mô hình sinh (generation model).",
+      "C. Tự động hóa quá trình sinh tập dữ liệu thử nghiệm (synthetic test set).",
+      "D. Tăng mức độ đồng thuận (Cohen's Kappa) giữa giám khảo và con người lên tuyệt đối."
+    ],
+    "correct_index": 0,
+    "explanation": "Sử dụng LLM lớn (như GPT-4) làm giám khảo cho toàn bộ query sẽ tiêu tốn chi phí rất lớn. Kiến trúc phân tầng (Tier hóa) dùng Heuristic (chi phí 0$) trước, sau đó mới dùng LLM nhỏ, và chỉ dùng LLM lớn ở lớp cuối giúp giảm chi phí đáng kể mà vẫn giữ được chất lượng bảo vệ."
+  },
+  {
+    "id": "day24_q18",
+    "question": "Theo quy định bảo mật và pháp lý (Compliance & Legal), tác động của GDPR (Điều 22) đối với các AI Agents tự động ra quyết định là gì?",
+    "options": [
+      "A. Không được phép triển khai bất kỳ AI Agent nào tại khu vực EU.",
+      "B. Mọi quyết định tự động của LLM đều phải có khả năng bị con người ghi đè (human override) và hệ thống phải lưu trữ audit log.",
+      "C. Agent không được phép giao tiếp bằng ngôn ngữ khác ngoài tiếng Anh.",
+      "D. Dữ liệu huấn luyện LLM phải được công khai hoàn toàn."
+    ],
+    "correct_index": 1,
+    "explanation": "Điều 22 của GDPR quy định chống lại việc chỉ để hệ thống tự động ra quyết định (\"no sole automated decision\"). Do đó, thiết kế hệ thống phải bao gồm cơ chế \"human override\" và lưu lại nhật ký truy cập (audit log) đầy đủ."
+  }
+]

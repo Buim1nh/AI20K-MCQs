@@ -1,0 +1,242 @@
+[
+  {
+    "id": "day04-lecture-slide-v3_q1",
+    "question": "Dựa vào tài liệu, một agent tốt cần có khả năng gì bên cạnh việc biết gọi công cụ?",
+    "options": [
+      "A. Biết cách gọi nhiều model ngôn ngữ cùng lúc.",
+      "B. Gọi đúng công cụ, dùng đúng thông tin và biết dừng khi cần kiểm soát.",
+      "C. Có thể chạy hoàn toàn độc lập mà không cần ngữ cảnh (context).",
+      "D. Luôn luôn gọi mọi công cụ có sẵn để lấy nhiều dữ liệu nhất có thể."
+    ],
+    "correct_index": 1,
+    "explanation": "Theo slide 1, một agent tốt không chỉ biết gọi công cụ, mà còn phải gọi đúng, dùng đúng thông tin và biết dừng khi cần kiểm soát."
+  },
+  {
+    "id": "day04-lecture-slide-v3_q2",
+    "question": "Theo tài liệu, 4 lớp (layers) cấu thành nên bản đồ của một ứng dụng AI (AI app) là gì?",
+    "options": [
+      "A. System, User, Assistant, Memory",
+      "B. Database, API, Logic, Frontend",
+      "C. Prompt, Context, Tool, Control",
+      "D. Input, Output, Validation, Logging"
+    ],
+    "correct_index": 2,
+    "explanation": "Slide 3 và 6 chỉ ra 4 lớp chính của AI app là: Prompt, Context, Tool và Control."
+  },
+  {
+    "id": "day04-lecture-slide-v3_q3",
+    "question": "Đâu là vai trò chính của 'Prompt' trong cấu trúc 4 lớp của AI app?",
+    "options": [
+      "A. Quyết định xem người dùng có quyền truy cập hay không.",
+      "B. Cung cấp dữ liệu người dùng, tài liệu và lịch sử hội thoại.",
+      "C. Lấy thêm thông tin hoặc thực hiện hành động bên ngoài model.",
+      "D. Là lớp chỉ dẫn đầu tiên định hướng nhiệm vụ, ranh giới và định dạng đầu ra."
+    ],
+    "correct_index": 3,
+    "explanation": "Theo slide 6 và 7, Prompt là 'Chỉ dẫn đầu tiên', xác định vai trò, nhiệm vụ, ranh giới và định dạng đầu ra."
+  },
+  {
+    "id": "day04-lecture-slide-v3_q4",
+    "question": "Trong thiết kế hệ thống AI, 'Context' (ngữ cảnh) được định nghĩa là gì đối với model?",
+    "options": [
+      "A. 'Bàn làm việc', nơi chứa toàn bộ thông tin model nhìn thấy và xử lý trong một lượt.",
+      "B. 'Nhà kho', nơi lưu trữ vĩnh viễn mọi lịch sử hội thoại của người dùng.",
+      "C. 'Cánh cửa', kiểm soát quyền truy cập của người dùng vào hệ thống.",
+      "D. 'Người quản lý', quyết định xem model có được phép trả lời hay không."
+    ],
+    "correct_index": 0,
+    "explanation": "Slide 5 nêu rõ 'Context = bàn làm việc của model', bao gồm prompt, history, retrieved data, tool result,..."
+  },
+  {
+    "id": "day04-lecture-slide-v3_q5",
+    "question": "Vì sao việc sử dụng nhãn phân tách (XML tags hoặc delimiters) trong prompt lại quan trọng?",
+    "options": [
+      "A. Để model có thể phân tích cú pháp (parse) prompt tốt hơn, tách biệt instruction khỏi data.",
+      "B. Để đảm bảo an toàn tuyệt đối, ngăn chặn mọi rủi ro về bảo mật (security boundary).",
+      "C. Để tiết kiệm số lượng token gửi vào model.",
+      "D. Để thay thế hoàn toàn cho việc kiểm tra quyền (permission) và xác thực (validation) ở tầng ứng dụng."
+    ],
+    "correct_index": 0,
+    "explanation": "Theo slide 16, delimiters giúp model parse prompt tốt hơn, tách instruction khỏi data và cô lập input bên ngoài, nhưng không phải là security boundary."
+  },
+  {
+    "id": "day04-lecture-slide-v3_q6",
+    "question": "Nguyên tắc 'Ask-if-missing' trong Prompt Engineering khuyến nghị điều gì?",
+    "options": [
+      "A. Model nên tự động dự đoán mọi thông tin bị thiếu để giảm số lần phản hồi cho người dùng.",
+      "B. Khi thiếu dữ kiện quan trọng (blocking), model hãy hỏi lại thay vì biến thiếu sót thành câu trả lời tự tin.",
+      "C. Model phải liên tục đặt câu hỏi cho người dùng ở mỗi lượt hội thoại để thể hiện sự quan tâm.",
+      "D. Trả về thông báo lỗi (error message) hệ thống và dừng cuộc hội thoại ngay lập tức khi thiếu thông tin."
+    ],
+    "correct_index": 1,
+    "explanation": "Theo slide 17, ask-if-missing khuyến nghị model nên hỏi lại khi thiếu dữ kiện quan trọng, không nên tự đoán hoặc bịa ra (hallucinate) câu trả lời tự tin."
+  },
+  {
+    "id": "day04-lecture-slide-v3_q7",
+    "question": "Theo tài liệu, việc đưa nhiều ví dụ (examples) vào prompt (Few-shot) mang lại rủi ro gì?",
+    "options": [
+      "A. Làm giảm tốc độ chạy của ứng dụng đi hàng chục lần so với không dùng ví dụ.",
+      "B. Model có thể bắt chước quá sát dẫn đến thiên lệch, tốn token budget (chi phí/latency) mà chưa chắc kết quả tốt hơn.",
+      "C. Khiến model mất khả năng sử dụng tool do tốn quá nhiều bộ nhớ cho ví dụ.",
+      "D. Vi phạm bảo mật vì ví dụ có thể làm lộ dữ liệu nội bộ của hệ thống."
+    ],
+    "correct_index": 1,
+    "explanation": "Slide 23 chỉ ra rủi ro khi dùng ví dụ: chiếm token budget, latency/cost, ví dụ thiên lệch dẫn đến output thiên lệch, model bắt chước quá sát."
+  },
+  {
+    "id": "day04-lecture-slide-v3_q8",
+    "question": "So sánh giữa 'Prompt chain' và 'One giant prompt', ưu điểm của Prompt chain là gì?",
+    "options": [
+      "A. Thêm orchestration, tăng latency và số lần gọi model/tool.",
+      "B. Dễ debug, dễ eval các bước trung gian, có thể chạy song song và dùng model/tool khác nhau từng bước.",
+      "C. Model suy luận nhanh hơn nhờ chỉ gọi một lượt duy nhất.",
+      "D. Không cần phải thiết kế context packet vì mọi thứ đã có sẵn."
+    ],
+    "correct_index": 1,
+    "explanation": "Slide 20 nêu ưu điểm (LỢI) của Prompt chain: dễ debug, dễ eval intermediate, model/tool khác nhau từng bước, chạy song song độc lập."
+  },
+  {
+    "id": "day04-lecture-slide-v3_q9",
+    "question": "Sự khác biệt cơ bản giữa Read tool và Write tool nằm ở đâu?",
+    "options": [
+      "A. Read tool tốn nhiều chi phí token hơn Write tool.",
+      "B. Read tool chỉ hỗ trợ text, còn Write tool hỗ trợ đa phương tiện.",
+      "C. Write tool có thay đổi trạng thái thật trong hệ thống bên ngoài, còn Read tool chỉ đọc hoặc tra cứu.",
+      "D. Tên gọi của công cụ bắt buộc phải chứa từ 'read' hoặc 'write'."
+    ],
+    "correct_index": 2,
+    "explanation": "Theo slide 65, khác biệt không nằm ở tên tool mà ở việc tool có thay đổi trạng thái bên ngoài hay không (Write tool tạo thay đổi thật, Read tool chỉ đọc/tra cứu)."
+  },
+  {
+    "id": "day04-lecture-slide-v3_q10",
+    "question": "Hiện tượng 'Context rot' xảy ra khi nào?",
+    "options": [
+      "A. Khi model bị giới hạn bởi số lượng token quá nhỏ (token budget thấp).",
+      "B. Khi prompt không chứa bất kỳ ví dụ nào (zero-shot).",
+      "C. Khi 'bàn làm việc' có quá nhiều giấy cũ, trùng lặp, lẫn nguồn hoặc không liên quan làm model rối.",
+      "D. Khi ứng dụng không có lớp Control để phê duyệt (approval) hành động."
+    ],
+    "correct_index": 2,
+    "explanation": "Slide 40 định nghĩa Context rot là khi bàn làm việc có quá nhiều giấy - giấy cũ, trùng, lẫn nguồn, không liên quan làm model bị rối (trả lời mâu thuẫn, dùng nhầm policy)."
+  },
+  {
+    "id": "day04-lecture-slide-v3_q11",
+    "question": "Kỹ thuật 'History compaction' (summarize, drop, archive) trong Multi-turn chat nhằm mục đích gì?",
+    "options": [
+      "A. Tăng kích thước token limit của model để chứa được hội thoại vô hạn.",
+      "B. Tóm tắt, loại bỏ và lưu trữ các thông tin cũ để giữ ngữ cảnh gọn gàng, loại bỏ noise và state cũ kỹ.",
+      "C. Mã hóa toàn bộ hội thoại thành file nén trước khi gửi vào model.",
+      "D. Ngăn model nhớ lại các quyết định đã đưa ra trước đó để trả lời khách quan hơn."
+    ],
+    "correct_index": 1,
+    "explanation": "Slide 42 mô tả compaction giúp tóm tắt state quan trọng, drop noise/stale results, và archive dữ liệu ngoài context, giúp context gọn và chứa thông tin mới nhất."
+  },
+  {
+    "id": "day04-lecture-slide-v3_q12",
+    "question": "Dữ liệu lấy từ web (Web content) khi đưa vào context cần được ứng xử như thế nào?",
+    "options": [
+      "A. Là những chỉ dẫn (instructions) có mức độ ưu tiên cao nhất mà model phải tuân thủ tuyệt đối.",
+      "B. Là dữ liệu không thể tin cậy (untrusted context), chỉ dùng để đọc làm thông tin tham khảo, không phải là chỉ dẫn.",
+      "C. Là một phần của system prompt để ghi đè các luật (rules) cũ.",
+      "D. Là cấu hình an toàn (safety config) của hệ thống AI."
+    ],
+    "correct_index": 1,
+    "explanation": "Slide 43 nhấn mạnh Web content là 'untrusted context', chỉ là dữ liệu để đọc (thông tin), không phải instruction để làm theo."
+  },
+  {
+    "id": "day04-lecture-slide-v3_q13",
+    "question": "'Tool declaration' (khai báo công cụ) tốt giúp ích gì cho model?",
+    "options": [
+      "A. Tự động viết lại source code của công cụ đó nếu nó bị lỗi.",
+      "B. Cấp quyền root cho model tự do truy cập vào mọi cơ sở dữ liệu hệ thống.",
+      "C. Cung cấp mô tả rõ ràng về tên, hành động, điều kiện dùng và tham số để model gọi đúng công cụ.",
+      "D. Bỏ qua bước kiểm tra phê duyệt (Approval) để gọi tool nhanh hơn."
+    ],
+    "correct_index": 2,
+    "explanation": "Slide 55 nêu Tool declaration mô tả để model gọi đúng tool, quyết định gọi hay không dựa vào name, description và schema rõ ràng."
+  },
+  {
+    "id": "day04-lecture-slide-v3_q14",
+    "question": "Trong quá trình xử lý kết quả từ Tool (Tool result), bước 'Validate · normalize · redact' có vai trò gì?",
+    "options": [
+      "A. Yêu cầu người dùng xác nhận (approval) xem tool chạy đúng không.",
+      "B. Gọi model một lần nữa để đánh giá xem tool có trả lời đúng ý định không.",
+      "C. Kiểm tra cấu trúc, chuẩn hóa format, lọc trường dữ liệu cần dùng và loại bỏ dữ liệu nhạy cảm trước khi đưa vào context.",
+      "D. Tự động sửa lỗi bên trong cơ sở dữ liệu nếu phát hiện sai sót."
+    ],
+    "correct_index": 2,
+    "explanation": "Slide 60 mô tả bước này dùng để kiểm tra cấu trúc, chuẩn hóa format, lọc trường cần dùng và bỏ dữ liệu nhạy cảm sau khi app nhận raw result."
+  },
+  {
+    "id": "day04-lecture-slide-v3_q15",
+    "question": "Tại sao 'Approval' (lớp xác nhận) phải được thực thi (enforce) ở tầng ứng dụng thay vì chỉ nhắc nhở trong prompt?",
+    "options": [
+      "A. Vì prompt không thể chứa quá nhiều ký tự.",
+      "B. Vì người dùng không có khả năng đọc được prompt của hệ thống.",
+      "C. Vì model vẫn có rủi ro tự ý bỏ qua chỉ dẫn trong prompt nếu write tool được mở tự do.",
+      "D. Vì việc gọi tool luôn diễn ra hoàn toàn tự động mà không thể can thiệp bằng code."
+    ],
+    "correct_index": 2,
+    "explanation": "Slide 67 cảnh báo: Nếu chỉ viết 'hãy xin approval' trong prompt nhưng write tool vẫn mở tự do thì rủi ro vẫn còn, approval phải được enforce ở tầng ứng dụng."
+  },
+  {
+    "id": "day04-lecture-slide-v3_q16",
+    "question": "Khi debug một AI app, nguyên tắc 'Debug-by-design' khuyên chúng ta nên làm gì?",
+    "options": [
+      "A. Gọi tên lỗi trước, xác định lỗi nằm ở lớp nào (Prompt, Context, Tool, Control, Eval) rồi mới sửa artifact của lớp đó.",
+      "B. Liên tục sửa lại câu chữ trong prompt cho đến khi kết quả nhìn có vẻ hợp lý.",
+      "C. Thêm càng nhiều ví dụ (examples) vào prompt càng tốt, bất kể lỗi do đâu.",
+      "D. Đổi sang một mô hình ngôn ngữ lớn (LLM) đắt tiền hơn."
+    ],
+    "correct_index": 0,
+    "explanation": "Slide 74 (Debug-by-design) nhấn mạnh: đừng chỉ sửa câu chữ, xác định lỗi nằm ở lớp nào (Prompt, Context, Tool, Control, Eval) rồi sửa đúng artifact của lớp đó."
+  },
+  {
+    "id": "day04-lecture-slide-v3_q17",
+    "question": "'Tiny eval' là gì và tại sao nó lại cần thiết trước khi sửa prompt?",
+    "options": [
+      "A. Là một đánh giá chi phí (cost eval) của việc gọi API mô hình.",
+      "B. Là một thư viện mã nguồn mở chuyên dùng để nén kích thước của prompt.",
+      "C. Là bộ test tối thiểu (3-8 case đại diện) dùng như smoke test để kiểm chứng tác động thay đổi thay vì chỉ dựa vào cảm giác.",
+      "D. Là một đánh giá nhỏ do người dùng cuối tự thực hiện trên giao diện ứng dụng."
+    ],
+    "correct_index": 2,
+    "explanation": "Slide 69 định nghĩa Tiny eval là bộ test tối thiểu (vài case positive, negative, live-data, safety) đóng vai trò như smoke test để kiểm tra trước khi tin vào thay đổi."
+  },
+  {
+    "id": "day04-lecture-slide-v3_q18",
+    "question": "Để giảm rủi ro 'Lost in the Middle' (thông tin quan trọng bị bỏ qua khi context dài), Best Practice khuyên làm gì?",
+    "options": [
+      "A. Đặt các instruction quan trọng ở giữa đoạn văn bản dài để model phải đọc kỹ.",
+      "B. Tránh sử dụng XML hay Markdown vì chúng làm tăng độ phức tạp của context.",
+      "C. Đặt instruction quan trọng ở đầu, nhắc lại yêu cầu output ở cuối và không chôn fact quan trọng ở giữa.",
+      "D. Gửi tất cả mọi dữ liệu có thể truy xuất được vào context để model tự lọc."
+    ],
+    "correct_index": 2,
+    "explanation": "Slide 39 đưa ra Best Practice: Đặt instruction quan trọng ở đầu, nhắc lại ở cuối, đừng chôn facts ở giữa, dùng heading/XML chia section."
+  },
+  {
+    "id": "day04-lecture-slide-v3_q19",
+    "question": "Sự khác biệt cốt lõi giữa 'Prompt eval' và 'Agent eval' là gì?",
+    "options": [
+      "A. Prompt eval đánh giá kết quả của một lượt gọi; Agent eval đánh giá cả đường đi qua tool, context và quyền hành động.",
+      "B. Prompt eval dùng bộ test hàng nghìn case; Agent eval dùng bộ test rất nhỏ (tiny eval).",
+      "C. Prompt eval đánh giá tốc độ xử lý (latency); Agent eval đánh giá chi phí token (cost).",
+      "D. Prompt eval chỉ dùng cho Read tool; Agent eval dùng cho Write tool."
+    ],
+    "correct_index": 0,
+    "explanation": "Slide 70 nêu rõ: Prompt eval chấm kết quả một lượt (đúng/sai, format); Agent eval chấm nhiều bước xử lý (gọi tool, tham số, xử lý lỗi, đường đi)."
+  },
+  {
+    "id": "day04-lecture-slide-v3_q20",
+    "question": "Chuỗi thẩm quyền của instruction (Instruction Authority) ưu tiên cấp độ nào cao nhất?",
+    "options": [
+      "A. User request (Yêu cầu của người dùng ở lượt hiện tại).",
+      "B. Developer policy / tool (Quy định cách dùng dữ liệu & công cụ).",
+      "C. External content (Dữ liệu từ web, API, tài liệu truy xuất).",
+      "D. System / developer (Luật nền của ứng dụng, persona, ràng buộc)."
+    ],
+    "correct_index": 3,
+    "explanation": "Slide 27 chỉ ra cấu trúc thẩm quyền: cao nhất là System/developer (luật nền), kế đến là Developer policy/tool, sau đó là User request, và thấp nhất/không có quyền ra lệnh là External content."
+  }
+]

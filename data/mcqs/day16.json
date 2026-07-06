@@ -1,0 +1,182 @@
+[
+  {
+    "id": "day16_q1",
+    "question": "Mô hình ReAct (Reasoning + Acting) thường gặp thất bại (failure modes) trong trường hợp nào?",
+    "options": [
+      "A. Khi bài toán chỉ yêu cầu một bước suy luận đơn giản.",
+      "B. Khi công cụ (tool) luôn trả về kết quả chính xác 100%.",
+      "C. Khi gặp lỗi lan tỏa, lặp vô hạn (infinite loop) do tool nhiễu, hoặc đi sai đường nhưng không biết quay lui (backtrack).",
+      "D. Khi agent có tích hợp sẵn cơ chế tự đánh giá kết quả."
+    ],
+    "correct_index": 2,
+    "explanation": "Theo bài giảng, ReAct mạnh nhưng không biết tự sửa lỗi. 3 failure modes chính là: Lỗi lan tỏa (sai ở bước đầu dẫn đến sai toàn bộ), Infinite loop (tool trả noise khiến agent lặp mãi), và Không backtrack (đi sai nhưng không quay lại)."
+  },
+  {
+    "id": "day16_q2",
+    "question": "Điểm khác biệt cốt lõi của Reflexion so với ReAct là gì?",
+    "options": [
+      "A. Reflexion chỉ sử dụng gradient descent để tối ưu hóa thay vì prompt.",
+      "B. Reflexion bỏ qua các tool để tập trung vào suy luận thuần túy.",
+      "C. Reflexion thêm hai thành phần tự đánh giá (Evaluator) và rút bài học (Reflector) vào vòng lặp suy luận.",
+      "D. Reflexion yêu cầu chạy đồng thời ít nhất 5 agent để lấy kết quả số đông."
+    ],
+    "correct_index": 2,
+    "explanation": "Reflexion cải tiến ReAct bằng cách thêm Evaluator (để đánh giá kết quả đúng hay sai) và Reflector (để rút ra bài học), giúp agent tự phản tỉnh và học từ sai lầm."
+  },
+  {
+    "id": "day16_q3",
+    "question": "Trong kiến trúc Reflexion gồm 3 vai trò LLM chính (Actor, Evaluator, Reflector), Evaluator đảm nhận nhiệm vụ gì?",
+    "options": [
+      "A. Chấm điểm đúng/sai của hành động và kết quả hiện tại.",
+      "B. Sinh ra các hành động (action) để tương tác với môi trường.",
+      "C. Rút ra bài học từ các lần thất bại trước để cập nhật chiến lược.",
+      "D. Chuyển hướng người dùng sang hệ thống multi-agent."
+    ],
+    "correct_index": 0,
+    "explanation": "Actor sinh ra hành động, Evaluator làm nhiệm vụ chấm đúng/sai (score = 1 hoặc 0), và Reflector rút ra bài học khi Evaluator đánh giá là sai."
+  },
+  {
+    "id": "day16_q4",
+    "question": "Tại sao Evaluator trong Reflexion nên được thiết kế để trả về cấu trúc (structured output) thay vì văn bản tự do (free-form)?",
+    "options": [
+      "A. Để giảm số lượng token, từ đó tiết kiệm chi phí gọi API.",
+      "B. Giúp dễ dàng parse, log, filter theo loại lỗi (failure mode), và hỗ trợ tự động chấm điểm (auto-grading).",
+      "C. Để thay thế hoàn toàn vai trò của Reflector trong vòng lặp.",
+      "D. Vì LLM hiện tại không thể sinh ra phản hồi văn bản tự do đủ tốt."
+    ],
+    "correct_index": 1,
+    "explanation": "Sử dụng Pydantic/JSON schema cho Evaluator giúp cấu trúc hóa output (bao gồm điểm số, lý do, evidence gap), giúp cho việc parse, debug, benchmark và auto-grade dễ dàng hơn."
+  },
+  {
+    "id": "day16_q5",
+    "question": "Khi thiết kế bộ nhớ phản tỉnh (Reflection memory), nguyên tắc nào sau đây là thực hành TỐT NHẤT (best practice)?",
+    "options": [
+      "A. Lưu lại toàn bộ lịch sử thao tác (chat history) để LLM có tối đa thông tin.",
+      "B. Lưu bộ nhớ càng dài càng tốt để không bỏ sót bất kỳ chi tiết nào.",
+      "C. Chỉ lưu bài học ngắn gọn, cụ thể và có khả năng thao tác (actionable), ví dụ: failure reason, lesson, next strategy.",
+      "D. Không lưu trữ gì cả để tránh việc tốn dung lượng context window."
+    ],
+    "correct_index": 2,
+    "explanation": "Memory tốt là memory ngắn, cụ thể, hành động được. Lưu nguyên chat history dài dòng làm prompt bị nhiễu (noisy) và tăng chi phí, không giúp ích nhiều cho lần thử sau."
+  },
+  {
+    "id": "day16_q6",
+    "question": "Một trong những rủi ro (failure modes) khi đưa Reflexion vào production là 'Context bloat'. Khái niệm này có nghĩa là gì?",
+    "options": [
+      "A. Evaluator tự chấm điểm quá dễ, dẫn đến việc chấp nhận kết quả sai.",
+      "B. Bài học rút ra bị lệch hướng (drift), ngày càng chung chung và không áp dụng được.",
+      "C. Bộ nhớ reflection tích lũy quá nhiều làm chiếm hết giới hạn context window của mô hình.",
+      "D. Sự gia tăng đột biến về chi phí nhưng độ chính xác chỉ tăng rất ít."
+    ],
+    "correct_index": 2,
+    "explanation": "Context bloat xảy ra khi reflection memory phình to quá mức, chiếm hết context window của LLM. Các lỗi khác bao gồm Evaluator bias, Reflection drift, và Cost blow-up."
+  },
+  {
+    "id": "day16_q7",
+    "question": "Theo bảng so sánh các mẫu agent (pattern), khi nào thì nên ưu tiên sử dụng LATS (Language Agent Tree Search)?",
+    "options": [
+      "A. Đối với các tác vụ đơn giản, chỉ cần một bước trả lời trực tiếp.",
+      "B. Khi hệ thống có ngân sách cực thấp và yêu cầu tốc độ phản hồi tính bằng mili-giây.",
+      "C. Khi cần giải quyết bài toán mở (open-ended) yêu cầu tích lũy kỹ năng lâu dài.",
+      "D. Đối với các tác vụ có rủi ro/giá trị cao (high-stakes) cần tìm đường tối ưu và môi trường cho phép hoàn tác (undo)."
+    ],
+    "correct_index": 3,
+    "explanation": "LATS (MCTS + LLM) giúp tìm đường tối ưu, chính xác hơn Reflexion nhưng tốn gấp 3-5 lần compute. Chỉ đáng dùng khi task có giá trị cao và có thể rollback/undo (như code gen, game)."
+  },
+  {
+    "id": "day16_q8",
+    "question": "Tác tử Voyager (Voyager Agent) thường được ứng dụng tốt nhất trong trường hợp nào?",
+    "options": [
+      "A. Trả lời các câu hỏi trắc nghiệm một bước duy nhất.",
+      "B. Xử lý các bài toán open-ended cần tích lũy thư viện kỹ năng (skill library) qua nhiều tập (episode).",
+      "C. Kiểm tra tính hợp lệ của một đoạn JSON ngắn.",
+      "D. Các ứng dụng đòi hỏi không có bộ nhớ bền bỉ (persistent memory)."
+    ],
+    "correct_index": 1,
+    "explanation": "Voyager là agent có khả năng tích lũy kỹ năng (compound learning) và sử dụng Persistent Memory. Nó phù hợp với open-ended task, DevOps automation hoặc domain cần tích lũy thư viện kinh nghiệm."
+  },
+  {
+    "id": "day16_q9",
+    "question": "Bài học quan trọng về mặt sản phẩm (production) trong giai đoạn 2025-2026 đối với agent là gì?",
+    "options": [
+      "A. Luôn bắt đầu ngay với kiến trúc multi-agent để đảm bảo khả năng mở rộng.",
+      "B. Đừng nâng cấp agent quá sớm; hãy bắt đầu bằng single-agent hoặc workflow đơn giản trước khi tăng độ phức tạp.",
+      "C. Loại bỏ tất cả các bước xác minh (verify) để tiết kiệm API token.",
+      "D. Càng sử dụng nhiều agent trong một bài toán thì chất lượng đầu ra càng cao."
+    ],
+    "correct_index": 1,
+    "explanation": "Bài giảng nhấn mạnh: Đừng học pattern theo kiểu 'càng nhiều agent càng tốt'. Hãy bắt đầu bằng single-agent/workflow đơn giản. Nhiều bài toán chỉ cần retrieval + tools + structured output là đủ."
+  },
+  {
+    "id": "day16_q10",
+    "question": "Dấu hiệu nào cho thấy việc chuyển đổi sang kiến trúc multi-agent là một quyết định ĐÁNG GIÁ?",
+    "options": [
+      "A. Khi bài toán chỉ sử dụng duy nhất một công cụ (tool) và logic tuyến tính.",
+      "B. Khi nguyên nhân gốc của lỗi (root cause) là do LLM bị ảo giác (hallucination).",
+      "C. Khi cần tách biệt vai trò (planner, worker, synthesizer), sử dụng nhiều domain tool khác nhau và cần khám phá song song (parallel exploration).",
+      "D. Khi workflow là cố định và việc dùng prompt chaining đã giải quyết được 99% vấn đề."
+    ],
+    "correct_index": 2,
+    "explanation": "Multi-agent bắt đầu đáng tiền khi có nhiều domain tool khác nhau, cần parallel exploration cho open-ended research, hoặc cần tách vai trò planner/worker/judge để giảm rủi ro."
+  },
+  {
+    "id": "day16_q11",
+    "question": "Trong kiến trúc agent production-ready, việc tách bạch bước 'Plan', 'Act', và 'Verify' mang lại lợi ích gì so với việc 'nghĩ rồi làm luôn'?",
+    "options": [
+      "A. Tiết kiệm token vì agent không cần giải thích lý do trước khi hành động.",
+      "B. Giúp luồng xử lý ổn định hơn, tránh việc mô hình 'nhảy cóc' từ việc lập kế hoạch sang kết luận cuối cùng mà thiếu căn cứ.",
+      "C. Đảm bảo mô hình tự động chuyển sang cấu trúc multi-agent mà không cần code thêm.",
+      "D. Làm cho quá trình gỡ lỗi (debugging) trở nên khó khăn hơn, tăng tính bảo mật."
+    ],
+    "correct_index": 1,
+    "explanation": "Việc tách Plan, Act, Verify giúp tránh việc model 'nhảy cóc' từ plan sang final answer (kết luận vội vàng khi chưa có bằng chứng), giúp vòng lặp ổn định hơn."
+  },
+  {
+    "id": "day16_q12",
+    "question": "Trong các kỹ thuật nhằm tăng độ tin cậy (reliability) của công cụ (tool), thiết kế hợp đồng (prompt/tool contract) TỐT nên quy định điều gì?",
+    "options": [
+      "A. Công cụ phải cố gắng trả lời bằng mọi giá, kể cả khi phải phỏng đoán dữ liệu.",
+      "B. Nếu không tìm thấy bằng chứng rõ ràng, công cụ phải trả về trạng thái 'insufficient' (không đủ thông tin) thay vì đoán mò.",
+      "C. Công cụ luôn trả về định dạng văn bản ngẫu nhiên để tăng tính sáng tạo.",
+      "D. Công cụ sẽ tự động vô hiệu hóa (timeout) vĩnh viễn khi gặp lỗi lần đầu tiên."
+    ],
+    "correct_index": 1,
+    "explanation": "Good prompt/tool contract: 'Nếu search không trả evidence rõ ràng, không được đoán; trả về insufficient.' Bad contract: 'Cố gắng trả lời bằng mọi giá'."
+  },
+  {
+    "id": "day16_q13",
+    "question": "Tại sao việc áp dụng Reflexion lại giúp tăng đáng kể hiệu suất (accuracy) so với ReAct trong các bài toán nhiều bước (multi-hop QA)?",
+    "options": [
+      "A. Nhờ sử dụng thuật toán tìm kiếm cây Monte Carlo (MCTS) cho mọi quyết định.",
+      "B. Nhờ sử dụng 'episodic memory', agent nhớ được bài học từ các lần thử thất bại trước đó trong cùng một phiên để không mắc lại sai lầm.",
+      "C. Do Reflexion được cung cấp lượng token không giới hạn cho mỗi prompt.",
+      "D. Vì Reflexion chia nhỏ bài toán và phân phối cho hàng trăm worker agents khác nhau."
+    ],
+    "correct_index": 1,
+    "explanation": "Reflexion dùng episodic memory — agent 'nhớ' bài học từ các lần thử trước trong cùng episode. Giống như việc nhớ 'lần trước đã thử cách này không được, lần này thử cách khác'."
+  },
+  {
+    "id": "day16_q14",
+    "question": "Khi xây dựng quy tắc an toàn (Production rule) cho các thao tác của agent, loại công cụ (tool) nào BẮT BUỘC nên có trạm kiểm duyệt của con người (human checkpoint / approval gate)?",
+    "options": [
+      "A. Các công cụ chỉ đọc dữ liệu (read-only tools) như tra cứu thời tiết, đọc báo.",
+      "B. Các công cụ phân tích văn bản hoặc tóm tắt đoạn văn.",
+      "C. Các công cụ ghi dữ liệu, gửi email, thực hiện thanh toán hoặc có tác động cao (write/high-impact).",
+      "D. Tất cả các công cụ, không phân biệt mức độ rủi ro (risk tiering)."
+    ],
+    "correct_index": 2,
+    "explanation": "Theo quy tắc production, cần risk tiering. Các công cụ ghi dữ liệu, gửi email, thanh toán, xóa bản ghi... (write/high-impact) nên có human checkpoint hoặc approval gate."
+  },
+  {
+    "id": "day16_q15",
+    "question": "Để tối ưu hệ thống agent liên tục (Eval flywheel), chúng ta NÊN theo dõi (log) những thông tin nào trong quá trình agent hoạt động?",
+    "options": [
+      "A. Chỉ lưu lại câu trả lời cuối cùng (final answer) để tiết kiệm cơ sở dữ liệu.",
+      "B. Chỉ log số lần agent gọi công cụ thành công.",
+      "C. Ghi nhận toàn bộ quyết định, lời gọi công cụ (tool calls), số lần thử lại (retry) và các dạng lỗi (failure modes) để tạo dataset tự động chấm điểm.",
+      "D. Ghi lại thông tin người dùng nhưng ẩn đi mọi thao tác trung gian của agent."
+    ],
+    "correct_index": 2,
+    "explanation": "Trong phần Observability + Eval Flywheel, bài giảng ghi rõ: 'Đừng chỉ log final answer. Hãy log cả decision, tool calls, retry và failure modes' để từ đó sinh ra dataset chấm tự động có ích."
+  }
+]

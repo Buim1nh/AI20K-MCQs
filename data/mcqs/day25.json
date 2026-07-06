@@ -1,0 +1,194 @@
+[
+  {
+    "id": "day25_q1",
+    "question": "Nội dung nào sau đây KHÔNG phải là một thành phần cơ bản (primitive) để đảm bảo độ tin cậy (reliability) cho LLM Agent theo bài học?",
+    "options": [
+      "A. Circuit breaker",
+      "B. Prompt engineering",
+      "C. Fallback",
+      "D. Caching"
+    ],
+    "correct_index": 1,
+    "explanation": "Bài học nhấn mạnh các reliability primitives tập trung vào: circuit breaker, fallback, cache, metrics, chaos test. Prompt engineering là phần tối ưu đầu vào cho LLM, không phải kỹ thuật đảm bảo độ tin cậy của luồng xử lý."
+  },
+  {
+    "id": "day25_q2",
+    "question": "Lỗi 'Provider transient' trong quá trình vận hành LLM Agent thường có biểu hiện là gì?",
+    "options": [
+      "A. Trả về kết quả sai khác với prompt",
+      "B. Provider không phản hồi hoàn toàn (Full outage)",
+      "C. Lỗi mã 429, 500 hoặc timeout tạm thời",
+      "D. Cache trả về dữ liệu cũ"
+    ],
+    "correct_index": 2,
+    "explanation": "Theo bài học, nhóm lỗi Provider transient biểu hiện thông qua các mã lỗi tạm thời như 429 (Rate limit), 500 (Internal Server Error) hoặc timeout."
+  },
+  {
+    "id": "day25_q3",
+    "question": "Điều gì có thể xảy ra nếu hệ thống chỉ liên tục 'retry' (thử lại) các request bị timeout mà không kết hợp circuit breaker hay budget?",
+    "options": [
+      "A. Hệ thống sẽ tự phục hồi sau 3 lần thử",
+      "B. Có thể gây ra cascading failure, biến lỗi nhỏ thành outage lớn",
+      "C. Trải nghiệm người dùng không bị ảnh hưởng do agent tự xử lý ngầm",
+      "D. Chất lượng câu trả lời của LLM sẽ tăng lên"
+    ],
+    "correct_index": 1,
+    "explanation": "Việc retry vô tội vạ khi provider đang bị lỗi (như cạn quota hoặc rate limit) sẽ làm kiệt quệ tài nguyên, tạo ra hiệu ứng dây chuyền (cascading failure) làm sập toàn bộ workflow."
+  },
+  {
+    "id": "day25_q4",
+    "question": "Hiện tượng 'Silent degradation' (suy giảm chất lượng ngầm) xảy ra khi nào?",
+    "options": [
+      "A. Error rate bằng 0% nhưng chất lượng phản hồi (faithfulness) giảm dần",
+      "B. Hệ thống báo lỗi liên tục với mã 500",
+      "C. Độ trễ (latency) của P95 tăng vọt",
+      "D. Agent rơi vào vòng lặp vô tận (Orchestration loop)"
+    ],
+    "correct_index": 0,
+    "explanation": "Silent degradation xảy ra khi hệ thống không báo lỗi (error rate = 0%), nhưng chất lượng câu trả lời thực tế lại giảm do provider cập nhật model ngầm, knowledge base bị cũ (stale) hoặc cache trả về dữ liệu cũ."
+  },
+  {
+    "id": "day25_q5",
+    "question": "Khi tỷ lệ lỗi vượt quá ngưỡng cho phép (failure threshold), Circuit Breaker sẽ chuyển sang trạng thái nào?",
+    "options": [
+      "A. CLOSED",
+      "B. OPEN",
+      "C. HALF-OPEN",
+      "D. PENDING"
+    ],
+    "correct_index": 1,
+    "explanation": "Khi tỷ lệ lỗi vượt mức cho phép, Circuit Breaker sẽ chuyển từ CLOSED sang OPEN, thực hiện 'fail fast' (báo lỗi ngay lập tức) mà không gọi tiếp tới provider đang lỗi."
+  },
+  {
+    "id": "day25_q6",
+    "question": "Trạng thái HALF-OPEN của Circuit Breaker có vai trò gì?",
+    "options": [
+      "A. Ngắt toàn bộ các request ngay lập tức để bảo vệ hệ thống",
+      "B. Cho phép tất cả các request đi qua bình thường như trạng thái CLOSED",
+      "C. Gửi một vài request thử nghiệm (probe call) để xem provider đã phục hồi chưa",
+      "D. Chuyển hướng ngay lập tức sang hệ thống cache dự phòng"
+    ],
+    "correct_index": 2,
+    "explanation": "Sau khi hết thời gian chờ ở trạng thái OPEN (reset timeout), CB chuyển sang HALF-OPEN và chỉ gửi một số ít probe call để kiểm tra. Nếu thành công sẽ về CLOSED, nếu thất bại lại về OPEN."
+  },
+  {
+    "id": "day25_q7",
+    "question": "Theo chiến lược 'Fallback ladder' (graceful degradation), khi 'Best model' gặp sự cố, bước fallback ưu tiên tiếp theo là gì?",
+    "options": [
+      "A. Trả về thông báo lỗi tĩnh (Static fallback message) ngay lập tức",
+      "B. Chuyển sang một Backup provider có cùng nhóm tính năng (same feature set)",
+      "C. Lấy luôn kết quả từ Cache bất kể cũ hay mới",
+      "D. Thử lại (retry) Best model 10 lần liên tục"
+    ],
+    "correct_index": 1,
+    "explanation": "Thứ tự fallback lý tưởng là: Best model -> Backup provider (same feature set) -> Cheaper/smaller model (limited quality) -> Cached response -> Static fallback message."
+  },
+  {
+    "id": "day25_q8",
+    "question": "Trong 3 tầng cache cho LLM applications, tầng 'App semantic response cache' có mục đích chính là gì?",
+    "options": [
+      "A. Giảm chi phí khi gửi một đoạn prefix dài nhiều lần cho provider",
+      "B. Cache lại kết quả từ các API call đắt tiền nhưng mang tính tất định",
+      "C. Tìm kiếm các truy vấn có ý nghĩa tương tự (semantic similarity) để tái sử dụng câu trả lời",
+      "D. Trực tiếp thay thế hoàn toàn database chính của hệ thống"
+    ],
+    "correct_index": 2,
+    "explanation": "Semantic response cache sử dụng vector search để tái sử dụng câu trả lời cho các query có ý nghĩa tương đương nhau, giúp tiết kiệm chi phí gọi lại LLM."
+  },
+  {
+    "id": "day25_q9",
+    "question": "Rủi ro lớn nhất khi sử dụng Semantic Cache, được gọi là 'Cache poisoning', là gì?",
+    "options": [
+      "A. Bị tấn công từ chối dịch vụ (DDoS) vào vector database",
+      "B. Hai truy vấn có độ tương đồng cosine gần nhau nhưng thực chất ý định (intent) khác nhau, dẫn đến trả lời sai",
+      "C. Provider xóa toàn bộ cache mặc định",
+      "D. Hệ thống chậm đi do latency của vector search lớn hơn LLM"
+    ],
+    "correct_index": 1,
+    "explanation": "Cache poisoning trong semantic cache xảy ra khi thuật toán nhầm lẫn hai câu hỏi có cấu trúc hoặc từ vựng tương tự nhau nhưng hỏi về hai mục tiêu khác nhau (false-hit), dẫn đến câu trả lời bị sai hoàn toàn."
+  },
+  {
+    "id": "day25_q10",
+    "question": "Đối với use case 'Truy vấn số dư tài khoản' (Account balance), bài học khuyến nghị chiến lược cache nào?",
+    "options": [
+      "A. Nên cache semantic với TTL dài",
+      "B. Nên cache lại toàn bộ phản hồi từ server",
+      "C. Không nên dùng cache response vì yêu cầu khắt khe về bảo mật (privacy) và tính mới cập nhật (freshness)",
+      "D. Nên cache bằng cách gọi Tool cache với TTL 1 tháng"
+    ],
+    "correct_index": 2,
+    "explanation": "Số dư tài khoản là dữ liệu cực kỳ nhạy cảm và thay đổi liên tục, do đó không được phép dùng response cache để tránh lộ thông tin (privacy) hoặc trả kết quả đã cũ (stale)."
+  },
+  {
+    "id": "day25_q11",
+    "question": "Lớp kiểm soát nào trong Cost Budgeting chịu trách nhiệm quản lý giới hạn token (token bucket) cho từng người dùng (per-user)?",
+    "options": [
+      "A. Per-request cap",
+      "B. Per-user/app rate limit",
+      "C. Monthly budget",
+      "D. Gateway Load Balancer"
+    ],
+    "correct_index": 1,
+    "explanation": "Cost budgeting có 3 lớp: 1. Per-request cap (max tokens/tools); 2. Per-user/app rate limit (token bucket); 3. Monthly budget (warn 80%, stop 100%)."
+  },
+  {
+    "id": "day25_q12",
+    "question": "Trong khái niệm Observability, SLI (Service Level Indicator) khác với SLO (Service Level Objective) như thế nào?",
+    "options": [
+      "A. SLI là cam kết đền bù bên ngoài với khách hàng, còn SLO là mức lỗi được phép",
+      "B. SLI là metric đo lường được trên thực tế, còn SLO là mục tiêu nội bộ hệ thống cần đạt",
+      "C. SLI là mục tiêu nội bộ, còn SLO là metric đang đo được",
+      "D. SLI và SLO là hai thuật ngữ có thể hoán đổi cho nhau không phân biệt"
+    ],
+    "correct_index": 1,
+    "explanation": "SLI là con số thực tế đang đo được (vd: P95 latency đang là 1.5s), trong khi SLO là mục tiêu đội ngũ đặt ra (vd: P95 latency phải < 2.5s)."
+  },
+  {
+    "id": "day25_q13",
+    "question": "Ngoài các thước đo hiệu năng hệ thống thông thường (latency, uptime), LLM agent cần đo thêm nhóm SLO nào?",
+    "options": [
+      "A. Quality SLO (ví dụ: faithfulness, safety pass rate, escalation correctness)",
+      "B. Hardware SLO (ví dụ: nhiệt độ GPU, CPU clock speed)",
+      "C. Database SLO (ví dụ: query speed, deadlocks)",
+      "D. Frontend SLO (ví dụ: UI render time, First Contentful Paint)"
+    ],
+    "correct_index": 0,
+    "explanation": "Chất lượng của LLM dễ bị suy giảm ngầm nên cần thêm các chỉ số Quality SLO như tính xác thực (faithfulness), tính an toàn (safety), và khả năng chuyển giao cho người đúng lúc (escalation correctness)."
+  },
+  {
+    "id": "day25_q14",
+    "question": "Trong Chaos testing, khi cố tình làm lỗi Primary provider 100% (timeout), hệ thống được kỳ vọng (Expected evidence) sẽ xử lý thế nào?",
+    "options": [
+      "A. Circuit Breaker chuyển trạng thái từ OPEN sang CLOSED",
+      "B. Hệ thống phát sinh retry storm (bão thử lại) để chờ provider",
+      "C. Hệ thống đứng im không làm gì cả",
+      "D. Circuit Breaker chuyển CLOSED sang OPEN và Gateway định tuyến sang Fallback an toàn"
+    ],
+    "correct_index": 3,
+    "explanation": "Chaos test chứng minh hệ thống có khả năng tự phục hồi bằng cách ngắt (OPEN) kết nối với provider đang lỗi và gọi phương án dự phòng (Fallback) thay vì retry mù quáng."
+  },
+  {
+    "id": "day25_q15",
+    "question": "Lưu ý cực kỳ quan trọng khi triển khai Circuit Breaker cho môi trường Production có nhiều instance (multi-instance) là gì?",
+    "options": [
+      "A. Bắt buộc bỏ qua (ignore) tất cả exception từ model",
+      "B. Phải lưu trạng thái (state) trong một backend chung như Redis, thay vì chỉ lưu in-memory",
+      "C. Đặt reset_timeout_seconds bằng 0 để hệ thống tự động retry lập tức",
+      "D. Chỉ cần chạy Circuit Breaker trên instance chính yếu nhất"
+    ],
+    "correct_index": 1,
+    "explanation": "Nếu chỉ lưu state in-memory, khi một provider sập, mỗi instance phải tự trải nghiệm lỗi (và chờ timeout) độc lập mới đóng breaker. Dùng backend chung (Redis) giúp 1 instance phát hiện lỗi thì các instance khác sẽ được bảo vệ chung ngay lập tức."
+  },
+  {
+    "id": "day25_q16",
+    "question": "Khi thiết kế Fallback ladder, yếu tố quan trọng nào cần kiểm tra để đảm bảo quá trình chuyển đổi (fallback) diễn ra suôn sẻ?",
+    "options": [
+      "A. Chỉ cần giá tiền của model backup phải rẻ hơn",
+      "B. Tính tương thích về tính năng (Feature compatibility) như JSON mode, tool calling, context length",
+      "C. Cấu hình UI của frontend phải thay đổi theo",
+      "D. Vị trí địa lý của server vật lý"
+    ],
+    "correct_index": 1,
+    "explanation": "Việc đổi model không chỉ là thay đổi endpoint, mà model thay thế phải đáp ứng đủ năng lực mà pipeline đang cần (như output chuẩn JSON, gọi được Tool, hoặc đủ lớn để chứa đoạn prompt)."
+  }
+]

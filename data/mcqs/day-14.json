@@ -1,0 +1,182 @@
+[
+  {
+    "id": "day-14_q1",
+    "question": "Tại sao các thước đo truyền thống như Exact Match và F1 Score thường thất bại khi đánh giá Generative AI?",
+    "options": [
+      "A. Vì chúng yêu cầu sức mạnh tính toán quá lớn.",
+      "B. Vì chúng trừng phạt sự biến đổi phong cách và từ đồng nghĩa, dù ngữ nghĩa vẫn chính xác.",
+      "C. Vì chúng chỉ áp dụng được cho dữ liệu dạng số.",
+      "D. Vì chúng không thể tính toán được độ dài của câu trả lời."
+    ],
+    "correct_index": 1,
+    "explanation": "Các thước đo phân loại truyền thống (tất định) như Exact Match sụp đổ vì trong AI tạo sinh có hàng ngàn cách diễn đạt hợp lệ cho cùng một ý nghĩa, việc so khớp chính xác từng token sẽ đánh giá sai các câu trả lời đúng về mặt ngữ nghĩa nhưng khác phong cách."
+  },
+  {
+    "id": "day-14_q2",
+    "question": "Thước đo BLEU (Bilingual Evaluation Understudy) có đặc điểm nào sau đây?",
+    "options": [
+      "A. Thiên lệch nặng nề về Recall, chú trọng vào việc nắm bắt tất cả các khái niệm.",
+      "B. Dựa trên khoảng cách Levenshtein để đếm số lỗi thêm, xóa, sửa.",
+      "C. Đo lường sự chồng chéo n-grams và thiên lệch nặng nề về Precision, có kèm hình phạt độ ngắn (Brevity Penalty).",
+      "D. Chấm điểm dựa trên độ tương đồng ngữ nghĩa (Cosine Similarity) của các câu."
+    ],
+    "correct_index": 2,
+    "explanation": "BLEU đo lường xem đầu ra có chia sẻ cùng các n-grams với câu tham chiếu hay không, thiên lệch nặng nề về Precision và áp dụng Brevity Penalty để phạt các câu quá ngắn."
+  },
+  {
+    "id": "day-14_q3",
+    "question": "Trong đánh giá ngữ nghĩa bằng Cosine Similarity, nếu hai vector có giá trị là 0.0, điều này biểu thị gì?",
+    "options": [
+      "A. Các vector chỉ về cùng một hướng (Ý nghĩa giống hệt nhau).",
+      "B. Các vector vuông góc với nhau (Chủ đề hoàn toàn không liên quan).",
+      "C. Các vector chỉ về hai hướng ngược nhau (Trái nghĩa trực tiếp).",
+      "D. Các vector nằm song song nhưng ngược chiều."
+    ],
+    "correct_index": 1,
+    "explanation": "Giá trị 0.0 trong Cosine Similarity biểu thị các vector vuông góc với nhau, tức là chủ đề của hai câu hoàn toàn không liên quan."
+  },
+  {
+    "id": "day-14_q4",
+    "question": "Framework RAGAS sử dụng phương pháp nào để đánh giá 'Faithfulness' (Độ trung thực / Phát hiện ảo giác)?",
+    "options": [
+      "A. So sánh Exact Match giữa câu trả lời và câu tham chiếu.",
+      "B. Sử dụng Cosine Similarity để đo độ tương đồng trực tiếp giữa câu hỏi và câu trả lời.",
+      "C. Trích xuất các phát biểu độc lập (atomic statements) và dùng Natural Language Inference (NLI) để kiểm tra Entailment với ngữ cảnh.",
+      "D. Đo lường tốc độ phản hồi (Latency) của câu trả lời."
+    ],
+    "correct_index": 2,
+    "explanation": "RAGAS chia nhỏ câu trả lời thành các phát biểu độc lập (atomic statements) và sử dụng NLP NLI (Natural Language Inference) để xác định xem mỗi phát biểu có được hỗ trợ (Entailment) bởi ngữ cảnh truy xuất hay không."
+  },
+  {
+    "id": "day-14_q5",
+    "question": "Để tính điểm 'Answer Relevance' (Độ trọng tâm của câu trả lời), RAGAS sử dụng kỹ thuật 'Reverse-Engineering' (Đảo ngược) như thế nào?",
+    "options": [
+      "A. Tính Cosine Similarity trực tiếp giữa câu hỏi gốc và câu trả lời.",
+      "B. Dùng LLM đọc câu trả lời và tạo ra các câu hỏi giả định, sau đó tính Cosine Similarity giữa các câu hỏi giả định này và truy vấn gốc.",
+      "C. Đếm số lượng từ khóa chung giữa câu hỏi và câu trả lời.",
+      "D. Dịch câu trả lời sang ngôn ngữ khác rồi so sánh với câu hỏi."
+    ],
+    "correct_index": 1,
+    "explanation": "Vì không thể so sánh trực tiếp câu hỏi và câu trả lời do khác biệt ngữ pháp, RAGAS dùng Judge LLM tạo ra các câu hỏi giả định từ câu trả lời (reverse-engineering), rồi tính Cosine Similarity giữa chúng và câu hỏi gốc."
+  },
+  {
+    "id": "day-14_q6",
+    "question": "Trong đánh giá Context Retrieval, hiện tượng 'Lost in the Middle' mô tả điều gì?",
+    "options": [
+      "A. LLM mất kết nối mạng ở giữa quá trình sinh văn bản.",
+      "B. LLM trả về kết quả rỗng khi ngữ cảnh quá dài.",
+      "C. LLM chú ý rất cao ở phần đầu và phần cuối của context window, nhưng phớt lờ thông tin bị chôn vùi ở giữa.",
+      "D. Người dùng quên mất bối cảnh câu hỏi ban đầu."
+    ],
+    "correct_index": 2,
+    "explanation": "Các LLM thường mắc hiện tượng 'Lost in the Middle', trong đó cơ chế attention tập trung cao vào phần đầu và cuối nhưng bỏ qua thông tin nằm ở giữa context window."
+  },
+  {
+    "id": "day-14_q7",
+    "question": "Trong Trajectory Evaluation của các Multi-Agent stateful, thước đo 'Step Count Efficiency' (Hiệu quả số bước) được tính như thế nào?",
+    "options": [
+      "A. Số bước thực tế agent đã thực hiện chia cho Số bước tối thiểu.",
+      "B. Số bước tối thiểu để giải quyết tác vụ chia cho Số bước thực tế agent đã thực hiện.",
+      "C. Tổng số token chia cho Số bước thực tế.",
+      "D. Số API call bị lỗi chia cho Tổng số API call."
+    ],
+    "correct_index": 1,
+    "explanation": "Tỷ lệ Quỹ đạo Tối ưu được tính bằng: (Số bước tối thiểu để giải quyết tác vụ) / (Số bước thực tế agent đã thực hiện). Nó phạt các agent lóng ngóng thực hiện nhiều bước thừa."
+  },
+  {
+    "id": "day-14_q8",
+    "question": "Đâu là biểu hiện của 'Thiên kiến Dài dòng' (Verbosity Bias) ở các mô hình LLM-as-a-Judge?",
+    "options": [
+      "A. Luôn chọn câu trả lời xuất hiện trước.",
+      "B. Ưu tiên các câu trả lời được định dạng bằng Markdown đẹp mắt.",
+      "C. Chấm điểm cao hơn cho các câu trả lời thuộc về ngôn ngữ của chính mình.",
+      "D. Có xu hướng cho điểm cao hơn đối với các câu trả lời dài dòng, lan man thay vì ngắn gọn, súc tích."
+    ],
+    "correct_index": 3,
+    "explanation": "Verbosity Bias là hiện tượng LLM thường đánh đồng độ dài với chất lượng, dẫn đến việc ưu tiên chấm điểm cao cho câu trả lời dài dòng hơn là câu ngắn gọn, tối ưu."
+  },
+  {
+    "id": "day-14_q9",
+    "question": "Để giảm thiểu 'Thiên kiến Vị trí' (Position / Order Bias) khi dùng LLM so sánh cặp (A vs B), kỹ thuật nào được khuyến nghị?",
+    "options": [
+      "A. Swap-Testing (Thử nghiệm hoán đổi), chạy phép so sánh hai lần với cả 2 thứ tự [A, B] và [B, A].",
+      "B. Tăng nhiệt độ (Temperature) của mô hình giám khảo lên tối đa.",
+      "C. Chỉ sử dụng mô hình mã nguồn mở để đánh giá.",
+      "D. Cắt ngắn độ dài của câu trả lời dài hơn."
+    ],
+    "correct_index": 0,
+    "explanation": "LLM thường thiên vị câu trả lời xuất hiện trước. Swap-Testing yêu cầu chạy prompt hai lần (A rồi B, và B rồi A) và loại bỏ kết quả nếu có sự mâu thuẫn (hòa không nhất quán)."
+  },
+  {
+    "id": "day-14_q10",
+    "question": "Để ngăn chặn LLM-as-a-Judge đưa ra điểm số quá vội vàng dẫn đến 'Thiên kiến Xác nhận' (Confirmation Bias), ta nên thiết kế prompt như thế nào?",
+    "options": [
+      "A. Yêu cầu LLM chỉ xuất ra điểm số, không cần giải thích.",
+      "B. Bắt buộc LLM phải tự suy luận qua rubric từng bước một (Chain-of-Thought) trước khi xuất ra điểm số ở cuối.",
+      "C. Yêu cầu LLM xuất ra điểm số trước, sau đó mới giải thích lý do.",
+      "D. Giới hạn output của LLM chỉ ở mức 1 token."
+    ],
+    "correct_index": 1,
+    "explanation": "Điểm số phải là token cuối cùng được sinh ra. Bằng cách buộc LLM tạo khối lý luận (<thought_process> / Chain-of-Thought) trước, ta đảm bảo tính khách quan trước khi nó chốt điểm số."
+  },
+  {
+    "id": "day-14_q11",
+    "question": "Trong 'Tam Giác Môi Trường Production' của LLMOps, 3 yếu tố nào thường xuyên có sự đánh đổi (trade-offs) với nhau?",
+    "options": [
+      "A. Precision, Recall, F1-Score.",
+      "B. Context Recall, Context Precision, NDCG.",
+      "C. Faithfulness, Relevance, TTFT.",
+      "D. Accuracy, Latency, Cost."
+    ],
+    "correct_index": 3,
+    "explanation": "Trong môi trường Production, mỗi hệ thống AI bị ràng buộc bởi 3 lực cản: Độ chính xác (Accuracy), Độ trễ (Latency), và Chi phí (Cost). Thường chỉ có thể tối ưu 2 yếu tố và hy sinh yếu tố thứ 3."
+  },
+  {
+    "id": "day-14_q12",
+    "question": "Thước đo độ trễ TTFT (Time to First Token) mang ý nghĩa gì trong trải nghiệm người dùng Generative AI?",
+    "options": [
+      "A. Tốc độ sinh các token sau khi luồng văn bản bắt đầu phát.",
+      "B. Thời gian từ lúc người dùng nhấn 'Gửi' cho đến khi ký tự đầu tiên hiện lên màn hình.",
+      "C. Thời gian tải lại toàn bộ trang web.",
+      "D. Thời gian tối đa để mô hình sinh xong toàn bộ câu trả lời."
+    ],
+    "correct_index": 1,
+    "explanation": "TTFT là thời gian trôi qua tính từ lúc người dùng nhấn 'Gửi' cho đến khi ký tự đầu tiên xuất hiện. TTFT thấp (dưới 1.0s) tạo cảm giác tức thời và giữ chân người dùng."
+  },
+  {
+    "id": "day-14_q13",
+    "question": "Mục đích của chiến lược 'Dark Launching' (Shadow Testing) trong quá trình triển khai mô hình mới là gì?",
+    "options": [
+      "A. Giấu tên của mô hình để người dùng không biết họ đang dùng AI.",
+      "B. Chạy ngầm mô hình mới ở background trên một phần truy vấn thực tế, so sánh kết quả với mô hình cũ mà không gây rủi ro cho trải nghiệm người dùng.",
+      "C. Tắt hoàn toàn mô hình cũ và ép 100% người dùng sang mô hình mới để kiểm tra giới hạn.",
+      "D. Chạy kiểm thử trên các tập dữ liệu tổng hợp (synthetic data) chỉ trong môi trường phát triển (Lab)."
+    ],
+    "correct_index": 1,
+    "explanation": "Dark Launching (Shadow Testing) định tuyến một phần lưu lượng truy cập thực tế (ví dụ 10%) vào mô hình mới chạy ngầm để so sánh và đánh giá mà người dùng vẫn chỉ nhìn thấy kết quả từ mô hình cũ (Baseline), giúp không gây rủi ro cho UX."
+  },
+  {
+    "id": "day-14_q14",
+    "question": "Khi đối mặt với lỗi của AI, tại sao 'Failure Clustering' (Gom cụm lỗi) lại hiệu quả hơn 'Prompt Patching' (Vá Prompt) riêng lẻ?",
+    "options": [
+      "A. Vá prompt liên tục sẽ làm prompt phình to, tăng chi phí token và dễ gây lỗi hồi quy (Regression), trong khi gom cụm lỗi giúp tìm ra và sửa lỗi hệ thống tận gốc.",
+      "B. Việc vá prompt yêu cầu nhiều chuyên gia con người hơn.",
+      "C. Gom cụm lỗi là phương pháp tự động 100% không cần sự can thiệp của kỹ sư.",
+      "D. Vá prompt làm giảm tốc độ TPS (Tokens per Second) đáng kể."
+    ],
+    "correct_index": 0,
+    "explanation": "Vá prompt (Prompt Patching) cho từng lỗi lẻ tẻ dẫn đến prompt quá dài, tốn kém và phá vỡ logic cũ. Failure Clustering giúp nhận diện sự cố mang tính hệ thống (như lỗi pipeline, chunk size) để sửa lỗi tận gốc (root cause)."
+  },
+  {
+    "id": "day-14_q15",
+    "question": "Để vượt qua 'Nút thắt cổ chai' (bottleneck) của việc con người phải tạo Golden Dataset thủ công, giải pháp phổ biến hiện nay là gì?",
+    "options": [
+      "A. Thuê hàng ngàn nhân viên để gắn nhãn dữ liệu thủ công liên tục.",
+      "B. Sử dụng các thuật toán tiến hóa như Evol-Instruct cùng với các LLM mạnh (như GPT-4) để tự động tạo và làm phức tạp hóa bộ dữ liệu kiểm thử.",
+      "C. Bỏ qua việc dùng Golden Dataset và chỉ đánh giá bằng cảm tính.",
+      "D. Chỉ sử dụng lại các tập dữ liệu công khai trên mạng như MMLU hoặc MT-Bench."
+    ],
+    "correct_index": 1,
+    "explanation": "Việc tạo Ground Truth thủ công là cực kỳ chậm và không thể mở rộng. Giải pháp là dùng các LLM mạnh kết hợp với thuật toán tiến hóa (Evol-Instruct: Deepening, Complicating) để tự động sinh và sàng lọc các cặp QA chất lượng cao."
+  }
+]

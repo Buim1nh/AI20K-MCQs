@@ -1,0 +1,194 @@
+[
+  {
+    "id": "day10 Data Pipeline and Data Observability_q1",
+    "question": "Nguyên nhân chính nào từ tầng dữ liệu khiến AI Agent trả lời sai (hallucinate) dù model rất mạnh?",
+    "options": [
+      "A. Lỗi prompt engineering của người dùng.",
+      "B. Data đầu vào bẩn (dirty) hoặc lỗi thời (stale).",
+      "C. Vector database bị quá tải truy vấn.",
+      "D. Nhiệt độ (temperature) của model được đặt quá cao."
+    ],
+    "correct_index": 1,
+    "explanation": "Agent mạnh vẫn trả lời sai nếu data đầu vào bẩn hoặc stale (Garbage in -> garbage out)."
+  },
+  {
+    "id": "day10 Data Pipeline and Data Observability_q2",
+    "question": "Trong xử lý dữ liệu cho AI, sự khác biệt giữa ETL và ELT là gì?",
+    "options": [
+      "A. ETL tải dữ liệu (Load) trước rồi mới biến đổi (Transform), ELT biến đổi trước khi tải.",
+      "B. ETL biến đổi (Transform) trước khi tải (Load), ELT tải dữ liệu vào kho rồi mới biến đổi.",
+      "C. ETL dùng cho dữ liệu streaming, ELT dùng cho dữ liệu batch.",
+      "D. Không có sự khác biệt, hai thuật ngữ dùng thay thế cho nhau."
+    ],
+    "correct_index": 1,
+    "explanation": "ETL là transform trước khi load, ELT là load xong rồi mới transform."
+  },
+  {
+    "id": "day10 Data Pipeline and Data Observability_q3",
+    "question": "Theo bài giảng, để che đi (mask) thông tin PII trong log hệ thống, phương pháp nào phù hợp nhất?",
+    "options": [
+      "A. ETL + Streaming",
+      "B. ETL + Batch",
+      "C. ELT + Streaming",
+      "D. ELT + Batch"
+    ],
+    "correct_index": 0,
+    "explanation": "Cần che PII trước khi vào lake/warehouse nên phải là ETL, và log tới liên tục nên cần Streaming."
+  },
+  {
+    "id": "day10 Data Pipeline and Data Observability_q4",
+    "question": "CDC (Change Data Capture) dựa trên log (log-based) có đặc điểm nào so với Snapshot (batch query) đối với database?",
+    "options": [
+      "A. Đơn giản, dễ hiểu hơn nhưng dễ miss update.",
+      "B. Độ trễ (latency) thấp hơn, ít bị sót cập nhật nếu có slot WAL.",
+      "C. Dễ vận hành hơn rất nhiều.",
+      "D. Luôn yêu cầu quét toàn bộ (full scan) database."
+    ],
+    "correct_index": 1,
+    "explanation": "CDC có độ trễ thấp, ít miss update (dựa trên WAL) nhưng phức tạp hơn vận hành so với Snapshot."
+  },
+  {
+    "id": "day10 Data Pipeline and Data Observability_q5",
+    "question": "Trong API Ingestion, cách tốt nhất để xử lý giới hạn tốc độ (rate limit) là gì?",
+    "options": [
+      "A. Đổi địa chỉ IP liên tục để lách luật.",
+      "B. Dùng pagination qua offset thay vì cursor.",
+      "C. Bỏ qua các page bị lỗi (partial page failure).",
+      "D. Tôn trọng header Retry-After, kết hợp exponential backoff và jitter."
+    ],
+    "correct_index": 3,
+    "explanation": "Cần respect Retry-After, dùng exponential backoff + jitter để không bị 429 làm 'đứng hình'."
+  },
+  {
+    "id": "day10 Data Pipeline and Data Observability_q6",
+    "question": "Khi ăn (ingest) dữ liệu từ File như PDF/HTML, tại sao nên dùng 'Content hash'?",
+    "options": [
+      "A. Để mã hóa bảo mật toàn bộ file.",
+      "B. Để tăng điểm tin cậy (confidence score) của OCR.",
+      "C. Để phát hiện thay đổi nội dung byte, tránh re-embed oan khi chỉ đổi nhẹ metadata.",
+      "D. Để phân chia chunk theo heading tốt hơn."
+    ],
+    "correct_index": 2,
+    "explanation": "Content hash (như sha256) giúp xác định file có đổi nội dung không, tránh re-embed khi chỉ đổi metadata."
+  },
+  {
+    "id": "day10 Data Pipeline and Data Observability_q7",
+    "question": "DLQ (Dead Letter Queue) trong pipeline đóng vai trò gì?",
+    "options": [
+      "A. Chứa các bản ghi bị hủy vĩnh viễn và không bao giờ đụng tới nữa.",
+      "B. Là nơi chứa các request thành công để lưu trữ backup.",
+      "C. Là điểm quan sát các sự kiện/bản ghi lỗi (poison) để replay có chủ đích mà không làm mất sự kiện.",
+      "D. Chịu trách nhiệm chính trong việc Transform dữ liệu."
+    ],
+    "correct_index": 2,
+    "explanation": "DLQ không phải 'thất bại', nó là điểm quan sát để không làm mất sự kiện và cho phép replay (xử lý lại)."
+  },
+  {
+    "id": "day10 Data Pipeline and Data Observability_q8",
+    "question": "Trong bước Transform (làm sạch dữ liệu), rule nào thuộc nhóm 'Reject cứng'?",
+    "options": [
+      "A. Trim whitespace cột content.",
+      "B. Drop duplicate theo khóa chính và nội dung hash.",
+      "C. Gắn cờ (flag) manual review nếu thiếu trường ngày (date).",
+      "D. Parse date đa định dạng sang YYYY-MM-DD."
+    ],
+    "correct_index": 1,
+    "explanation": "Drop duplicate và drop row rỗng (empty content) là reject cứng. Trim/parse là clean/normalize, flag là quarantine."
+  },
+  {
+    "id": "day10 Data Pipeline and Data Observability_q9",
+    "question": "Data Observability gồm 5 trụ cột (pillars) nào?",
+    "options": [
+      "A. Completeness, Accuracy, Consistency, Timeliness, Validity.",
+      "B. Freshness, Distribution, Volume, Schema, Lineage.",
+      "C. Ingest, Clean, Validate, Embed, Publish.",
+      "D. Latency, Governance, Cost, Debugability, Scalability."
+    ],
+    "correct_index": 1,
+    "explanation": "5 pillars of data observability là Freshness, Distribution, Volume, Schema, Lineage."
+  },
+  {
+    "id": "day10 Data Pipeline and Data Observability_q10",
+    "question": "Mức độ nghiêm trọng của Expectation (kiểm tra data quality) nào sẽ khiến pipeline bị dừng (fail cứng)?",
+    "options": [
+      "A. Halt",
+      "B. Quarantine",
+      "C. Warn",
+      "D. Policy"
+    ],
+    "correct_index": 0,
+    "explanation": "Halt dùng cho các lỗi như duplicate primary key, schema contract fail cứng khiến pipeline phải dừng."
+  },
+  {
+    "id": "day10 Data Pipeline and Data Observability_q11",
+    "question": "Một ví dụ của lỗi 'Distribution & anomaly' (bất thường về phân phối) trong pipeline là gì?",
+    "options": [
+      "A. Lỗi thiếu driver kết nối database.",
+      "B. Mất chứng chỉ SSL khi gọi API.",
+      "C. Tỷ lệ trường bị null (null rate) đột ngột tăng mạnh sau khi API thay đổi.",
+      "D. Dữ liệu bị rò rỉ thông tin cá nhân (PII)."
+    ],
+    "correct_index": 2,
+    "explanation": "Tăng đột biến tỷ lệ null, độ dài bất thường, giảm cardinality... là những lỗi về distribution/anomaly (ngoài đủ record)."
+  },
+  {
+    "id": "day10 Data Pipeline and Data Observability_q12",
+    "question": "Khi nhận thấy Agent trả lời dùng data cũ, bước ĐẦU TIÊN (Detect) trong quá trình Triage (phân loại sự cố) là gì?",
+    "options": [
+      "A. Trace lineage xem nguồn nào fail.",
+      "B. Kiểm tra xem freshness (độ trễ) trên dashboard có bị quá hạn không.",
+      "C. Mở mã nguồn model để debug logic RAG.",
+      "D. Chạy lại (rerun) pipeline lập tức."
+    ],
+    "correct_index": 1,
+    "explanation": "Bước 1 là Detect: Freshness có trễ không? (Đừng debug model trước)."
+  },
+  {
+    "id": "day10 Data Pipeline and Data Observability_q13",
+    "question": "Thuộc tính 'Idempotency' của một pipeline có ý nghĩa gì?",
+    "options": [
+      "A. Có thể chạy song song nhiều task cùng lúc.",
+      "B. Có khả năng tự động viết log lỗi.",
+      "C. Có thể chạy lại (rerun) nhiều lần một cách an toàn mà không bị duplicate dữ liệu (VD: trong vector store).",
+      "D. Tự động thay đổi schema khi nguồn dữ liệu có thêm cột mới."
+    ],
+    "correct_index": 2,
+    "explanation": "Idempotency là rerun 2 lần hay n lần không sinh ra kết quả sai lệch như duplicate vector store."
+  },
+  {
+    "id": "day10 Data Pipeline and Data Observability_q14",
+    "question": "Trong Schema evolution, sự thay đổi nào được ưu tiên hơn (an toàn hơn) cho pipeline?",
+    "options": [
+      "A. Đổi kiểu dữ liệu của một cột chính.",
+      "B. Xóa một cột quan trọng đang dùng làm khóa.",
+      "C. Thêm cột optional (Additive) với giá trị default null.",
+      "D. Đổi ý nghĩa của một cột (Breaking change)."
+    ],
+    "correct_index": 2,
+    "explanation": "Additive change (thêm cột optional) được ưu tiên hơn vì không làm gãy pipeline (so với breaking change)."
+  },
+  {
+    "id": "day10 Data Pipeline and Data Observability_q15",
+    "question": "Chỉ số (SLI) nào phù hợp để đánh giá trực tiếp Data Observability từ góc độ trải nghiệm của RAG Agent?",
+    "options": [
+      "A. CPU/RAM usage của server chạy database.",
+      "B. Số dòng code của toàn bộ pipeline ETL.",
+      "C. Chi phí lưu trữ trên AWS S3.",
+      "D. Citation freshness (tuổi trung bình của chunk được trích dẫn) và Grounding rate."
+    ],
+    "correct_index": 3,
+    "explanation": "SLI cho tầng RAG/agent bao gồm: Citation freshness, Grounding rate, Retrieval hit@k, Latency pipeline."
+  },
+  {
+    "id": "day10 Data Pipeline and Data Observability_q16",
+    "question": "Sự thay đổi 'Breaking change' về schema (ví dụ đổi kiểu hoặc đổi ý nghĩa cột) thường yêu cầu hành động gì để khắc phục trong pipeline?",
+    "options": [
+      "A. Không cần làm gì, pipeline tự xử lý.",
+      "B. Chỉ cần khởi động lại máy chủ.",
+      "C. Cần thực hiện migration và backfill lại dữ liệu với run_id mới.",
+      "D. Chạy lệnh drop toàn bộ database và tạo lại."
+    ],
+    "correct_index": 2,
+    "explanation": "Breaking change (đổi kiểu/ý nghĩa cột) yêu cầu phải có bước migration và backfill."
+  }
+]

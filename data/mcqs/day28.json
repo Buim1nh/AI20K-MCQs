@@ -1,0 +1,242 @@
+[
+  {
+    "id": "day28_q1",
+    "question": "6 lớp kiến trúc chung xuất hiện lặp lại trong các hệ thống AI như xe tự hành, robot, CCTV là gì?",
+    "options": [
+      "A. Data/Sensor -> Perception -> World State -> Decision/Policy -> Action/Product -> Ops/Safety",
+      "B. Data/Sensor -> Model -> Training -> Deployment -> Monitoring -> Feedback",
+      "C. Camera -> Lidar -> Radar -> Planning -> Control -> Dashboard",
+      "D. Perception -> Reasoning -> Action -> Memory -> Knowledge -> Feedback"
+    ],
+    "correct_index": 0,
+    "explanation": "Theo bản đồ 6 lớp kiến trúc chung, luồng đi từ Data/Sensor -> Perception -> World State -> Decision/Policy -> Action/Product -> Ops/Safety."
+  },
+  {
+    "id": "day28_q2",
+    "question": "Trong thiết kế hệ thống (System Design), 3 câu hỏi quan trọng nên hỏi trước khi chọn model là gì?",
+    "options": [
+      "A. Accuracy, Precision, Recall",
+      "B. Latency, Risk, Human-in-loop",
+      "C. Dataset size, Model size, Training time",
+      "D. Cost, Scalability, Maintainability"
+    ],
+    "correct_index": 1,
+    "explanation": "Theo slide 3, 3 câu hỏi system design nên hỏi trước khi chọn model là Latency (độ trễ), Risk (rủi ro), và Human-in-loop (sự tham gia của con người)."
+  },
+  {
+    "id": "day28_q3",
+    "question": "Theo bản đồ 5 hệ thống AI, hệ thống nào có đặc điểm 'Real-time / physical control' và 'safety critical' cao nhất?",
+    "options": [
+      "A. Satellite AI",
+      "B. CCTV AI",
+      "C. ADAS",
+      "D. Delivery Robot"
+    ],
+    "correct_index": 2,
+    "explanation": "Theo bản đồ 5 hệ thống, ADAS (Hệ thống xe tự hành) nằm ở mức độ 'Real-time / physical control' và 'safety critical' cao nhất."
+  },
+  {
+    "id": "day28_q4",
+    "question": "Trong hướng tiếp cận ADAS 2023-2026, VAD (Vectorized Scene) mang lại lợi ích gì?",
+    "options": [
+      "A. Gộp các module perception, tracking, mapping thành một.",
+      "B. Dùng biểu diễn vector cho agent và map elements để giảm chi phí rasterization, cải thiện planning safety và latency.",
+      "C. Biến scene thành chuỗi hỏi-đáp logic giữa perception và planning.",
+      "D. Sinh video đa camera có điều khiển để tạo rare scenarios."
+    ],
+    "correct_index": 1,
+    "explanation": "Theo slide 7, VAD (Vectorized Scene) dùng biểu diễn vector cho agent và map elements để giảm chi phí rasterization, cải thiện planning safety và latency."
+  },
+  {
+    "id": "day28_q5",
+    "question": "Trong bài học kiến trúc của ADAS, giải pháp nào giúp scale validation rẻ hơn thay vì chỉ chạy xe thật (để xử lý 'long tail' rare cases)?",
+    "options": [
+      "A. End-to-end policy",
+      "B. VLM/Graph VQA",
+      "C. Auto-label và training",
+      "D. World models, simulation và scenario mining"
+    ],
+    "correct_index": 3,
+    "explanation": "Theo slide 9, World models, simulation và scenario mining giúp scale validation rẻ hơn chỉ chạy xe thật đối với các rare cases (long tail)."
+  },
+  {
+    "id": "day28_q6",
+    "question": "Kiến trúc tổng quan của Robot giao hàng (Autonomous Delivery Robot) là một hệ thống hoàn chỉnh kết hợp giữa các lớp nào?",
+    "options": [
+      "A. Hardware - Software - Network",
+      "B. Cloud - Edge - Human",
+      "C. Server - Client - Database",
+      "D. Sensor - Model - Control"
+    ],
+    "correct_index": 1,
+    "explanation": "Theo slide 11, Robot giao hàng là một hệ thống 'cloud–edge–human' rất hoàn chỉnh."
+  },
+  {
+    "id": "day28_q7",
+    "question": "Theo xu hướng 2023-2026 của Robot giao hàng, phần lớn hệ thống thương mại vẫn cần yếu tố nào cho các tình huống mơ hồ (công trình, đám đông)?",
+    "options": [
+      "A. Full autonomy",
+      "B. Remote assist",
+      "C. Cloud VLM",
+      "D. Foundation navigation"
+    ],
+    "correct_index": 1,
+    "explanation": "Theo slide 12, phần lớn hệ thống thương mại vẫn cần 'remote assistance' cho các tình huống mơ hồ như công trình, đám đông, xe đỗ, người can thiệp."
+  },
+  {
+    "id": "day28_q8",
+    "question": "Đối với Robot giao hàng, bài học kiến trúc nào nhấn mạnh rằng 'vỉa hè không giống như đường bộ' (sidewalk map ≠ road map)?",
+    "options": [
+      "A. Design for stuck cases",
+      "B. Human acceptance matters",
+      "C. Vỉa hè thay đổi bởi hàng quán, công trình, xe máy, cây, dốc, bậc thềm",
+      "D. Route optimizer nối với business"
+    ],
+    "correct_index": 2,
+    "explanation": "Theo slide 14, bài học 'Sidewalk map ≠ road map' chỉ ra rằng vỉa hè thay đổi liên tục bởi hàng quán, công trình, xe máy, cây, dốc, bậc thềm."
+  },
+  {
+    "id": "day28_q9",
+    "question": "'Production pattern' điển hình của CCTV AI là gì?",
+    "options": [
+      "A. Phân tích mọi frame bằng một model lớn duy nhất trên cloud.",
+      "B. Dùng edge detector nhẹ để tạo event, rồi model lớn/VLM chỉ chạy trên clip đáng nghi.",
+      "C. Gửi toàn bộ video raw về cloud để phân tích offline.",
+      "D. Dùng model lớn chạy trực tiếp trên từng IP camera."
+    ],
+    "correct_index": 1,
+    "explanation": "Theo slide 16, production pattern không phân tích 'mọi frame bằng model lớn', mà thường dùng edge detector nhẹ để tạo event, rồi model lớn/VLM chỉ chạy trên clip đáng nghi."
+  },
+  {
+    "id": "day28_q10",
+    "question": "Trong bài học kiến trúc CCTV AI, yếu tố nào giúp tiết kiệm băng thông và giữ dữ liệu nhạy cảm ít rời khỏi camera/site?",
+    "options": [
+      "A. Event-first architecture",
+      "B. Edge when possible",
+      "C. Semantic search",
+      "D. Human feedback loop"
+    ],
+    "correct_index": 1,
+    "explanation": "Theo slide 19, 'Edge when possible' giúp latency thấp, tiết kiệm băng thông và dữ liệu nhạy cảm ít rời khỏi camera/site."
+  },
+  {
+    "id": "day28_q11",
+    "question": "Kiến trúc tổng quan của Humanoid Robot thường cần hai vòng lặp (loop) nào?",
+    "options": [
+      "A. 'Reasoning chậm' để hiểu nhiệm vụ và 'control nhanh' để không ngã/va chạm.",
+      "B. 'Training chậm' trên cloud và 'inference nhanh' ở edge.",
+      "C. 'Perception chậm' để nhận diện vật thể và 'action nhanh' để di chuyển.",
+      "D. 'Simulation chậm' để học và 'real-world nhanh' để thực hành."
+    ],
+    "correct_index": 0,
+    "explanation": "Theo slide 21, Humanoid Robot cần hai vòng lặp: 'reasoning chậm' (System 2) để hiểu nhiệm vụ và 'control nhanh' (System 1) để không ngã/va chạm."
+  },
+  {
+    "id": "day28_q12",
+    "question": "Trong Humanoid Robot, Reinforcement Learning (RL) phù hợp nhất ở khâu nào?",
+    "options": [
+      "A. Hiểu scene, language, intent.",
+      "B. Task decomposition, memory.",
+      "C. Locomotion, recovery, push robustness, rough terrain.",
+      "D. Action chunks, diffusion/flow policy."
+    ],
+    "correct_index": 2,
+    "explanation": "Theo slide 24, RL phù hợp ở các khâu: Locomotion, recovery, push robustness, rough terrain và contact-rich manipulation."
+  },
+  {
+    "id": "day28_q13",
+    "question": "Theo bài học kiến trúc của Humanoid Robot, 'Data is the bottleneck' có nghĩa là gì?",
+    "options": [
+      "A. Dữ liệu robot rất rẻ và dễ thu thập như web data.",
+      "B. Dữ liệu robot đắt hơn web data, cần teleop, sim, synthetic, human video.",
+      "C. Băng thông truyền dữ liệu từ robot lên cloud bị giới hạn.",
+      "D. Không có đủ dung lượng lưu trữ trên robot."
+    ],
+    "correct_index": 1,
+    "explanation": "Theo slide 25, 'Data is the bottleneck' nghĩa là robot data đắt hơn web data, cần thu thập qua teleop, simulation, synthetic data và human video."
+  },
+  {
+    "id": "day28_q14",
+    "question": "GeoAI (Satellite Image Application) được đánh giá là bài toán gì lớn trước khi là bài toán model?",
+    "options": [
+      "A. Bài toán data engineering",
+      "B. Bài toán hardware",
+      "C. Bài toán UI/UX",
+      "D. Bài toán real-time control"
+    ],
+    "correct_index": 0,
+    "explanation": "Theo slide 27, GeoAI là bài toán data engineering lớn trước khi là bài toán model."
+  },
+  {
+    "id": "day28_q15",
+    "question": "Trong ảnh vệ tinh (Satellite AI), bài học 'Normalize before model' nhằm giải quyết vấn đề gì?",
+    "options": [
+      "A. Xóa bỏ các metadata không cần thiết.",
+      "B. Giảm độ phân giải của ảnh để tăng tốc độ xử lý.",
+      "C. Chuyển đổi tất cả ảnh về cùng một định dạng file.",
+      "D. Cloud, haze, season, sensor, projection, resolution có thể tạo ra 'false change'."
+    ],
+    "correct_index": 3,
+    "explanation": "Theo slide 30, Normalize before model giúp giải quyết việc mây, sương mù, mùa vụ, sensor, projection, resolution tạo ra những thay đổi giả (false change)."
+  },
+  {
+    "id": "day28_q16",
+    "question": "Khi so sánh 5 hệ thống AI, 'Bottleneck' chính của hệ thống Delivery Robot là gì?",
+    "options": [
+      "A. Rare cases + safety",
+      "B. Sidewalk variability",
+      "C. False alarms + privacy",
+      "D. Contact + data"
+    ],
+    "correct_index": 1,
+    "explanation": "Theo slide 31, bottleneck của Delivery Robot là 'Sidewalk variability' (Sự thay đổi/biến động của vỉa hè)."
+  },
+  {
+    "id": "day28_q17",
+    "question": "Trong 'Data flywheel của AI system thực tế', luồng xử lý nào thể hiện việc 'biến lỗi ngoài đời thành dữ liệu huấn luyện tốt hơn'?",
+    "options": [
+      "A. Deploy & monitor -> Capture -> Mine hard cases -> Label -> Train -> Validate",
+      "B. Train -> Validate -> Deploy & monitor -> Label -> Mine hard cases -> Capture",
+      "C. Label -> Train -> Validate -> Capture -> Deploy & monitor -> Mine hard cases",
+      "D. Capture -> Validate -> Train -> Label -> Mine hard cases -> Deploy & monitor"
+    ],
+    "correct_index": 0,
+    "explanation": "Theo slide 32, vòng lặp phản hồi đi từ hệ thống đang chạy (Deploy & monitor) -> Capture (logs) -> Mine hard cases -> Label -> Train -> Validate để cải tiến."
+  },
+  {
+    "id": "day28_q18",
+    "question": "'Golden feedback' của hệ thống ADAS để đưa vào Data flywheel là gì?",
+    "options": [
+      "A. Remote assist",
+      "B. Alert accept",
+      "C. Disengagement",
+      "D. Task success"
+    ],
+    "correct_index": 2,
+    "explanation": "Theo slide 32, 'Golden feedback' của hệ thống ADAS là 'disengagement'."
+  },
+  {
+    "id": "day28_q19",
+    "question": "Theo slide về 'Safety, observability và governance', tính năng nào thuộc nhóm 'Governance'?",
+    "options": [
+      "A. Emergency stop / human override",
+      "B. Incident replay",
+      "C. Data retention policy, Access control & audit, PII redaction",
+      "D. Fallback state machine"
+    ],
+    "correct_index": 2,
+    "explanation": "Theo slide 33, Governance bao gồm Data retention policy, Access control & audit, PII redaction, Release gate + rollback."
+  },
+  {
+    "id": "day28_q20",
+    "question": "Trong tổng kết 5 takeaways lớn, 'Architecture beats benchmark' nhấn mạnh điều gì?",
+    "options": [
+      "A. Model tốt cần đúng data path, right latency, safety shell và ops loop.",
+      "B. Chỉ cần một model End-to-end duy nhất là đủ cho mọi bài toán.",
+      "C. Điểm số benchmark trên tập dữ liệu mở quan trọng hơn cấu trúc hệ thống.",
+      "D. Kiến trúc phần cứng luôn quan trọng hơn thuật toán AI."
+    ],
+    "correct_index": 0,
+    "explanation": "Theo slide 36, 'Architecture beats benchmark' có nghĩa là Model tốt cần đúng data path, right latency, safety shell và ops loop."
+  }
+]
